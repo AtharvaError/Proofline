@@ -18,8 +18,8 @@ Ingestion, date repair, ledger, search and filters, F1, F2a, F2b, evidence cards
 **Exit check:** measured linking quality is published, and each new indicator has a separate recalculation test.
 
 ## Phase 3: investigation. Started
-**Built:** saved cases with evidence, notes, status and a hash-chained log, cited briefs, and RTI drafts. See [CASES_AND_RTI.md](CASES_AND_RTI.md).
-**Still to do:** relationship network and tender comparison.
+**Built:** saved cases with evidence, notes, status and a hash-chained log, cited briefs, RTI drafts and side-by-side comparison. See [CASES_AND_RTI.md](CASES_AND_RTI.md).
+**Still to do:** relationship network.
 
 The full plan for this phase:
 Relationship network with a source record behind each link, saved cases with notes and a hash-chained log, tender comparison, cited reports, RTI drafts that separate facts, statistics, gaps and questions.

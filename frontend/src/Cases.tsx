@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronLeft, FileText, Printer, Trash2, TriangleAlert } from 'lucide-react'
+import { CheckCircle2, ChevronLeft, Columns3, FileText, Printer, Trash2, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { CASE_STATUS, count, day, money, useApi, useSend, type Brief, type BriefLine, type CaseDetail, type CaseRow, type CaseStatus } from './api'
@@ -55,6 +55,7 @@ export function CasePage() {
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <label className="text-sm font-medium">Status<select className="field mt-1 font-normal" value={c.status} onChange={(e) => send.mutate(['PATCH', path, { status: e.target.value as CaseStatus }])}>{Object.entries(CASE_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
           {c.tenders.length > 0 && <><Link className="btn btn-main" to={`/cases/${c.id}/brief`}><FileText size={16} aria-hidden />Open the brief</Link><Link className="btn btn-main" to={`/rti/${c.id}`}><FileText size={16} aria-hidden />RTI drafts</Link></>}
+          {c.tenders.length > 1 && <Link className="btn" to={`/cases/${c.id}/compare`}><Columns3 size={16} aria-hidden />Compare tenders</Link>}
           <button className="btn text-red" onClick={async () => { if (window.confirm(`Delete the case “${c.title}” with all its notes? This can’t be undone.`) && await send.mutateAsync(['DELETE', path]).catch(() => null)) go('/cases') }}><Trash2 size={16} aria-hidden />Delete case</button>
         </div>
       </header>

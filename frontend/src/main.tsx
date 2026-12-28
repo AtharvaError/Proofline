@@ -6,6 +6,7 @@ import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-
 import { useApi, type Meta } from './api'
 import Explorer from './Explorer'
 import Cases, { CaseBrief, CasePage } from './Cases'
+import CompareTenders from './Compare'
 import './index.css'
 import Overview from './Overview'
 import Quality from './Quality'
@@ -50,6 +51,7 @@ function Shell() {
           <Route path="/cases" element={<Cases />} />
           <Route path="/cases/:id" element={<CasePage />} />
           <Route path="/cases/:id/brief" element={<CaseBrief />} />
+          <Route path="/cases/:id/compare" element={<CompareTenders />} />
           <Route path="/rti" element={<RtiHome />} />
           <Route path="/rti/:id" element={<RtiDrafts />} />
           <Route path="*" element={<div className="p-6"><h1>Page not found</h1><p className="mt-2">Go to the <Link to="/tenders">Tender Explorer</Link> to search for a tender.</p></div>} />

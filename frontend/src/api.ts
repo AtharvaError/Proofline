@@ -82,6 +82,10 @@ export type Brief = {
   id: number; title: string; status: CaseStatus; note: string; updated: string; notice: string; processed_at: string
   tenders: ({ ocid: string; title: string; notes: { text: string; about: string }[] } & Record<'facts' | 'checks' | 'statistics' | 'missing' | 'unresolved' | 'questions' | 'sources', BriefLine[]>)[]
 }
+export type Compare = {
+  id: number; title: string; notice: string; tenders: { ocid: string; title: string; tender_id: string }[]
+  parts: { name: string; rows: { label: string; cells: { text: string; known: boolean; state?: State; code?: string }[] }[] }[]
+}
 export type Rti = {
   id: number; title: string; guide: string
   drafts: { ocid: string; title: string; state: string; fee: string; how: string; source: string; before: string; after: string; records: { text: string; because: null | { code: string; name: string; reason: string } }[] }[]

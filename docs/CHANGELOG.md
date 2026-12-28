@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0-dev, Phase 3 step 2 (28 December 2026)
+**Added**
+- Compare up to four tenders from a case side by side, with a warning when they are not like for like.
+
+No indicators changed.
+
 ## 0.6.1-dev, demo package (28 December 2026)
 **Added**
 - A Docker image with the app, website and processed data, and scripts to package and start it offline.

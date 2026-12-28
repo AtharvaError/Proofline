@@ -26,6 +26,7 @@ JSON under `/api`. Only `/api/cases` can be written. Interactive docs are at `/d
 | `POST /api/cases/{id}/items` | Save `{"ocid", "code"}`. Without `code`, only the tender. The result is copied as it stands |
 | `PATCH`, `DELETE /api/cases/{id}/items/{item}` | Change its `note`. Remove it. Removing a tender removes its evidence |
 | `GET /api/cases/{id}/brief` | The brief. Every line has a `source` |
+| `GET /api/cases/{id}/compare` | The same rows for every tender in the case |
 | `GET /api/cases/{id}/rti` | One draft for each tender: text, suggested records and why, fee and form |
 
 Status is `TO_REVIEW`, `REVIEWING`, `WAITING` or `CLOSED`. A case holds up to 200 entries. Saved evidence has `changed: true` when the result differs from the one saved.

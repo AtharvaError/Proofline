@@ -22,6 +22,11 @@ A brief is filled only from stored fields and results. For each tender it lists:
 
 Every check on a tender appears, not only the ones a person saved, so a brief can't hide the ones that did not trigger. Checks that do not apply are left out. Notes are kept apart and labelled as written by a person.
 
+## Comparing tenders
+A case with two or more tenders has "Compare tenders". It shows up to four side by side: the same facts, then each check with its result. "Show only rows that differ" hides the rest. The address keeps the choice, so it can be bookmarked on the same computer.
+
+Nothing is ranked or scored. When the tenders differ in state, method, value band or financial year, or one of these is missing, a warning says they are not like for like.
+
 ## RTI drafts
 The wording is in `config/rti.yaml`. The rules behind it:
 

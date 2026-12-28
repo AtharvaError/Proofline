@@ -76,6 +76,40 @@ def brief(case, items):
             "tenders": [section(o, [{"text": i["note"], "about": RULES[i["code"]]["name"] if i["code"] in RULES else "This tender"} for i in items if i["ocid"] == o and i["note"]]) for o in order]}
 
 
+def compare(case, items):
+    """The same rows for every tender in the case. Values are shown as they are; nothing is ranked or scored."""
+    tenders, rows_, checks = [], {}, {}
+
+    def put(table, label, text, **more):
+        table.setdefault(label, []).append({"text": text or "Not recorded", "known": bool(text), **more})
+
+    for ocid in dict.fromkeys(i["ocid"] for i in items):
+        t = one("select * from tender where ocid = ?", [ocid])
+        found = {x["code"]: x for x in stored(ocid)}
+        bids = sorted({i["value"] for i in found["F1"]["inputs"] if i["field"].startswith("bid") and i["value"] is not None})
+        tenders.append({"ocid": ocid, "title": t["title"], "tender_id": t["tender_id"]})
+        put(rows_, "Buyer", t["org"])
+        put(rows_, "State", t["state"])
+        put(rows_, "Category", t["category"])
+        put(rows_, "Method", t["method_raw"])
+        put(rows_, "Estimated value", t["estimate"] and rupees(t["estimate"]))
+        put(rows_, "Published", t["published"] and show(t["published"]))
+        put(rows_, "Bids opened", t["opens"] and show(t["opens"]))
+        put(rows_, "Clear days to bid", None if t["clear_days"] is None else str(t["clear_days"]))
+        put(rows_, "Bids recorded", f"{' or '.join(map(str, bids))}. The sources disagree" if len(bids) > 1 else str(bids[0]) if bids else None)
+        put(rows_, "Award value", t["award_value"] and rupees(t["award_value"]) + (f", {t['award_count']} awards" if t["award_count"] > 1 else ""))
+        put(rows_, "Award against estimate", t["price_ratio"] and f"{t['price_ratio']:.1%}")
+        put(rows_, "Winner", t["supplier"] and t["supplier"] + (" (largest award)" if t["award_count"] > 1 else ""))
+        put(rows_, "Change recorded", t["amendment"] and t["amendment"] + (f" on {show(t['amended'])}" if t["amended"] else ""))
+        put(rows_, "Compared with", t["peer_group"])
+        if not t["peer_group"]:
+            rows_["Compared with"][-1]["text"] = "No group, because a value is missing"
+        for code, x in found.items():
+            put(checks, x["name"], x["explanation"], state=x["state"], code=code)
+    table = lambda d: [{"label": k, "cells": v} for k, v in d.items()]  # noqa: E731
+    return {"id": case["id"], "title": case["title"], "notice": NOTICE, "tenders": tenders, "parts": [{"name": "Tender", "rows": table(rows_)}, {"name": "Checks", "rows": table(checks)}]}
+
+
 def draft(ocid):
     t, asked = tender_of(ocid), {r: None for r in RTI["always"]}
     for x in stored(ocid):

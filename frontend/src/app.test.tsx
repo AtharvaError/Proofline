@@ -3,6 +3,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { day, money, type Indicator, type Replay, type Rti } from './api'
+import CompareTenders from './Compare'
 import ReplayDialog from './Replay'
 import { RtiDrafts } from './Rti'
 import { EvidenceCard } from './TenderDetail'
@@ -51,6 +52,21 @@ test('an unticked record leaves the RTI draft and the rest are renumbered', asyn
   render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={['/rti/1']}><Routes><Route path="/rti/:id" element={<RtiDrafts />} /></Routes></MemoryRouter></QueryClientProvider>)
   await userEvent.click(await screen.findByRole('checkbox', { name: /Second record/ }))
   expect(screen.getByLabelText('Draft text').textContent).toContain('1. First record\n2. Third record')
+})
+
+test('tenders that are not like for like carry a warning, also when a group is unknown', async () => {
+  const page = async (groups: { text: string; known: boolean }[]) => {
+    const data = { id: 1, title: 'Synthetic', notice: 'Not proof', tenders: groups.map((_, i) => ({ ocid: `x${i}`, title: `Tender ${i}`, tender_id: `T${i}` })), parts: [{ name: 'Tender', rows: [{ label: 'Compared with', cells: groups }] }] }
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify(data), { headers: { 'content-type': 'application/json' } }))
+    render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={['/cases/1/compare']}><Routes><Route path="/cases/:id/compare" element={<CompareTenders />} /></Routes></MemoryRouter></QueryClientProvider>)
+    await screen.findByRole('table')
+    const warned = !!screen.queryByText(/not like for like/)
+    cleanup()
+    return warned
+  }
+  expect(await page([{ text: 'A', known: true }, { text: 'A', known: true }])).toBe(false)
+  expect(await page([{ text: 'A', known: true }, { text: 'B', known: true }])).toBe(true)
+  expect(await page([{ text: 'No group', known: false }, { text: 'No group', known: false }])).toBe(true)
 })
 
 test('amounts and dates are shown the Indian way, without shifting the time', () => {

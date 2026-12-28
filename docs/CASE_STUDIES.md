@@ -68,6 +68,9 @@ L1 means the lowest bidder.
 4. **Go back and open the third call.** No flag is triggered. It had 22 clear days, one more than the rule's minimum, and the award is inside the usual range of 75% to 115%.
 5. **Look at "Single bid" on the third call.** "Cannot compute" again: the bid list has 1 bid and the field says 3.
 
+### Another way to show it
+Save all three calls to one case, open the case and press "Compare tenders". Tick "Show only rows that differ" to see what changed between the calls.
+
 ### What to say
 "Seen alone, the third tender looks ordinary. Only the history shows that the price had already been called too high once, and that the final award was still above the estimate."
 

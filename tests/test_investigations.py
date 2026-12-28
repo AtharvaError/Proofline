@@ -153,3 +153,24 @@ def test_contractor_names_stay_out_of_briefs_and_drafts():
         case = new((r["ocid"], "F1"))
         for path in ("", "/brief", "/rti"):
             assert r["name_raw"].lower() not in api.get(case + path).text.lower()
+
+
+def test_compare_lines_up_the_same_rows_for_every_tender():
+    calls = [f"ocds-f5kvwu-2021_UDD_21694_{n}" for n in (1, 2, 3)]
+    c = get(new(*((o, "") for o in calls), (LIFT, "F1")) + "/compare")
+    table = {r["label"]: r["cells"] for p in c["parts"] for r in p["rows"]}
+    assert [t["ocid"] for t in c["tenders"]] == [*calls, LIFT] and all(len(cells) == 4 for cells in table.values())
+    assert [x["text"] for x in table["Clear days to bid"]] == ["56", "12", "22", "16"]
+    assert [x["text"] for x in table["Bids recorded"]] == ["Not recorded", "2 or 3. The sources disagree", "1 or 3. The sources disagree", "1"]
+    assert [x["text"] for x in table["Award against estimate"]] == ["Not recorded", "Not recorded", "108.8%", "98.0%"]
+    assert len({x["text"] for x in table["Compared with"][:3]}) == 1 != len({x["text"] for x in table["Compared with"]})
+    assert {r["label"] for r in c["parts"][1]["rows"]} == {r["name"] for r in brief.RULES.values()}
+    assert [x["state"] for x in table["Single bid"]] == ["CANNOT_COMPUTE"] * 3 + ["TRIGGERED"]
+
+
+def test_compare_works_for_every_kind_of_tender_and_hides_names():
+    c = brief.compare({"id": 1, "title": "x"}, [{"ocid": o} for o in sample()])
+    people = {r["name_raw"].lower() for r in rows("select name_raw from name where kind = 'person' and length(name_raw) > 8")}
+    assert len(c["tenders"]) > 15
+    winners = next(r for r in c["parts"][0]["rows"] if r["label"] == "Winner")["cells"]
+    assert not {w["text"].lower() for w in winners} & people

@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from engine.indicators import RULES
 
-from .brief import brief, rti_drafts
+from .brief import brief, compare, rti_drafts
 from .replay import stored
 from .store import one, rows
 
@@ -233,6 +233,11 @@ def load(case_id):
 @router.get("/{case_id}/brief")
 def case_brief(case_id: int):
     return brief(*load(case_id))
+
+
+@router.get("/{case_id}/compare")
+def case_compare(case_id: int):
+    return compare(*load(case_id))
 
 
 @router.get("/{case_id}/rti")
