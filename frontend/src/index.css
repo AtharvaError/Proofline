@@ -31,6 +31,8 @@
   a { @apply text-blue underline underline-offset-2 decoration-blue/40 hover:decoration-blue; }
   button, summary, select { cursor: pointer; }
   button:disabled { cursor: default; }
+  #main:focus { outline: none; }
+  summary { @apply min-h-6; }
   :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 2px; }
   table { font-variant-numeric: tabular-nums; }
   dialog { max-width: none; max-height: none; }
@@ -38,6 +40,9 @@
 }
 
 @layer components {
+  /* Colour carries the meaning in these, so Windows high-contrast mode must not remove it. */
+  .mark { forced-color-adjust: none; }
+  .hit { @apply inline-flex min-h-6 items-center; }
   .panel { @apply bg-white border border-line rounded-md; }
   .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded border border-line bg-white px-3 min-h-10 text-sm font-medium text-ink no-underline hover:border-blue disabled:opacity-45 disabled:hover:border-line; }
   .btn-main { @apply bg-blue border-blue text-white hover:bg-ink hover:border-ink; }

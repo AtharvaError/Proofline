@@ -1,11 +1,12 @@
 import { Link } from 'react-router'
 import { count, REASON, useApi, type RuleStats } from './api'
 import { StateBar } from './Overview'
-import { Failed, Loading } from './ui'
+import { Loading, Out, PageError, useTitle } from './ui'
 
 export default function RedFlags() {
   const { data, error, refetch } = useApi<RuleStats[]>('/api/indicators')
-  if (error) return <Failed error={error} retry={refetch} />
+  useTitle('Red Flags')
+  if (error) return <PageError title="Red Flags" error={error} retry={refetch} />
   if (!data) return <Loading what="the indicators" />
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
@@ -18,7 +19,7 @@ export default function RedFlags() {
           <p className="mb-4 mt-1">{r.question} {r.why}</p>
           <StateBar r={r} />
           <div className="mt-5 grid gap-x-8 gap-y-5 md:grid-cols-2">
-            <div><h3>Rule</h3><p className="mt-1"><a href={r.rule_url} target="_blank" rel="noreferrer">{r.rule}</a></p><p className="text-soft">{r.rule_kind}</p>
+            <div><h3>Rule</h3><p className="mt-1"><Out href={r.rule_url}>{r.rule}</Out></p><p className="text-soft">{r.rule_kind}</p>
               <h3 className="mt-4">Formula</h3><p className="mt-1">{r.formula}</p><p className="text-soft">Needs: {r.required_fields.join(', ').toLowerCase()}</p></div>
             <div><h3>Why it could not be computed</h3><table className="table mt-1 w-full"><tbody>{r.reasons.map((x) => <tr key={x.reason}><td>{REASON[x.reason] ?? x.reason}</td><td className="num">{count(x.n)}</td></tr>)}</tbody></table></div>
           </div>

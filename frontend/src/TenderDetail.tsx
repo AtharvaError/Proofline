@@ -1,14 +1,13 @@
-import { ExternalLink, FileJson, FolderPlus, Link2, RotateCcw } from 'lucide-react'
+import { FileJson, FolderPlus, Link2, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useParams, useSearchParams } from 'react-router'
 import { CAUTION, day, money, REASON, show, useApi, type Detail, type Indicator, type Page, type Raw, type Tender } from './api'
 import ReplayDialog from './Replay'
 import SaveDialog from './SaveDialog'
-import { Dialog, Failed, FixTag, Loading, PriceRuler, StateTag, WindowRuler } from './ui'
+import { Dialog, Failed, FixTag, Loading, Out, PriceRuler, StateTag, useTitle, WindowRuler, Wide } from './ui'
 
 const PORTAL: Record<string, string> = { assam: 'https://assamtenders.gov.in', hp: 'https://hptenders.gov.in' }
 const ORDER = ['TRIGGERED', 'NOT_TRIGGERED', 'CANNOT_COMPUTE']
-const Out = ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href} target="_blank" rel="noreferrer">{children}<ExternalLink size={13} className="ml-1 inline align-baseline" aria-label="(opens in a new tab)" /></a>
 
 export function EvidenceCard({ x, onReplay, onSave }: { x: Indicator; onReplay: () => void; onSave?: () => void }) {
   return (
@@ -21,11 +20,11 @@ export function EvidenceCard({ x, onReplay, onSave }: { x: Indicator; onReplay: 
       <PriceRuler x={x} />
       {x.reason && !x.explanation.startsWith(REASON[x.reason]) && <p className="mt-3 font-semibold">{REASON[x.reason] ?? x.reason}</p>}
       <p className={x.reason && !x.explanation.startsWith(REASON[x.reason]) ? '' : 'mt-3'}>{x.explanation}</p>
-      <div className="mt-3 overflow-x-auto"><table className="table w-full text-sm">
+      <Wide className="mt-3"><table className="table w-full text-sm">
         <caption className="sr-only">Values used</caption>
         <thead><tr><th scope="col">Value used</th><th scope="col">In the source</th><th scope="col">After cleaning</th></tr></thead>
         <tbody>{x.inputs.map((i) => <tr key={i.path}><td>{i.label}<br /><span className="break-all text-soft">{i.path}</span></td><td>{show(i.raw)}</td><td>{show(i.value)}</td></tr>)}</tbody>
-      </table></div>
+      </table></Wide>
       <dl className="mt-3 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[7rem_1fr]">
         <dt className="text-soft">Calculation</dt><dd className="tabular-nums">{x.calculation}</dd>
         <dt className="text-soft">Rule</dt><dd><Out href={x.rule_url}>{x.rule}</Out> <span className="text-soft">({x.rule_kind}, version {x.version})</span></dd>
@@ -46,7 +45,7 @@ function RawDialog({ ocid, inputs, onClose }: { ocid: string; inputs: Indicator[
           {data.people_coded > 0 && ` Names of ${data.people_coded} individual ${data.people_coded === 1 ? 'contractor is' : 'contractors are'} replaced by a code.`} Contact details are withheld.</p>
         <p className="mt-2 break-all text-sm text-soft">SHA-256 of the full stored record: {data.sha256}</p>
         <p className="mt-2"><Out href={data.source.link}>Open the published dataset</Out></p>
-        <pre className="mt-4 overflow-x-auto rounded border border-line bg-page p-3 text-[13px] leading-relaxed" tabIndex={0}>{JSON.stringify(data.record, null, 2).split('\n').map((line, i) => keys.some(([k, v]) => line.includes(k) && line.includes(v)) ? <mark key={i} className="block bg-[#ffe9a8] font-semibold">{line}</mark> : line + '\n')}</pre>
+        <pre className="mt-4 overflow-x-auto rounded border border-line bg-page p-3 text-[13px] leading-relaxed" role="region" aria-label="Source record text" tabIndex={0}>{JSON.stringify(data.record, null, 2).split('\n').map((line, i) => keys.some(([k, v]) => line.includes(k) && line.includes(v)) ? <mark key={i} className="block bg-[#ffe9a8] font-semibold">{line}</mark> : line + '\n')}</pre>
       </div>}
     </Dialog>
   )
@@ -67,6 +66,8 @@ function Related({ t }: { t: Tender }) {
 export default function TenderDetail({ ocid }: { ocid: string }) {
   const { data, error, refetch } = useApi<Detail>(`/api/tenders/${encodeURIComponent(ocid)}`)
   const [params, setParams] = useSearchParams()
+  const { ocid: chosen } = useParams() // none when the first result is shown beside the list
+  useTitle(chosen && data ? `${data.tender.title.slice(0, 80)}, ${data.tender.tender_id}` : undefined)
   const [raw, setRaw] = useState(false)
   const [copied, setCopied] = useState('')
   const [saving, setSaving] = useState<{ code: string; name: string } | null>(null)
@@ -125,15 +126,15 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
       </section>
 
       <section><h2>Bids</h2>
-        {data.bids.length ? <div className="overflow-x-auto"><table className="table mt-1 w-full"><thead><tr><th scope="col">Bidder</th><th scope="col">Submitted</th><th scope="col">Status</th></tr></thead>
-          <tbody>{data.bids.map((b, i) => <tr key={i}><td>{b.bidder ?? 'Not named'}</td><td>{day(b.submitted)}</td><td>{b.status ?? 'Not recorded'}</td></tr>)}</tbody></table></div> : <p className="mt-1 text-soft">The source has no bid list for this tender.</p>}
+        {data.bids.length ? <Wide><table className="table mt-1 w-full"><thead><tr><th scope="col">Bidder</th><th scope="col">Submitted</th><th scope="col">Status</th></tr></thead>
+          <tbody>{data.bids.map((b, i) => <tr key={i}><td>{b.bidder ?? 'Not named'}</td><td>{day(b.submitted)}</td><td>{b.status ?? 'Not recorded'}</td></tr>)}</tbody></table></Wide> : <p className="mt-1 text-soft">The source has no bid list for this tender.</p>}
         {data.cppp.length > 0 && <p className="mt-3">CPPP, the central portal, also lists this tender: {data.cppp.map((c) => `${c.bids ?? 'no'} bid${c.bids === 1 ? '' : 's'} recorded${c.award_date ? `, award dated ${day(c.award_date)}` : ''}`).join('; ')}.</p>}
       </section>
 
       <section><h2>Changes made to this record</h2>
         <p className="text-soft">The source value is always kept.</p>
-        {data.ledger.length ? <div className="overflow-x-auto"><table className="table mt-1 w-full text-sm"><thead><tr><th scope="col">Field</th><th scope="col">In the source</th><th scope="col">After cleaning</th><th scope="col">Status and reason</th></tr></thead>
-          <tbody>{data.ledger.map((l, i) => <tr key={i}><td className="break-all">{l.field}</td><td>{show(l.original)}</td><td>{l.normalized ?? 'Left empty'}</td><td><FixTag status={l.status} /> {l.reason}</td></tr>)}</tbody></table></div> : <p className="mt-1">No changes were needed.</p>}
+        {data.ledger.length ? <Wide><table className="table mt-1 w-full text-sm"><thead><tr><th scope="col">Field</th><th scope="col">In the source</th><th scope="col">After cleaning</th><th scope="col">Status and reason</th></tr></thead>
+          <tbody>{data.ledger.map((l, i) => <tr key={i}><td className="break-all">{l.field}</td><td>{show(l.original)}</td><td>{l.normalized ?? 'Left empty'}</td><td><FixTag status={l.status} /> {l.reason}</td></tr>)}</tbody></table></Wide> : <p className="mt-1">No changes were needed.</p>}
       </section>
 
       <Related t={t} />

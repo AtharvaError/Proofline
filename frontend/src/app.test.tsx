@@ -6,6 +6,7 @@ import { day, money, type Indicator, type Replay, type Rti } from './api'
 import CompareTenders from './Compare'
 import ReplayDialog from './Replay'
 import { RtiDrafts } from './Rti'
+import { SupplierPage } from './Suppliers'
 import { EvidenceCard } from './TenderDetail'
 
 // SYNTHETIC values, made up for these tests.
@@ -51,7 +52,7 @@ test('an unticked record leaves the RTI draft and the rest are renumbered', asyn
   vi.stubGlobal('fetch', async () => new Response(JSON.stringify(rti), { headers: { 'content-type': 'application/json' } }))
   render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={['/rti/1']}><Routes><Route path="/rti/:id" element={<RtiDrafts />} /></Routes></MemoryRouter></QueryClientProvider>)
   await userEvent.click(await screen.findByRole('checkbox', { name: /Second record/ }))
-  expect(screen.getByLabelText('Draft text').textContent).toContain('1. First record\n2. Third record')
+  expect(screen.getByLabelText('Draft text for x').textContent).toContain('1. First record\n2. Third record')
 })
 
 test('tenders that are not like for like carry a warning, also when a group is unknown', async () => {
@@ -67,6 +68,13 @@ test('tenders that are not like for like carry a warning, also when a group is u
   expect(await page([{ text: 'A', known: true }, { text: 'A', known: true }])).toBe(false)
   expect(await page([{ text: 'A', known: true }, { text: 'B', known: true }])).toBe(true)
   expect(await page([{ text: 'No group', known: false }, { text: 'No group', known: false }])).toBe(true)
+})
+
+test('a page that cannot be shown still has a heading and its own title', async () => {
+  vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ detail: 'No firm with this ID' }), { status: 404 }))
+  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={['/suppliers/x']}><Routes><Route path="/suppliers/:id" element={<SupplierPage />} /></Routes></MemoryRouter></QueryClientProvider>)
+  expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('Firm not shown')
+  expect(document.title).toBe('Firm not shown | TenderLens')
 })
 
 test('amounts and dates are shown the Indian way, without shifting the time', () => {

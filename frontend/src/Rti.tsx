@@ -2,9 +2,10 @@ import { ChevronLeft, Copy, Download } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useApi, type CaseRow, type Rti } from './api'
-import { Failed, Loading } from './ui'
+import { Failed, Loading, Out, PageError, useTitle } from './ui'
 
 export default function RtiHome() {
+  useTitle('RTI Briefs')
   const { data, error, refetch } = useApi<CaseRow[]>('/api/cases')
   const ready = data?.filter((c) => c.tenders > 0)
   return (
@@ -38,8 +39,8 @@ function Draft({ d }: { d: Rti['drafts'][number] }) {
         <div className="min-w-0"><fieldset><legend className="font-head text-lg font-semibold">Records to ask for</legend>
           {d.records.map((r, i) => <label key={r.text} className="mt-2 flex gap-2.5"><input type="checkbox" className="mt-1 size-4 shrink-0" checked={!off.includes(i)} onChange={(e) => { setOff(e.target.checked ? off.filter((x) => x !== i) : [...off, i]); setSaid('') }} />
             <span>{r.text}<br /><span className="text-sm text-soft">{r.because ? <>Suggested because of “{r.because.name}”. {r.because.reason}</> : 'Useful for any tender.'}</span></span></label>)}</fieldset>
-          <h3 className="mt-5">Before you send it</h3><ul className="mt-1 list-disc space-y-1 pl-5"><li>Fill in your name, address and the date. TenderLens never asks for them or stores them.</li><li>Check the office and address on the department’s website. The office comes from the tender record and may have changed.</li><li>Fee: {d.fee}.</li><li>{d.how}. <a href={d.source} target="_blank" rel="noreferrer">{d.state} rules</a></li></ul></div>
-        <div className="min-w-0"><h3>Draft</h3><pre tabIndex={0} aria-label="Draft text" className="mt-2 max-h-[30rem] overflow-auto whitespace-pre-wrap rounded border border-line bg-page p-3 font-sans text-sm">{text}</pre>
+          <h3 className="mt-5">Before you send it</h3><ul className="mt-1 list-disc space-y-1 pl-5"><li>Fill in your name, address and the date. TenderLens never asks for them or stores them.</li><li>Check the office and address on the department’s website. The office comes from the tender record and may have changed.</li><li>Fee: {d.fee}.</li><li>{d.how}. <Out href={d.source}>{d.state} rules</Out></li></ul></div>
+        <div className="min-w-0"><h3>Draft</h3><pre tabIndex={0} role="region" aria-label={`Draft text for ${d.ocid}`} className="mt-2 max-h-[30rem] overflow-auto whitespace-pre-wrap rounded border border-line bg-page p-3 font-sans text-sm">{text}</pre>
           <div className="mt-3 flex flex-wrap items-center gap-2"><button className="btn btn-main" disabled={!chosen.length} onClick={() => navigator.clipboard.writeText(text).then(() => setSaid('Copied'), () => setSaid('Copy failed. Select the text instead'))}><Copy size={16} aria-hidden />Copy text</button><button className="btn" disabled={!chosen.length} onClick={download}><Download size={16} aria-hidden />Download</button><span role="status" className="text-sm text-soft">{chosen.length ? said : 'Choose at least one record'}</span></div></div>
       </div></article>
   )
@@ -48,12 +49,13 @@ function Draft({ d }: { d: Rti['drafts'][number] }) {
 export function RtiDrafts() {
   const { id } = useParams()
   const { data, error, refetch } = useApi<Rti>(`/api/cases/${encodeURIComponent(id ?? '')}/rti`)
-  if (error) return <div className="p-4 sm:p-6"><Failed error={error} retry={refetch} /></div>
+  useTitle(data && `RTI drafts: ${data.title}`)
+  if (error) return <PageError title="Drafts not shown" error={error} retry={refetch} />
   if (!data) return <Loading what="the drafts" />
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header><Link to={`/cases/${data.id}`} className="inline-flex items-center gap-1"><ChevronLeft size={16} aria-hidden />Back to the case</Link><h1 className="mt-2">RTI drafts: {data.title}</h1>
-        <p className="mt-2 max-w-prose text-soft">These are drafts, not legal advice. Read each one before sending it. <a href={data.guide} target="_blank" rel="noreferrer">Official guide to the Act</a></p></header>
+      <header><Link to={`/cases/${data.id}`} className="hit gap-1"><ChevronLeft size={16} aria-hidden />Back to the case</Link><h1 className="mt-2">RTI drafts: {data.title}</h1>
+        <p className="mt-2 max-w-prose text-soft">These are drafts, not legal advice. Read each one before sending it. <Out href={data.guide}>Official guide to the Act</Out></p></header>
       {data.drafts.length ? data.drafts.map((d) => <Draft key={d.ocid} d={d} />) : <p>This case has no tenders in the current data.</p>}
     </div>
   )

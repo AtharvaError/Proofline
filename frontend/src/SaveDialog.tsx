@@ -28,7 +28,7 @@ export default function SaveDialog({ ocid, code, what, onClose }: { ocid: string
           </form>
           {error ? <Failed error={error} /> : !data ? <Loading what="your cases" /> : data.length > 0 && <div><h3>Or choose a case</h3>
             <ul className="mt-2 divide-y divide-rule border-y border-rule">{data.map((c) => <li key={c.id} className="flex items-center justify-between gap-3 py-2"><span className="min-w-0"><span className="block truncate">{c.title}</span><span className="text-sm text-soft">{CASE_STATUS[c.status]}, {c.tenders} tender{c.tenders === 1 ? '' : 's'}</span></span>
-              <button className="btn shrink-0" disabled={save.isPending} onClick={() => into(c.id, c.title)} aria-label={`Save to ${c.title}`}>Save here</button></li>)}</ul></div>}
+              <button className="btn shrink-0" disabled={save.isPending} onClick={() => into(c.id, c.title)} aria-label={`Save here: ${c.title}`}>Save here</button></li>)}</ul></div>}
         </>}
       </div>
     </Dialog>

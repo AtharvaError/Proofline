@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+**Accessibility**
+- Every page has its own title, which is read out when the page changes. Focus is no longer lost after opening a page, saving a note or removing evidence.
+- Wide tables scroll by keyboard. Pages fit a 320-pixel screen, which equals 400% zoom.
+- Saving a note confirms it. Chart colours stay in high-contrast mode. Error pages have a heading. Small links are easier to hit.
+
 **Added**
 - GitHub runs the tests that need no data at every push.
 

@@ -1,14 +1,15 @@
 import { CheckCircle2, ChevronLeft, Columns3, FileText, Printer, Trash2, TriangleAlert } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { CASE_STATUS, count, day, money, useApi, useSend, type Brief, type BriefLine, type CaseDetail, type CaseRow, type CaseStatus } from './api'
-import { Failed, Loading, StateTag } from './ui'
+import { Failed, keepFocus, Loading, Out, PageError, StateTag, useTitle, Wide } from './ui'
 
 /** Times in the log are UTC. Shown in the reader's own time zone. */
 const when = (s: string) => new Date(s).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
 const some = (n: number, word: string) => `${count(n)} ${word}${n === 1 ? '' : 's'}`
 
 export default function Cases() {
+  useTitle('Investigations')
   const { data, error, refetch } = useApi<CaseRow[]>('/api/cases')
   const send = useSend(), go = useNavigate()
   return (
@@ -20,8 +21,8 @@ export default function Cases() {
       </form>
       {send.error && <Failed error={send.error} />}
       {error ? <Failed error={error} retry={refetch} /> : !data ? <Loading what="your cases" /> : data.length === 0 ? <p>No cases yet. Create one here, or open a tender and choose “Save to a case”.</p> : (
-        <section className="panel overflow-x-auto p-4"><table className="table w-full"><thead><tr><th scope="col">Case</th><th scope="col">Status</th><th scope="col" className="num">Tenders</th><th scope="col" className="num">Saved evidence</th><th scope="col">Last changed</th></tr></thead>
-          <tbody>{data.map((c) => <tr key={c.id}><td className="min-w-52"><Link to={`/cases/${c.id}`}>{c.title}</Link></td><td className="whitespace-nowrap">{CASE_STATUS[c.status]}</td><td className="num">{c.tenders}</td><td className="num">{c.evidence}</td><td className="whitespace-nowrap">{when(c.updated)}</td></tr>)}</tbody></table></section>
+        <section className="panel p-4"><Wide><table className="table w-full"><thead><tr><th scope="col">Case</th><th scope="col">Status</th><th scope="col" className="num">Tenders</th><th scope="col" className="num">Saved evidence</th><th scope="col">Last changed</th></tr></thead>
+          <tbody>{data.map((c) => <tr key={c.id}><td className="min-w-52"><Link to={`/cases/${c.id}`}>{c.title}</Link></td><td className="whitespace-nowrap">{CASE_STATUS[c.status]}</td><td className="num">{c.tenders}</td><td className="num">{c.evidence}</td><td className="whitespace-nowrap">{when(c.updated)}</td></tr>)}</tbody></table></Wide></section>
       )}
     </div>
   )
@@ -32,9 +33,11 @@ function Note({ label, value, save, rows = 3 }: { label: string; value: string; 
   const [text, setText] = useState(value)
   const [state, setState] = useState('')
   const dirty = text.trim() !== value
+  const box = useRef<HTMLTextAreaElement>(null)
   return (
-    <form onSubmit={(e) => { e.preventDefault(); setState('Saving…'); save(text.trim()).then(() => setState('Saved'), (err: Error) => setState(err.message)) }}>
-      <label className="block text-sm font-medium">{label}<textarea className="field mt-1 py-2 font-normal" rows={rows} maxLength={5000} value={text} onChange={(e) => { setText(e.target.value); setState('') }} /></label>
+    <form onSubmit={(e) => { e.preventDefault(); setState('Saving…'); save(text.trim()).then(() => { setState('Saved'); box.current?.focus() }, // the button goes away, so focus returns to the text
+         (err: Error) => setState(err.message)) }}>
+      <label className="block text-sm font-medium">{label}<textarea ref={box} className="field mt-1 py-2 font-normal" rows={rows} maxLength={5000} value={text} onChange={(e) => { setText(e.target.value); setState('') }} /></label>
       <div className="mt-1.5 flex items-center gap-3 text-sm">{dirty && <button className="btn btn-main">Save note</button>}<span role="status" className="text-soft">{dirty && !state ? 'Not saved yet' : state}</span></div>
     </form>
   )
@@ -45,10 +48,11 @@ export function CasePage() {
   const path = `/api/cases/${encodeURIComponent(id ?? '')}`
   const { data: c, error, refetch } = useApi<CaseDetail>(path)
   const send = useSend(), go = useNavigate()
-  const back = <Link to="/cases" className="inline-flex items-center gap-1"><ChevronLeft size={16} aria-hidden />All cases</Link>
-  if (error) return <div className="p-4 sm:p-6">{back}<Failed error={error} retry={refetch} /></div>
+  useTitle(c && `${c.title}, case`)
+  const back = <Link to="/cases" className="hit gap-1"><ChevronLeft size={16} aria-hidden />All cases</Link>
+  if (error) return <PageError title="Case not shown" error={error} retry={refetch}>{back}</PageError>
   if (!c) return <Loading what="the case" />
-  const remove = (item: number, what: string) => window.confirm(`Remove ${what} from this case? Its notes are deleted too.`) && send.mutate(['DELETE', `${path}/items/${item}`])
+  const remove = (item: number, what: string) => window.confirm(`Remove ${what} from this case? Its notes are deleted too.`) && send.mutate(['DELETE', `${path}/items/${item}`], { onSuccess: () => setTimeout(keepFocus, 300) })
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
       <header>{back}<h1 className="mt-2">{c.title}</h1>
@@ -60,11 +64,11 @@ export function CasePage() {
         </div>
       </header>
       {send.error && <Failed error={send.error} />}
-      <section className="panel p-4"><Note key={c.note} label="Case note" value={c.note} save={(note) => send.mutateAsync(['PATCH', path, { note }])} rows={4} /></section>
+      <section className="panel p-4"><Note label="Case note" value={c.note} save={(note) => send.mutateAsync(['PATCH', path, { note }])} rows={4} /></section>
 
       {c.tenders.length === 0 && <section className="panel p-5"><p className="font-medium">This case has no tenders yet.</p><p className="mt-1">Open one in the <Link to="/tenders">Tender Explorer</Link> and choose “Save to a case”.</p></section>}
       {c.tenders.map(({ ocid, tender: t, item, evidence }) => (
-        <section key={ocid} className="panel p-4 sm:p-5" aria-label={t?.title ?? ocid}>
+        <section key={ocid} className="panel p-4 sm:p-5" aria-label={t ? `${t.title}, ${t.tender_id}` : ocid}>
           <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h2>{t ? <Link to={`/tenders/${encodeURIComponent(ocid)}`}>{t.title}</Link> : ocid}</h2>
             {t ? <p className="text-soft">{t.buyer}, {t.state}. Published {day(t.published)}. Estimate: {money(t.estimate)}.</p> : <p className="text-amber">This tender is not in the current data. Your notes are kept.</p>}</div>
             {item && <button className="btn shrink-0" onClick={() => remove(item.id, 'this tender and its saved evidence')} aria-label={`Remove ${t?.title ?? ocid}`}><Trash2 size={16} aria-hidden /><span className="max-sm:hidden">Remove</span></button>}</div>
@@ -72,10 +76,10 @@ export function CasePage() {
             <li key={e.id} className="border-l-4 border-line pl-3"><div className="flex flex-wrap items-center gap-2"><h3>{e.name}</h3><StateTag state={e.saved.state} /></div>
               <p className="mt-1">{e.saved.explanation}</p>
               {e.changed && <p className="mt-1 flex gap-2 text-amber"><TriangleAlert size={16} className="mt-1 shrink-0" aria-hidden />{e.current ? <>The result has changed since you saved it on {when(e.added)}. It now says: {e.current.explanation}</> : 'This check no longer exists in the current data.'}</p>}
-              <p className="my-1.5 flex flex-wrap gap-x-4 text-sm"><Link to={`/tenders/${encodeURIComponent(ocid)}?replay=${e.code}`}>Replay evidence</Link><button className="text-blue underline underline-offset-2" onClick={() => remove(e.id, `“${e.name}”`)}>Remove this evidence</button></p>
-              <Note key={e.note} label={`Note on “${e.name}”`} value={e.note} save={(note) => send.mutateAsync(['PATCH', `${path}/items/${e.id}`, { note }])} rows={2} /></li>
+              <p className="my-1.5 flex flex-wrap gap-x-4 text-sm"><Link className="hit" to={`/tenders/${encodeURIComponent(ocid)}?replay=${e.code}`}>Replay evidence<span className="sr-only"> for {e.name}</span></Link><button className="hit text-blue underline underline-offset-2" onClick={() => remove(e.id, `“${e.name}”`)}>Remove this evidence<span className="sr-only">: {e.name}</span></button></p>
+              <Note label={`Note on “${e.name}”`} value={e.note} save={(note) => send.mutateAsync(['PATCH', `${path}/items/${e.id}`, { note }])} rows={2} /></li>
           ))}</ul>}
-          {item && <div className="mt-4"><Note key={item.note} label="Note on this tender" value={item.note} save={(note) => send.mutateAsync(['PATCH', `${path}/items/${item.id}`, { note }])} rows={2} /></div>}
+          {item && <div className="mt-4"><Note label="Note on this tender" value={item.note} save={(note) => send.mutateAsync(['PATCH', `${path}/items/${item.id}`, { note }])} rows={2} /></div>}
         </section>
       ))}
 
@@ -90,17 +94,18 @@ export function CasePage() {
 const PARTS = [['facts', 'Facts from the source'], ['checks', 'Checks against rules and recorded events'], ['statistics', 'Comparison with similar tenders'], ['missing', 'Missing information'], ['unresolved', 'Unresolved inconsistencies'], ['questions', 'Questions to clarify'], ['sources', 'Sources']] as const
 
 const Line = ({ l, ocid }: { l: BriefLine; ocid: string }) => (
-  <li>{l.text}{l.state === 'TRIGGERED' && <b> (triggered)</b>}<br /><span className="break-words text-sm text-soft">Source: {l.source.startsWith('http') ? <a href={l.source} target="_blank" rel="noreferrer">{l.source}</a> : l.source}{l.code && l.state && <span className="noprint"> <Link to={`/tenders/${encodeURIComponent(ocid)}?replay=${l.code}`}>Replay</Link></span>}</span></li>
+  <li className="wrap-anywhere">{l.text}{l.state === 'TRIGGERED' && <b> (triggered)</b>}<br /><span className="text-sm text-soft">Source: {l.source.startsWith('http') ? <Out href={l.source}>{l.source}</Out> : l.source}{l.code && l.state && <span className="noprint"> <Link to={`/tenders/${encodeURIComponent(ocid)}?replay=${l.code}`}>Replay</Link></span>}</span></li>
 )
 
 export function CaseBrief() {
   const { id } = useParams()
   const { data: b, error, refetch } = useApi<Brief>(`/api/cases/${encodeURIComponent(id ?? '')}/brief`)
-  if (error) return <div className="p-4 sm:p-6"><Failed error={error} retry={refetch} /></div>
+  useTitle(b && `Brief: ${b.title}`)
+  if (error) return <PageError title="Brief not shown" error={error} retry={refetch} />
   if (!b) return <Loading what="the brief" />
   return (
     <div className="mx-auto max-w-4xl space-y-6 bg-white p-4 sm:p-8">
-      <div className="noprint flex flex-wrap items-center justify-between gap-3"><Link to={`/cases/${b.id}`} className="inline-flex items-center gap-1"><ChevronLeft size={16} aria-hidden />Back to the case</Link><button className="btn btn-main" onClick={() => window.print()}><Printer size={16} aria-hidden />Print or save as PDF</button></div>
+      <div className="noprint flex flex-wrap items-center justify-between gap-3"><Link to={`/cases/${b.id}`} className="hit gap-1"><ChevronLeft size={16} aria-hidden />Back to the case</Link><button className="btn btn-main" onClick={() => window.print()}><Printer size={16} aria-hidden />Print or save as PDF</button></div>
       <header><h1>{b.title}</h1><p className="mt-1 text-soft">TenderLens case brief. {CASE_STATUS[b.status]}. {some(b.tenders.length, 'tender')}. Data processed on {day(b.processed_at)}.</p><p className="mt-3 font-semibold">{b.notice}</p></header>
       {b.note && <section><h2>Note by the case author</h2><p className="text-sm text-soft">Written by a person and not checked by TenderLens.</p><p className="mt-1 whitespace-pre-wrap">{b.note}</p></section>}
       {b.tenders.map((t) => <article key={t.ocid} className="space-y-4 border-t-2 border-ink pt-4"><h2>{t.title}</h2>

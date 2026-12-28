@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { count, useApi, type Links } from './api'
-import { Failed, Loading } from './ui'
+import { Failed, Loading, Wide } from './ui'
 
 const WHO: Record<string, string> = { draft_ai: 'Draft labels by an AI, not yet checked by a person', person_1: 'Labels by the first person', person_2: 'Labels by the second person' }
 const STATE: Record<string, string> = { assam: 'Assam', hp: 'Himachal' }
@@ -30,8 +30,8 @@ export default function NameLinks() {
         </ul></>}
 
       <h3 className="mt-5">Rules</h3>
-      <div className="overflow-x-auto"><table className="table w-full text-sm"><thead><tr><th scope="col">What the rule sees</th><th scope="col">Result</th><th scope="col" className="num">Pairs</th></tr></thead>
-        <tbody>{data.rules.map((r) => <tr key={r.rule}><td>{r.why}</td><td className="whitespace-nowrap">{r.auto ? 'Joined' : 'Suggestion only'}</td><td className="num">{count(r.n)}</td></tr>)}</tbody></table></div>
+      <Wide><table className="table w-full text-sm"><thead><tr><th scope="col">What the rule sees</th><th scope="col">Result</th><th scope="col" className="num">Pairs</th></tr></thead>
+        <tbody>{data.rules.map((r) => <tr key={r.rule}><td>{r.why}</td><td className="whitespace-nowrap">{r.auto ? 'Joined' : 'Suggestion only'}</td><td className="num">{count(r.n)}</td></tr>)}</tbody></table></Wide>
 
       <h3 className="mt-5">Firm name pairs</h3>
       <div className="my-2 flex flex-wrap gap-3">
@@ -39,10 +39,10 @@ export default function NameLinks() {
         <label className="min-w-0 text-sm font-medium">Rule<select className="field mt-1 font-normal" value={rule} onChange={(e) => { setRule(e.target.value); setPage(1) }}><option value="">All</option>{data.rules.map((r) => <option key={r.rule} value={r.rule}>{r.why}</option>)}</select></label>
       </div>
       <p role="status" className="text-sm">{count(data.total)} pair{data.total === 1 ? '' : 's'}</p>
-      {data.items.length > 0 && <div className="overflow-x-auto"><table className="table w-full text-sm"><thead><tr><th scope="col">Name</th><th scope="col">Name</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead>
+      {data.items.length > 0 && <Wide><table className="table w-full text-sm"><thead><tr><th scope="col">Name</th><th scope="col">Name</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead>
         <tbody>{data.items.map((l) => <tr key={[l.name_a, l.source_a, l.name_b, l.source_b].join('|')}><td>{l.name_a} <span className="text-soft">({STATE[l.source_a]})</span></td><td>{l.name_b} <span className="text-soft">({STATE[l.source_b]})</span></td>
-          <td className="whitespace-nowrap font-medium">{l.merged ? 'Joined' : 'Kept separate'}</td><td>{data.rules.find((r) => r.rule === l.rule)?.why}</td></tr>)}</tbody></table></div>}
-      <div className="mt-3 flex items-center gap-3 text-sm"><button className="btn" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>Page {page} of {Math.max(1, Math.ceil(data.total / 10))}<button className="btn" disabled={page * 10 >= data.total} onClick={() => setPage(page + 1)}>Next</button></div>
+          <td className="whitespace-nowrap font-medium">{l.merged ? 'Joined' : 'Kept separate'}</td><td>{data.rules.find((r) => r.rule === l.rule)?.why}</td></tr>)}</tbody></table></Wide>}
+      <div className="mt-3 flex items-center gap-3 text-sm"><button className="btn" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button><span role="status">Page {page} of {Math.max(1, Math.ceil(data.total / 10))}</span><button className="btn" disabled={page * 10 >= data.total} onClick={() => setPage(page + 1)}>Next</button></div>
 
       <details className="mt-5"><summary className="text-blue">Show the {data.buyer_links.length} buyer names joined to another buyer</summary>
         <table className="table mt-2 w-full text-sm"><thead><tr><th scope="col">Name in the source</th><th scope="col">Grouped with</th></tr></thead><tbody>{data.buyer_links.map((b) => <tr key={b.state + b.name}><td>{b.name}</td><td>{b.org}</td></tr>)}</tbody></table></details>

@@ -1,7 +1,7 @@
 import { ChevronLeft, TriangleAlert } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useApi, type Compare } from './api'
-import { Failed, Loading, StateTag } from './ui'
+import { Loading, PageError, StateTag, useTitle } from './ui'
 
 const MOST = 4 // more columns than this can't be read side by side
 
@@ -9,8 +9,9 @@ export default function CompareTenders() {
   const { id } = useParams()
   const [params, setParams] = useSearchParams()
   const { data: c, error, refetch } = useApi<Compare>(`/api/cases/${encodeURIComponent(id ?? '')}/compare`)
-  const back = <Link to={`/cases/${id}`} className="inline-flex items-center gap-1"><ChevronLeft size={16} aria-hidden />Back to the case</Link>
-  if (error) return <div className="p-4 sm:p-6">{back}<Failed error={error} retry={refetch} /></div>
+  useTitle(c && `Compare tenders: ${c.title}`)
+  const back = <Link to={`/cases/${id}`} className="hit gap-1"><ChevronLeft size={16} aria-hidden />Back to the case</Link>
+  if (error) return <PageError title="Comparison not shown" error={error} retry={refetch}>{back}</PageError>
   if (!c) return <Loading what="the comparison" />
   const asked = params.getAll('t')
   const shown = c.tenders.map((_, i) => i).filter((i) => (asked.length ? asked.includes(c.tenders[i].ocid) : true)).slice(0, MOST)
@@ -37,7 +38,7 @@ export default function CompareTenders() {
             <thead><tr><th scope="col" className="sticky left-0 bg-white pl-4">Tender</th>{shown.map((i) => <th scope="col" key={i} className="!text-ink"><Link to={`/tenders/${encodeURIComponent(c.tenders[i].ocid)}`}>{c.tenders[i].title}</Link><br /><span className="text-soft">{c.tenders[i].tender_id}</span></th>)}</tr></thead>
             {c.parts.map((p) => {
               const rows = p.rows.filter((r) => !onlyDifferent || differs(r.cells))
-              return <tbody key={p.name}><tr><th scope="colgroup" colSpan={shown.length + 1} className="bg-page !text-ink"><span className="pl-4">{p.name}</span></th></tr>
+              return <tbody key={p.name}><tr><th scope="rowgroup" colSpan={shown.length + 1} className="bg-page !text-ink"><span className="pl-4">{p.name}</span></th></tr>
                 {rows.map((r) => <tr key={r.label}><th scope="row" className="sticky left-0 bg-white pl-4 !align-top">{r.label}</th>{shown.map((i) => {
                   const x = r.cells[i]
                   return <td key={i} className={`break-words ${x.known ? '' : 'text-soft'}`}>{x.state && <><StateTag state={x.state} /><br /></>}{x.text}{x.code && <span className="noprint"> <Link className="whitespace-nowrap" to={`/tenders/${encodeURIComponent(c.tenders[i].ocid)}?replay=${x.code}`} aria-label={`Replay ${r.label} for ${c.tenders[i].tender_id}`}>Replay</Link></span>}</td>

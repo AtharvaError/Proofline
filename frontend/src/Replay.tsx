@@ -1,11 +1,11 @@
 import { CheckCircle2, ChevronLeft, ChevronRight, XCircle } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { count, REASON, show, useApi, type Input, type LedgerRow, type Replay } from './api'
-import { Dialog, Failed, FixTag, Loading, PriceRuler, StateTag, WindowRuler } from './ui'
+import { Dialog, Failed, FixTag, Loading, Out, PriceRuler, StateTag, WindowRuler, Wide } from './ui'
 
 const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
-  <div className="overflow-x-auto"><table className="table w-full"><thead><tr>{head.map((h) => <th scope="col" key={h}>{h}</th>)}</tr></thead>
-    <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className="break-words">{c}</td>)}</tr>)}</tbody></table></div>
+  <Wide><table className="table w-full"><thead><tr>{head.map((h) => <th scope="col" key={h}>{h}</th>)}</tr></thead>
+    <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className="break-words">{c}</td>)}</tr>)}</tbody></table></Wide>
 )
 const Facts = ({ rows }: { rows: [string, ReactNode][] }) => <dl>{rows.map(([k, v]) => <div key={k} className="grid gap-x-4 border-b border-rule py-2 sm:grid-cols-[11rem_1fr]"><dt className="text-soft">{k}</dt><dd className="min-w-0 break-words">{v}</dd></div>)}</dl>
 
@@ -13,13 +13,13 @@ function Step({ r, k, d, onRaw }: { r: Replay; k: string; d: any; onRaw: () => v
   const x = r.indicator
   switch (k) {
     case 'record': return <><p className="mb-3">Everything starts from this one record in the published file.</p>
-      <Facts rows={[['Dataset', <a href={d.link} target="_blank" rel="noreferrer">{d.source}</a>], ['File', d.file], ['Position in file', `Record ${count(d.position)}`], ['Record ID', d.ocid], ['Licence', d.licence], ['Record SHA-256', <span className="break-all">{d.record_sha256}</span>], ['File SHA-256', <span className="break-all">{d.file_sha256}</span>]]} />
+      <Facts rows={[['Dataset', <Out href={d.link}>{d.source}</Out>], ['File', d.file], ['Position in file', `Record ${count(d.position)}`], ['Record ID', d.ocid], ['Licence', d.licence], ['Record SHA-256', <span className="break-all">{d.record_sha256}</span>], ['File SHA-256', <span className="break-all">{d.file_sha256}</span>]]} />
       <button className="btn mt-4" onClick={onRaw}>See source record</button></>
     case 'fields': return <Table head={['Field', 'Where it is in the source', 'Value in the source']} rows={(d as Input[]).map((i) => [i.label, <span className="break-all">{i.path}{i.source === 'cppp' && ' (CPPP file)'}{i.source === 'ocp131' && ' (OCP 131 file)'}</span>, <b>{show(i.raw)}</b>])} />
     case 'repairs': return d.length ? <Table head={['Field', 'In the source', 'After cleaning', 'What was done and why']} rows={(d as LedgerRow[]).map((l) => [<span className="break-all">{l.field}</span>, show(l.original), l.normalized ?? 'Left empty', <><FixTag status={l.status} /> {l.transformation}. {l.reason}.</>])} />
       : <p>None of the fields used here needed a change.</p>
     case 'values': return <Table head={['Value', 'In the source', 'Used in the calculation']} rows={(d as Input[]).map((i) => [i.label, show(i.raw), <b>{show(i.value)}</b>])} />
-    case 'rule': return <Facts rows={[['Rule', <a href={d.url} target="_blank" rel="noreferrer">{d.rule}</a>], ['Kind of rule', d.kind], ['Formula', d.formula], ['Threshold', !d.unit ? 'None. The event is recorded or it is not' : d.threshold == null ? 'Not set for this tender' : `${+d.threshold.toFixed(2)} ${d.unit}`], ['Our rule version', d.version],
+    case 'rule': return <Facts rows={[['Rule', <Out href={d.url}>{d.rule}</Out>], ['Kind of rule', d.kind], ['Formula', d.formula], ['Threshold', !d.unit ? 'None. The event is recorded or it is not' : d.threshold == null ? 'Not set for this tender' : `${+d.threshold.toFixed(2)} ${d.unit}`], ['Our rule version', d.version],
       ...(d.peer ? [['Compared with', <>{d.peer.key}<br />{count(d.peer.n)} similar tenders</>] as [string, ReactNode]] : [])]} />
     case 'calculation': return <><WindowRuler x={x.state === 'CANNOT_COMPUTE' ? { ...x, value: null } : x} /><PriceRuler x={x} /><p className="font-head text-2xl leading-snug tabular-nums">{d.calculation}</p>
       {d.problems.length > 0 && <ul className="mt-3 list-disc pl-5">{d.problems.map((p: string) => <li key={p}>{p}</li>)}</ul>}</>
@@ -47,8 +47,8 @@ export default function ReplayDialog({ ocid, code, title, onClose, onRaw }: { oc
                 <span className={`grid size-6 shrink-0 place-items-center rounded-full text-sm ${i <= at ? 'bg-blue text-white' : 'border border-[#8a97a8] text-soft'}`}>{i + 1}</span>{s.title}</button></li>
             ))}</ol>
             <div className="flex min-w-0 flex-col p-5">
-              <div key={at} className="step flex-1" aria-live="polite"><h3 className="mb-3 text-xl">{r.steps[at].title}</h3><Step r={r} k={r.steps[at].key} d={r.steps[at].data} onRaw={onRaw} /></div>
-              <div className="mt-6 flex items-center justify-between"><button className="btn" disabled={at === 0} onClick={() => setAt(at - 1)}><ChevronLeft size={16} aria-hidden />Back</button><span className="text-sm text-soft">Step {at + 1} of {r.steps.length}</span>
+              <div key={at} className="step flex-1"><h3 className="mb-3 text-xl">{r.steps[at].title}</h3><Step r={r} k={r.steps[at].key} d={r.steps[at].data} onRaw={onRaw} /></div>
+              <div className="mt-6 flex items-center justify-between"><button className="btn" disabled={at === 0} onClick={() => setAt(at - 1)}><ChevronLeft size={16} aria-hidden />Back</button><span role="status" className="text-sm text-soft">Step {at + 1} of {r.steps.length}<span className="sr-only">: {r.steps[at].title}</span></span>
                 {at < r.steps.length - 1 ? <button className="btn btn-main" onClick={() => setAt(at + 1)}>Next step<ChevronRight size={16} aria-hidden /></button> : <button className="btn" onClick={() => setAt(0)}>Start again</button>}</div>
             </div>
           </div>

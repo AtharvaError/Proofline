@@ -36,4 +36,4 @@ Docker, a packed offline demo, faster detail queries, case studies (**written**)
 - Name-linking accuracy rests on draft AI labels until two people have labelled the sheet.
 - Most small firms and all individuals can't be told apart beyond their name.
 - The full test suite takes about a minute in one go, because API tests read from Parquet.
-- Accessibility was built in (labels, focus, contrast, reduced motion) but has not had a full audit.
+- Accessibility was tested with a checker and by keyboard, but not with a real screen reader. See [ACCESSIBILITY.md](ACCESSIBILITY.md).

@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Building2, Database, FileText, Flag, FolderOpen, LayoutList, Table2 } from 'lucide-react'
-import { StrictMode, useEffect } from 'react'
+import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import { useApi, type Meta } from './api'
@@ -13,15 +13,30 @@ import Quality from './Quality'
 import RedFlags from './RedFlags'
 import RtiHome, { RtiDrafts } from './Rti'
 import Suppliers, { SupplierPage } from './Suppliers'
+import { keepFocus, useTitle } from './ui'
 
 const NAV = [['/', 'Overview', Table2], ['/tenders', 'Tender Explorer', LayoutList], ['/red-flags', 'Red Flags', Flag], ['/suppliers', 'Suppliers', Building2], ['/data-quality', 'Data Quality', Database], ['/cases', 'Investigations', FolderOpen], ['/rti', 'RTI Briefs', FileText]] as const
 const LATER = [['Price Intelligence', 2], ['Relationship Network', 3]] as const
 
+function NotFound() {
+  useTitle('Page not found')
+  return <div className="p-6"><h1>Page not found</h1><p className="mt-2">Go to the <Link to="/tenders">Tender Explorer</Link> to search for a tender.</p></div>
+}
+
 function Shell() {
   const { pathname } = useLocation()
   const meta = useApi<Meta>('/api/meta')
-  const here = NAV.find(([to]) => (to === '/' ? pathname === '/' : pathname.startsWith(to)))
-  useEffect(() => { document.title = `${here?.[1] ?? 'Page not found'} | TenderLens` }, [here])
+  const [said, setSaid] = useState('')
+  const first = useRef(true)
+  useEffect(() => {
+    const say = () => { if (!first.current) setSaid(document.title.replace(' | TenderLens', '')) }
+    window.addEventListener('titlechange', say)
+    return () => window.removeEventListener('titlechange', say)
+  }, [])
+  useEffect(() => { // the first page is announced by the browser itself
+    if (first.current) { const t = setTimeout(() => { first.current = false }, 1500); return () => clearTimeout(t) }
+    keepFocus()
+  }, [pathname])
   return (
     <div className="lg:flex">
       <a href="#main" className="btn absolute left-2 top-2 z-20 -translate-y-20 focus:translate-y-0">Skip to content</a>
@@ -39,7 +54,8 @@ function Shell() {
         </div>
         <p className="mt-auto hidden p-5 text-sm text-white/75 lg:block">Real public records from Assam and Himachal Pradesh, 2012 to 2023. Risk indicators are not proof of corruption.</p>
       </nav>
-      <main id="main" className="min-w-0 flex-1">
+      <main id="main" tabIndex={-1} className="min-w-0 flex-1">
+        <p role="status" className="sr-only">{said}</p>
         {!!meta.data?.sample && <p className="bg-amberwash px-4 py-2 text-amber">This is a small test build with {meta.data.sample} records per source. Counts are not for the full data.</p>}
         <Routes>
           <Route path="/" element={<Overview />} />
@@ -54,7 +70,7 @@ function Shell() {
           <Route path="/cases/:id/compare" element={<CompareTenders />} />
           <Route path="/rti" element={<RtiHome />} />
           <Route path="/rti/:id" element={<RtiDrafts />} />
-          <Route path="*" element={<div className="p-6"><h1>Page not found</h1><p className="mt-2">Go to the <Link to="/tenders">Tender Explorer</Link> to search for a tender.</p></div>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </div>

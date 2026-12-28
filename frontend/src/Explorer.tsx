@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { count, day, money, STATE, useApi, type Meta, type Page, type State, type SupplierDetail, type Tender } from './api'
 import TenderDetail from './TenderDetail'
-import { Failed, Loading, StateTag } from './ui'
+import { Failed, Loading, StateTag, useTitle } from './ui'
 
 const FILTERS = ['q', 'state', 'fy', 'category', 'org', 'buyer', 'supplier', 'supplier_id', 'pincode', 'min_value', 'max_value', 'bidders', 'indicator', 'indicator_state', 'any_indicator', 'quality', 'sort', 'page']
 const SHORT: Record<string, string> = { F1: 'Single bid', F2a: 'Under 21 days', F2b: 'Short for its group', F3: 'Far from estimate', F7: 'Cancelled or re-tendered' }
@@ -41,6 +41,7 @@ function Row({ t, here, to }: { t: Tender; here: boolean; to: string }) {
 
 export default function Explorer() {
   const { ocid } = useParams()
+  useTitle(ocid ? undefined : 'Tender Explorer')
   const [params, setParams] = useSearchParams()
   const [open, setOpen] = useState(false)
   const meta = useApi<Meta>('/api/meta').data
@@ -94,7 +95,7 @@ export default function Explorer() {
           </div>
         </form>
         {at('supplier_id') && <p className="border-b border-line bg-wash px-3 py-2 text-sm">Won by {firm ? <Link to={`/suppliers/${firm.supplier_id}`}>{firm.name}</Link> : 'one supplier'} (provisional name grouping). <button className="text-blue underline underline-offset-2" onClick={() => set({ supplier_id: '' })}>Show all winners</button></p>}
-        <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-2 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line px-3 py-2 text-sm">
           <p role="status">{list.data ? `${count(list.data.total)} tender${list.data.total === 1 ? '' : 's'}` : 'Searching…'}{used + (at('q') ? 1 : 0) > 0 && <Link className="ml-3" to="/tenders">Clear all</Link>}</p>
           <label className="flex items-center gap-2">Sort<select className="field w-auto" value={at('sort') || 'newest'} onChange={(e) => set({ sort: e.target.value })}><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="value">Highest estimate</option><option value="window">Shortest bidding time</option><option value="gap">Highest award against estimate</option></select></label>
         </div>
@@ -103,14 +104,14 @@ export default function Explorer() {
             <ul>{items.map((t) => <Row key={t.ocid} t={t} here={t.ocid === shown} to={`/tenders/${encodeURIComponent(t.ocid)}?${query}`} />)}</ul>
           ) : <div className="p-6"><p className="font-medium">No tenders match these filters.</p><p className="mt-1 text-soft">Try fewer words, or <Link to="/tenders">clear all filters</Link>.</p></div>}
         </div>
-        <div className="flex items-center justify-between border-t border-line px-3 py-2 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-1 border-t border-line px-3 py-2 text-sm">
           <button className="btn" disabled={page <= 1} onClick={() => set({ page: String(page - 1) })}><ChevronLeft size={16} aria-hidden />Previous</button>
-          <span className="tabular-nums">Page {count(page)} of {count(pages)}</span>
+          <span role="status" className="tabular-nums">Page {count(page)} of {count(pages)}</span>
           <button className="btn" disabled={page >= pages} onClick={() => set({ page: String(page + 1) })}>Next<ChevronRight size={16} aria-hidden /></button>
         </div>
       </section>
       <section aria-label="Tender details" className={`relative min-w-0 lg:overflow-y-auto ${ocid ? '' : 'max-lg:hidden'}`}>
-        <Link to={back} className="m-3 inline-flex items-center gap-1 lg:hidden"><ChevronLeft size={16} aria-hidden />Back to the list</Link>
+        <Link to={back} className="hit m-3 gap-1 lg:hidden"><ChevronLeft size={16} aria-hidden />Back to the list</Link>
         {shown && <TenderDetail key={shown} ocid={shown} />}
       </section>
     </div>

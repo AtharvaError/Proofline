@@ -91,4 +91,4 @@ Saved cases are kept in `data/cases.sqlite` on your computer. They are not in Gi
 
 ## Documents
 
-[Project context](docs/PROJECT_CONTEXT.md) · [Architecture](docs/ARCHITECTURE.md) · [Repository analysis](docs/REPOSITORY_ANALYSIS.md) · [Data sources](docs/DATA_SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Indicators](docs/INDICATOR_SPECIFICATIONS.md) · [Name linking](docs/NAME_LINKING.md) · [API](docs/API_DESIGN.md) · [Case studies](docs/CASE_STUDIES.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md) · [Changelog](docs/CHANGELOG.md)
+[Project context](docs/PROJECT_CONTEXT.md) · [Architecture](docs/ARCHITECTURE.md) · [Repository analysis](docs/REPOSITORY_ANALYSIS.md) · [Data sources](docs/DATA_SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Indicators](docs/INDICATOR_SPECIFICATIONS.md) · [Name linking](docs/NAME_LINKING.md) · [API](docs/API_DESIGN.md) · [Case studies](docs/CASE_STUDIES.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md) · [Changelog](docs/CHANGELOG.md)

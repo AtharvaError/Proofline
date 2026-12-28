@@ -1,5 +1,5 @@
-import { AlertTriangle, CircleHelp, Flag, Minus, X } from 'lucide-react'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { AlertTriangle, CircleHelp, ExternalLink, Flag, Minus, X } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { FIX, STATE, type Coverage, type Indicator, type State } from './api'
 
 const LOOK: Record<State, [typeof Flag, string]> = {
@@ -15,6 +15,41 @@ export function StateTag({ state, children }: { state: State; children?: ReactNo
 export function FixTag({ status }: { status: string }) {
   const look = status === 'CONFLICT' || status === 'INVALID' ? 'bg-amberwash text-amber border-amber/30' : 'bg-page text-soft border-line'
   return <span className={`inline-block rounded border px-1.5 text-[13px] font-medium ${look}`}>{FIX[status] ?? status}</span>
+}
+
+/** A title of its own for every page. The shell reads it out when it changes. */
+export function useTitle(title: string | undefined) {
+  useEffect(() => {
+    if (!title) return
+    document.title = `${title} | TenderLens`
+    window.dispatchEvent(new Event('titlechange'))
+  }, [title])
+}
+
+/** When the focused control has just gone away, put focus on the page and not at the very top of the document. */
+export const keepFocus = () => setTimeout(() => { if (document.activeElement === document.body) document.getElementById('main')?.focus({ preventScroll: true }) }, 50)
+
+export const Out = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noreferrer">{children}<ExternalLink size={13} className="ml-1 inline align-baseline" aria-label="(opens in a new tab)" /></a>
+
+/** Holds a wide table. It becomes a tab stop only while it really scrolls, so the keyboard can scroll it. */
+export function Wide({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [scrolls, setScrolls] = useState(false)
+  useEffect(() => {
+    const box = ref.current
+    if (!box || !('ResizeObserver' in window)) return
+    const look = new ResizeObserver(() => setScrolls(box.scrollWidth > box.clientWidth + 1))
+    look.observe(box)
+    if (box.firstElementChild) look.observe(box.firstElementChild)
+    return () => look.disconnect()
+  }, [])
+  return <div ref={ref} className={`overflow-x-auto ${className}`} {...(scrolls && { tabIndex: 0, role: 'group', 'aria-label': 'Table, scrolls sideways' })}>{children}</div>
+}
+
+/** A page that could not be shown. It still has a heading and a title. */
+export function PageError({ title, error, retry, children }: { title: string; error: Error; retry?: () => void; children?: ReactNode }) {
+  useTitle(title)
+  return <div className="p-4 sm:p-6">{children}<h1 className="mt-2">{title}</h1><Failed error={error} retry={retry} /></div>
 }
 
 export const Loading = ({ what }: { what: string }) => <p role="status" className="p-6 text-soft">Loading {what}…</p>
@@ -68,8 +103,8 @@ export function WindowRuler({ x }: { x: Indicator }) {
         {marks.map((m) => <line key={m.name} x1={px(m.at)} x2={px(m.at)} y1="2" y2="34" stroke={m.color} strokeWidth="2.5" strokeDasharray={m.dash} vectorEffect="non-scaling-stroke" />)}
       </svg>
       <figcaption className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-        <span className="flex items-center gap-1.5"><i className="h-2.5 w-4" style={{ background: hit ? 'var(--color-red)' : '#2f6ea5' }} />This tender: <b>{x.value} days</b></span>
-        {marks.map((m) => <span key={m.name} className="flex items-center gap-1.5"><i className="h-3.5 border-l-[2.5px]" style={{ borderColor: m.color, borderStyle: m.dash ? 'dashed' : 'solid' }} />{m.name}: <b>{+m.at.toFixed(1)} days</b></span>)}
+        <span className="flex items-center gap-1.5"><i className="mark h-2.5 w-4" style={{ background: hit ? 'var(--color-red)' : '#2f6ea5' }} />This tender: <b>{x.value} days</b></span>
+        {marks.map((m) => <span key={m.name} className="flex items-center gap-1.5"><i className="mark h-3.5 border-l-[2.5px]" style={{ borderColor: m.color, borderStyle: m.dash ? 'dashed' : 'solid' }} />{m.name}: <b>{+m.at.toFixed(1)} days</b></span>)}
         <span className="text-soft">{step === 1 ? 'One tick per day' : `One tick per ${step} days`}</span>
       </figcaption>
     </figure>
@@ -93,9 +128,9 @@ export function PriceRuler({ x }: { x: Indicator }) {
         <line x1={px(x.value)} x2={px(x.value)} y1="0" y2="34" stroke={color} strokeWidth="5" vectorEffect="non-scaling-stroke" />
       </svg>
       <figcaption className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-        <span className="flex items-center gap-1.5"><i className="h-3.5 w-1" style={{ background: color }} />This award: <b>{pct(x.value)} of the estimate</b></span>
-        <span className="flex items-center gap-1.5"><i className="h-3 w-4 bg-unknown/55" />Usual range: <b>{pct(low)} to {pct(high)}</b></span>
-        <span className="flex items-center gap-1.5"><i className="h-3.5 border-l-2 border-dashed border-ink" />Equal to the estimate</span>
+        <span className="flex items-center gap-1.5"><i className="mark h-3.5 w-1" style={{ background: color }} />This award: <b>{pct(x.value)} of the estimate</b></span>
+        <span className="flex items-center gap-1.5"><i className="mark h-3 w-4 bg-unknown/55" />Usual range: <b>{pct(low)} to {pct(high)}</b></span>
+        <span className="flex items-center gap-1.5"><i className="mark h-3.5 border-l-2 border-dashed border-ink" />Equal to the estimate</span>
       </figcaption>
     </figure>
   )
@@ -104,7 +139,7 @@ export function PriceRuler({ x }: { x: Indicator }) {
 export function CoverageTable({ rows }: { rows: Coverage[] }) {
   const states = [...new Set(rows.map((r) => r.state))]
   return (
-    <div className="overflow-x-auto">
+    <Wide>
       <table className="table w-full">
         <caption className="sr-only">Share of tenders that have each field, by state</caption>
         <thead><tr><th scope="col">Field</th>{states.map((s) => <th scope="col" key={s}>{s}</th>)}</tr></thead>
@@ -112,11 +147,11 @@ export function CoverageTable({ rows }: { rows: Coverage[] }) {
           <tr key={f}><td>{f}</td>{states.map((s) => {
             const r = rows.find((x) => x.field === f && x.state === s)!
             const share = (100 * r.present) / r.tenders
-            return <td key={s}><div className="flex items-center gap-3"><span className="h-2 w-24 shrink-0 bg-rule"><span className="block h-full bg-[#2f6ea5]" style={{ width: `${share}%` }} /></span>
+            return <td key={s}><div className="flex items-center gap-3"><span className="mark h-2 w-24 shrink-0 bg-rule"><span className="block h-full bg-[#2f6ea5]" style={{ width: `${share}%` }} /></span>
               <span className={share < 50 ? 'font-semibold' : ''}>{share === 100 ? '100' : Math.min(99.9, share).toFixed(1)}%</span></div></td>
           })}</tr>
         ))}</tbody>
       </table>
-    </div>
+    </Wide>
   )
 }

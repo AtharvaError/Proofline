@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'react-router'
 import { count, day, FIX, show, useApi, type LedgerRow, type Page, type Quality as Data } from './api'
 import NameLinks from './NameLinks'
-import { CoverageTable, Failed, FixTag, Loading } from './ui'
+import { CoverageTable, Failed, FixTag, Loading, Out, PageError, useTitle, Wide } from './ui'
 
 const MEANING: Record<string, string> = {
   REPAIRED: 'Only one reading was possible', INFERRED: 'Two readings were possible, and one was chosen for a stated reason', FLAGGED: 'Kept or left empty, not guessed',
@@ -23,9 +23,9 @@ function Ledger({ kinds }: { kinds: Data['kinds'] }) {
       </div>
       {error ? <Failed error={error} retry={refetch} /> : !data ? <Loading what="the ledger" /> : <>
         <p role="status" className="text-sm">{count(data.total)} entries</p>
-        <div className="overflow-x-auto"><table className="table w-full text-sm"><thead><tr><th scope="col">Tender</th><th scope="col">Field</th><th scope="col">In the source</th><th scope="col">After cleaning</th><th scope="col">Status and reason</th></tr></thead>
-          <tbody>{data.items.map((l, i) => <tr key={i}><td className="break-all"><Link to={`/tenders/${encodeURIComponent(l.ocid!)}`}>{l.ocid}</Link></td><td className="break-all">{l.field}</td><td>{show(l.original)}</td><td>{l.normalized ?? 'Left empty'}</td><td className="min-w-56"><FixTag status={l.status} /> {l.reason}</td></tr>)}</tbody></table></div>
-        <div className="mt-3 flex items-center gap-3 text-sm"><button className="btn" disabled={page <= 1} onClick={() => set('page', String(page - 1))}>Previous</button>Page {count(page)} of {count(Math.max(1, Math.ceil(data.total / 15)))}<button className="btn" disabled={page * 15 >= data.total} onClick={() => set('page', String(page + 1))}>Next</button></div>
+        <Wide><table className="table w-full text-sm"><thead><tr><th scope="col">Tender</th><th scope="col">Field</th><th scope="col">In the source</th><th scope="col">After cleaning</th><th scope="col">Status and reason</th></tr></thead>
+          <tbody>{data.items.map((l, i) => <tr key={i}><td className="break-all"><Link to={`/tenders/${encodeURIComponent(l.ocid!)}`}>{l.ocid}</Link></td><td className="break-all">{l.field}</td><td>{show(l.original)}</td><td>{l.normalized ?? 'Left empty'}</td><td className="min-w-56"><FixTag status={l.status} /> {l.reason}</td></tr>)}</tbody></table></Wide>
+        <div className="mt-3 flex items-center gap-3 text-sm"><button className="btn" disabled={page <= 1} onClick={() => set('page', String(page - 1))}>Previous</button><span role="status">Page {count(page)} of {count(Math.max(1, Math.ceil(data.total / 15)))}</span><button className="btn" disabled={page * 15 >= data.total} onClick={() => set('page', String(page + 1))}>Next</button></div>
       </>}
     </section>
   )
@@ -33,7 +33,8 @@ function Ledger({ kinds }: { kinds: Data['kinds'] }) {
 
 export default function Quality() {
   const { data, error, refetch } = useApi<Data>('/api/quality')
-  if (error) return <Failed error={error} retry={refetch} />
+  useTitle('Data Quality')
+  if (error) return <PageError title="Data Quality" error={error} retry={refetch} />
   if (!data) return <Loading what="data quality" />
   const b = data.bid_counts, d = data.date_orders
   return (
@@ -52,8 +53,8 @@ export default function Quality() {
 
       <section className="panel p-4 sm:p-5"><h2>Changes by type</h2>
         <dl className="my-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">{Object.entries(MEANING).map(([k, v]) => <div key={k} className="flex items-baseline gap-2"><dt><FixTag status={k} /></dt><dd className="text-soft">{v}</dd></div>)}</dl>
-        <div className="overflow-x-auto"><table className="table w-full text-sm"><thead><tr><th scope="col">Change</th><th scope="col">Status</th><th scope="col" className="num">Entries</th><th scope="col">Example: source</th><th scope="col">Example: after</th><th scope="col">Reason</th></tr></thead>
-          <tbody>{data.kinds.map((k) => <tr key={k.transformation + k.status}><td>{k.transformation}</td><td><FixTag status={k.status} /></td><td className="num">{count(k.n)}</td><td>{show(k.original)}</td><td>{k.normalized ?? 'Left empty'}</td><td className="min-w-56">{k.reason}</td></tr>)}</tbody></table></div></section>
+        <Wide><table className="table w-full text-sm"><thead><tr><th scope="col">Change</th><th scope="col">Status</th><th scope="col" className="num">Entries</th><th scope="col">Example: source</th><th scope="col">Example: after</th><th scope="col">Reason</th></tr></thead>
+          <tbody>{data.kinds.map((k) => <tr key={k.transformation + k.status}><td>{k.transformation}</td><td><FixTag status={k.status} /></td><td className="num">{count(k.n)}</td><td>{show(k.original)}</td><td>{k.normalized ?? 'Left empty'}</td><td className="min-w-56">{k.reason}</td></tr>)}</tbody></table></Wide></section>
 
       <Ledger kinds={data.kinds} />
 
@@ -62,7 +63,7 @@ export default function Quality() {
       <section className="panel p-4 sm:p-5"><h2>Fields present in each source</h2><CoverageTable rows={data.coverage} /></section>
 
       <section className="panel p-4 sm:p-5"><h2>Source files</h2>
-        <ul className="mt-2 space-y-4">{data.sources.map((s) => <li key={s.key}><a href={s.link} target="_blank" rel="noreferrer">{s.title}</a><br />Licence: {s.licence}. {(s.bytes / 1e6).toFixed(1)} MB.<br /><span className="break-all text-sm text-soft">{s.file}, SHA-256 {s.sha256}</span></li>)}</ul>
+        <ul className="mt-2 space-y-4">{data.sources.map((s) => <li key={s.key}><Out href={s.link}>{s.title}</Out><br />Licence: {s.licence}. {(s.bytes / 1e6).toFixed(1)} MB.<br /><span className="break-all text-sm text-soft">{s.file}, SHA-256 {s.sha256}</span></li>)}</ul>
         <p className="mt-4 text-sm text-soft">Processed on {day(data.run.processed_at)} with cleaning rules version {data.run.normaliser_version}.</p></section>
     </div>
   )
