@@ -1,0 +1,43 @@
+# Architecture
+
+```
+data/raw  ──►  pipeline/normalize.py  ──►  Parquet  ──►  backend (DuckDB)  ──►  React
+                      │                      ▲                 │
+                      ▼                      │                 │ replay: same normalise + engine code,
+               engine/indicators.py ─────────┘ ◄───────────────┘ run again from the raw record
+                      ▲
+               config/indicators.yaml
+```
+
+One Python process serves the API and the built site. There is no database server, no queue and no outside service.
+
+## Decisions
+| Decision | Why | Cost |
+|---|---|---|
+| Parquet files read by in-memory DuckDB | No server, fast filters, easy to inspect | Read-only. Phase 3 cases will need a small writable store |
+| One normaliser used by both pipeline and replay | A replay really starts from the raw record | A bug in it affects both, so `tests/test_data.py` recalculates F1 and F2a with separate code |
+| Thresholds only in `config/indicators.yaml` | One place to change and to cite | Any edit means a pipeline rerun. Replay reports a mismatch until then |
+| Raw record stored with its SHA-256 | A changed record is noticed | The hash is of our sorted JSON copy, not the publisher's bytes. The whole source file is hashed too |
+| Flat folders, not the deeper tree in the brief | About ten source files do not need twenty folders | Split a file when it gets hard to read |
+| No calculations in the frontend | One source of truth | None |
+
+## Pipeline stages (`pipeline/run.py`)
+1. Fingerprint the source files.
+2. Stream records, clean them, log each change. Stop on a duplicate ID, or if any Assam date fits only the usual year-month-day order.
+3. Match CPPP awards by exact tender ID and state. Log counts that differ.
+4. Group names that are identical after normalising. Give individuals a code.
+5. Build comparison groups.
+6. Run the indicators and store inputs, calculation, explanation and fingerprint.
+7. Swap the finished folder in. A failed run leaves the old data in place.
+
+## Replay
+The eight steps come from the stored calculation. Alongside them, `verify` hashes the stored record, cleans it again, rebuilds the comparison group, recalculates, and compares fingerprints. It proves the result follows from the record and the rules. It does not prove the record is true.
+
+## Measured on the build laptop
+47,460 tenders. Data build: 77 to 109 seconds. Processed data: 36 MB. Server memory: about 110 MB. Search: about 0.13 to 0.18 seconds. Replay: about 0.2 seconds.
+
+## Security and privacy
+- Every query uses bound parameters. All inputs have length or range limits.
+- The API is read-only. It binds to this computer unless told otherwise.
+- Names judged to be individuals become "Contractor C-n" before they leave the API. Contact fields are withheld.
+- Judging firm or person is rule-based and can be wrong. Names inside titles and descriptions are not detected.

@@ -1,0 +1,58 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Building2, Database, Flag, LayoutList, Table2 } from 'lucide-react'
+import { StrictMode, useEffect } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router'
+import { useApi, type Meta } from './api'
+import Explorer from './Explorer'
+import './index.css'
+import Overview from './Overview'
+import Quality from './Quality'
+import RedFlags from './RedFlags'
+import Suppliers, { SupplierPage } from './Suppliers'
+
+const NAV = [['/', 'Overview', Table2], ['/tenders', 'Tender Explorer', LayoutList], ['/red-flags', 'Red Flags', Flag], ['/suppliers', 'Suppliers', Building2], ['/data-quality', 'Data Quality', Database]] as const
+const LATER = [['Price Intelligence', 2], ['Relationship Network', 3], ['Investigations', 3], ['RTI Briefs', 3]] as const
+
+function Shell() {
+  const { pathname } = useLocation()
+  const meta = useApi<Meta>('/api/meta')
+  const here = NAV.find(([to]) => (to === '/' ? pathname === '/' : pathname.startsWith(to)))
+  useEffect(() => { document.title = `${here?.[1] ?? 'Page not found'} | TenderLens` }, [here])
+  return (
+    <div className="lg:flex">
+      <a href="#main" className="btn absolute left-2 top-2 z-20 -translate-y-20 focus:translate-y-0">Skip to content</a>
+      <nav aria-label="Main" className="bg-ink text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-56 lg:shrink-0 lg:flex-col lg:overflow-y-auto">
+        <Link to="/" className="block px-4 pb-1 pt-3 font-head text-2xl font-semibold text-white no-underline lg:pt-5">TenderLens</Link>
+        <p className="hidden px-4 pb-4 text-sm text-white/75 lg:block">Every result can be rechecked from its source</p>
+        <ul className="flex overflow-x-auto px-2 pb-2 lg:block">
+          {NAV.map(([to, name, Icon]) => (
+            <li key={to}><NavLink to={to} end={to === '/'} className={({ isActive }) => `flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded px-3 text-white no-underline focus-visible:outline-white ${isActive ? 'bg-white/18 font-semibold' : 'hover:bg-white/10'}`}><Icon size={17} aria-hidden />{name}</NavLink></li>
+          ))}
+        </ul>
+        <div className="hidden px-5 pt-5 text-sm text-white/70 lg:block">
+          <p className="mb-1.5 border-t border-white/20 pt-4">Not built yet</p>
+          <ul>{LATER.map(([name, phase]) => <li key={name} className="flex justify-between py-1"><span>{name}</span><span className="whitespace-nowrap">Phase {phase}</span></li>)}</ul>
+        </div>
+        <p className="mt-auto hidden p-5 text-sm text-white/75 lg:block">Real public records from Assam and Himachal Pradesh, 2012 to 2023. Risk indicators are not proof of corruption.</p>
+      </nav>
+      <main id="main" className="min-w-0 flex-1">
+        {!!meta.data?.sample && <p className="bg-amberwash px-4 py-2 text-amber">This is a small test build with {meta.data.sample} records per source. Counts are not for the full data.</p>}
+        <Routes>
+          <Route path="/" element={<Overview />} />
+          <Route path="/tenders/:ocid?" element={<Explorer />} />
+          <Route path="/red-flags" element={<RedFlags />} />
+          <Route path="/suppliers" element={<Suppliers />} />
+          <Route path="/suppliers/:id" element={<SupplierPage />} />
+          <Route path="/data-quality" element={<Quality />} />
+          <Route path="*" element={<div className="p-6"><h1>Page not found</h1><p className="mt-2">Go to the <Link to="/tenders">Tender Explorer</Link> to search for a tender.</p></div>} />
+        </Routes>
+      </main>
+    </div>
+  )
+}
+
+const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: 1, refetchOnWindowFocus: false } } })
+createRoot(document.getElementById('root')!).render(
+  <StrictMode><QueryClientProvider client={client}><BrowserRouter><Shell /></BrowserRouter></QueryClientProvider></StrictMode>,
+)

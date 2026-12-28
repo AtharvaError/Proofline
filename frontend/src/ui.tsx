@@ -1,0 +1,122 @@
+import { AlertTriangle, CircleHelp, Flag, Minus, X } from 'lucide-react'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { FIX, STATE, type Coverage, type Indicator, type State } from './api'
+
+const LOOK: Record<State, [typeof Flag, string]> = {
+  TRIGGERED: [Flag, 'bg-redwash text-red border-red/30'],
+  NOT_TRIGGERED: [Minus, 'bg-wash text-blue border-blue/25'],
+  CANNOT_COMPUTE: [CircleHelp, 'bg-page text-soft border-line'],
+}
+export function StateTag({ state, children }: { state: State; children?: ReactNode }) {
+  const [Icon, look] = LOOK[state]
+  return <span className={`inline-flex shrink-0 items-center gap-1 rounded border px-1.5 py-0.5 text-[13px] font-medium ${look}`}><Icon size={13} aria-hidden />{children ?? STATE[state]}</span>
+}
+
+export function FixTag({ status }: { status: string }) {
+  const look = status === 'CONFLICT' || status === 'INVALID' ? 'bg-amberwash text-amber border-amber/30' : 'bg-page text-soft border-line'
+  return <span className={`inline-block rounded border px-1.5 text-[13px] font-medium ${look}`}>{FIX[status] ?? status}</span>
+}
+
+export const Loading = ({ what }: { what: string }) => <p role="status" className="p-6 text-soft">Loading {what}…</p>
+
+export function Failed({ error, retry }: { error: Error; retry?: () => void }) {
+  return (
+    <div role="alert" className="panel m-4 flex flex-wrap items-center gap-3 border-amber/40 bg-amberwash p-4">
+      <AlertTriangle size={18} className="text-amber" aria-hidden /><p>{error.message}</p>
+      {retry && <button className="btn" onClick={retry}>Try again</button>}
+    </div>
+  )
+}
+
+export function Dialog({ title, sub, onClose, children }: { title: string; sub?: string; onClose: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => { ref.current?.showModal() }, [])
+  return (
+    <dialog ref={ref} aria-label={title} onClose={onClose} onClick={(e) => e.target === ref.current && ref.current?.close()}
+      className="m-auto h-[92dvh] w-[min(1080px,96vw)] rounded-md bg-white text-ink">
+      <div className="flex h-full flex-col">
+        <header className="flex items-start justify-between gap-4 border-b border-line px-5 py-3">
+          <div className="min-w-0"><h2>{title}</h2>{sub && <p className="truncate text-sm text-soft">{sub}</p>}</div>
+          <button className="btn w-10 shrink-0 px-0" onClick={() => ref.current?.close()} aria-label="Close"><X size={18} aria-hidden /></button>
+        </header>
+        <div className="min-h-0 flex-1 overflow-auto">{children}</div>
+      </div>
+    </dialog>
+  )
+}
+
+/** The bidding window drawn as a ruler, one tick per day, against the limit it is judged by. */
+export function WindowRuler({ x }: { x: Indicator }) {
+  if (x.value == null || x.unit !== 'clear days') return null
+  const marks = [
+    x.threshold != null && { at: x.threshold, name: x.code === 'F2a' ? 'Rule minimum' : 'Shortest 5%', color: 'var(--color-ink)', dash: '' },
+    x.peer?.median != null && { at: x.peer.median, name: 'Middle tender', color: 'var(--color-soft)', dash: '3 3' },
+  ].filter((m) => !!m)
+  const top = Math.max(x.value, ...marks.map((m) => m.at)) * 1.08 + 1
+  const px = (d: number) => (d / top) * 600
+  const step = top > 150 ? 30 : top > 70 ? 7 : 1
+  const hit = x.state === 'TRIGGERED'
+  return (
+    <figure className="my-3">
+      <svg viewBox="0 0 600 44" preserveAspectRatio="none" className="block h-11 w-full" role="img"
+        aria-label={`${x.value} clear days. ${marks.map((m) => `${m.name}: ${+m.at.toFixed(1)}`).join('. ')}`}>
+        <rect x="0" y="10" width={px(x.value)} height="16" fill={hit ? 'var(--color-red)' : '#2f6ea5'} />
+        <line x1="0" x2="600" y1="34" y2="34" stroke="var(--color-line)" />
+        {Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => (
+          <line key={i} x1={px(i * step)} x2={px(i * step)} y1="34" y2={i % (step === 1 ? 7 : 5) ? 38 : 43} stroke="#8a97a8" vectorEffect="non-scaling-stroke" />
+        ))}
+        {marks.map((m) => <line key={m.name} x1={px(m.at)} x2={px(m.at)} y1="2" y2="34" stroke={m.color} strokeWidth="2.5" strokeDasharray={m.dash} vectorEffect="non-scaling-stroke" />)}
+      </svg>
+      <figcaption className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <span className="flex items-center gap-1.5"><i className="h-2.5 w-4" style={{ background: hit ? 'var(--color-red)' : '#2f6ea5' }} />This tender: <b>{x.value} days</b></span>
+        {marks.map((m) => <span key={m.name} className="flex items-center gap-1.5"><i className="h-3.5 border-l-[2.5px]" style={{ borderColor: m.color, borderStyle: m.dash ? 'dashed' : 'solid' }} />{m.name}: <b>{+m.at.toFixed(1)} days</b></span>)}
+        <span className="text-soft">{step === 1 ? 'One tick per day' : `One tick per ${step} days`}</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+/** The award as a share of the estimate, against the usual range for similar tenders. */
+export function PriceRuler({ x }: { x: Indicator }) {
+  if (x.code !== 'F3' || x.value == null || x.peer?.low == null || x.peer.high == null) return null
+  const low = Math.max(0, x.peer.low), high = x.peer.high
+  const top = Math.max(x.value, high, 1) * 1.1
+  const px = (v: number) => (v / top) * 600
+  const pct = (v: number) => `${(100 * v).toFixed(1)}%`
+  const color = x.state === 'TRIGGERED' ? 'var(--color-red)' : '#2f6ea5'
+  return (
+    <figure className="my-3">
+      <svg viewBox="0 0 600 44" preserveAspectRatio="none" className="block h-11 w-full" role="img" aria-label={`Award ${pct(x.value)} of the estimate. Usual range ${pct(low)} to ${pct(high)}.`}>
+        <rect x={px(low)} y="4" width={px(high) - px(low)} height="28" fill="var(--color-unknown)" opacity="0.55" />
+        <line x1="0" x2="600" y1="34" y2="34" stroke="#8a97a8" vectorEffect="non-scaling-stroke" />
+        <line x1={px(1)} x2={px(1)} y1="2" y2="42" stroke="var(--color-ink)" strokeWidth="2" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
+        <line x1={px(x.value)} x2={px(x.value)} y1="0" y2="34" stroke={color} strokeWidth="5" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <figcaption className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <span className="flex items-center gap-1.5"><i className="h-3.5 w-1" style={{ background: color }} />This award: <b>{pct(x.value)} of the estimate</b></span>
+        <span className="flex items-center gap-1.5"><i className="h-3 w-4 bg-unknown/55" />Usual range: <b>{pct(low)} to {pct(high)}</b></span>
+        <span className="flex items-center gap-1.5"><i className="h-3.5 border-l-2 border-dashed border-ink" />Equal to the estimate</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+export function CoverageTable({ rows }: { rows: Coverage[] }) {
+  const states = [...new Set(rows.map((r) => r.state))]
+  return (
+    <div className="overflow-x-auto">
+      <table className="table w-full">
+        <caption className="sr-only">Share of tenders that have each field, by state</caption>
+        <thead><tr><th scope="col">Field</th>{states.map((s) => <th scope="col" key={s}>{s}</th>)}</tr></thead>
+        <tbody>{[...new Set(rows.map((r) => r.field))].map((f) => (
+          <tr key={f}><td>{f}</td>{states.map((s) => {
+            const r = rows.find((x) => x.field === f && x.state === s)!
+            const share = (100 * r.present) / r.tenders
+            return <td key={s}><div className="flex items-center gap-3"><span className="h-2 w-24 shrink-0 bg-rule"><span className="block h-full bg-[#2f6ea5]" style={{ width: `${share}%` }} /></span>
+              <span className={share < 50 ? 'font-semibold' : ''}>{share === 100 ? '100' : Math.min(99.9, share).toFixed(1)}%</span></div></td>
+          })}</tr>
+        ))}</tbody>
+      </table>
+    </div>
+  )
+}

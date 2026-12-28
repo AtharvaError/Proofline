@@ -1,0 +1,317 @@
+﻿pair,name_a,state_a,name_b,state_b,tenders_a,tenders_b,same_tender,buyers_a,buyers_b,weight,draft_ai,person_1,person_2,note
+1,LUIT CONSTRUCTION,assam,Luit Construction,assam,12,12,,Public Health Engineering Department; Bodoland Territorial Council,Public Health Engineering Department; Bodoland Territorial Council,7.425,same,,,
+2,KAMAKHYA ENTERPRISE,assam,KAMAKHYA ENTERPRISES,assam,9,1,0,Public Health Engineering Department; Bodoland Territorial Council,Welfare of Plain Tribes and Backward Classes,1,unsure,,,"Short, common or differently formed name"
+3,CHARAK PHARMA PVT. LTD.,hp,M/s Harbans Pharma and Surgicals,assam,1,5,0,HP State Civil Supplies Corporation Limited,Animal Husbandry and Veterinary Department,57.482,different,,,
+4,JYOTI ENTERPRISE,assam,Jyoti Pharmaceuticals,assam,3,33,0,Guwahati Municipal Corporation; Public Health Engineering Department,Health and Family Welfare Department; Cooperation Department,57.482,different,,,
+5,K.B.S COMMERCIAL (P) LTD.,assam,KBS Commercial Private Limited,assam,3,1,0,Bodoland Territorial Council-WRD; Department of Water Resources,Department of Water Resources,1,same,,,
+6,Motor & General Sales Pvt Ltd,assam,Motor and General Sales Pvt Ltd,assam,2,2,,Directorate of Agriculture and Assam Seed Corporation; Health and Family Welfare Department,Directorate of Agriculture and Assam Seed Corporation; Health and Family Welfare Department,7.425,same,,,
+7,M/S. MANGAL ENTERPRISE,assam,M/s. Mandal Enterprise,assam,1,1,0,Directorate of Horticulture Assam,Public Works Roads Department,1,different,,,
+8,J M ENTERPRISE,assam,J.P. Enterprise,assam,5,1,0,Soil Conservation Department; Public Works Roads Department,Bodoland Territorial Council,57.482,different,,,
+9,Hrishita Private Limited,assam,Nishita Enterprise,assam,1,1,0,Assam Home Guards and Civil Defence Organization,Public Health Engineering Department,57.482,different,,,
+10,M/S ANUPAMA ENTERPRISE,assam,M/s. Anupama Enterprise,assam,8,8,,Pr. Chief Conservator of Forest and Head of Forest Force; Guwahati Municipal Corporation,Pr. Chief Conservator of Forest and Head of Forest Force; Guwahati Municipal Corporation,7.425,same,,,
+11,J.D.Enterprise,assam,MS J D ENTERPRISE,assam,83,1,0,Directorate of Agriculture and Assam Seed Corporation; National Health Mission,Bodoland Territorial Council-PWD,1,same,,,
+12,M/S BHARALI ASSOCIATES,assam,M/S BHARATI ASSOCIATES,assam,7,23,0,Guwahati Municipal Corporation,Guwahati Municipal Corporation; Industries and Commerce Department,1,different,,,
+13,NeoGeoInfo Technologies,assam,NeoGeoInfo Technologies Private Limited,assam,2,3,0,Directorate of Land Records and Survey etc. Assam; Science Technology and Climate Change Department,Directorate of Land Records and Survey etc. Assam; Finance Department,1,same,,,
+14,MAA LAXMI ENTERPRISE,assam,MAHALUXMI ENTERPRISES,hp,1,1,0,Bodoland Territorial Council,HP State Civil Supplies Corporation Limited,1,different,,,
+15,BIKASH ENTERPRISE,assam,Bikash Enterprises,assam,6,65,0,Guwahati Municipal Corporation,Public Works Roads Department; Public Works Building and NH Department,1,unsure,,,"Short, common or differently formed name"
+16,A D CONSTRUCTION,assam,M/s A.P Construction,assam,1,1,0,Irrigation Department,Public Works Roads Department,57.482,different,,,
+17,B Enterprise,assam,KB ENTERPRISE,assam,1,3,0,Public Health Engineering Department,Industries and Commerce Department; Bodoland Territorial Council,57.482,different,,,
+18,M/S P B ENTERPRISE,assam,P. M. ENTERPRISE,assam,3,1,0,Public Works Roads Department,Food Civil Supplies and Consumer Affairs Department,57.482,different,,,
+19,M/S S. B. ENTERPRISE,assam,MS SB ENTERPRISES,assam,85,25,0,National Health Mission; Assam Power Distribution Company Ltd,Public Works Building and NH Department; National Health Mission,1,unsure,,,"Short, common or differently formed name"
+20,DSK CONSTRUCTION,assam,DSK CONSTRUCTIONS,assam,2,2,0,Public Works Roads Department,Welfare of Plain Tribes and Backward Classes,1,unsure,,,"Short, common or differently formed name"
+21,C.K. ENTERPRISE,assam,KB ENTERPRISE,assam,3,3,0,Directorate of Agriculture and Assam Seed Corporation; Directorate of Horticulture Assam,Industries and Commerce Department; Bodoland Territorial Council,57.482,different,,,
+22,MS SB ENTERPRISES,assam,S & B ENTERPRISE,assam,25,1,0,Public Works Building and NH Department; National Health Mission,National Health Mission,1,unsure,,,"Short, common or differently formed name"
+23,GNOSIS PHARMACEUTICALS PVT LTD,assam,Geno Pharmaceuticals Pvt Ltd,assam,1,1,0,Health and Family Welfare Department,National Health Mission,57.482,different,,,
+24,AJ Enterprise,assam,maa enterprises,assam,5,6,0,Public Works Roads Department; Public Health Engineering Department,Cooperation Department; Animal Husbandry and Veterinary Department,57.482,different,,,
+25,M/S N.A. Enterprise,assam,N N Enterprise,assam,4,2,0,Public Health Engineering Department; National Health Mission,Public Works Roads Department,57.482,different,,,
+26,M/S M S Enterprise,assam,M/S M.S.ENTERPRISE,assam,7,7,,Public Works Roads Department; Public Health Engineering Department,Public Works Roads Department; Public Health Engineering Department,7.425,same,,,
+27,DM ENTERPRISE,assam,M/S B D ENTERPRISE,assam,1,1,0,Public Health Engineering Department,Welfare of Plain Tribes and Backward Classes,57.482,different,,,
+28,CBRE South Asia Private Limited,assam,LEA Associates South Asia Pvt. Ltd.,assam,1,12,0,Assam State Transport Corporation,Department of Water Resources; Assam State Disaster Management Authority,57.482,different,,,
+29,B K ENTERPRISE,assam,BM ENTERPRISE,assam,12,6,1,Welfare of Plain Tribes and Backward Classes; Public Health Engineering Department,Guwahati Municipal Corporation; Public Health Engineering Department,57.482,different,,,
+30,M/S NIKI CONSTRUCTION,assam,MS NIKI CONSTRUCTION,assam,2,1,0,Department of Water Resources; Public Works Roads Department,Department of Water Resources,1,same,,,
+31,M/S TRISHUL ASSOCIATES,assam,MS Trishul Associates,assam,1,10,0,Public Health Engineering Department,Public Works Roads Department; Department of Water Resources,1,same,,,
+32,RGT Group,assam,Raj Group,assam,2,2,0,Welfare of Plain Tribes and Backward Classes,Department of Tourism,1,different,,,
+33,BRAHMAPUTRA ENTERPRISES,assam,MS BRAHMAPUTRA ENTERPRISE,assam,1,2,0,Public Health Engineering Department,Public Health Engineering Department,1,unsure,,,"Short, common or differently formed name"
+34,M/S P.G. ENTERPRISE,assam,P.G.ENTERPRISES,assam,2,1,0,National Health Mission,Department of Tourism,1,unsure,,,"Short, common or differently formed name"
+35,J.P. Enterprise,assam,M/S J AND P ENTERPRISE,assam,1,10,0,Bodoland Territorial Council,National Health Mission,1,unsure,,,"Short, common or differently formed name"
+36,ABB India Limited,assam,AFC India Limited,assam,1,2,0,Industries and Commerce Department,Department of Water Resources,1,different,,,
+37,WEST BENGAL ELECTRONICS INDUSTRY DEVELOPMENT CORPORATION LIMITED,assam,West Bengal Electronics Industry Development Corporation Limited,assam,3,3,,Principal Secretary-Department of Information Technology; Assam Power Generation Company Limited,Principal Secretary-Department of Information Technology; Assam Power Generation Company Limited,7.425,same,,,
+38,A.K. Traders,hp,AK Traders,assam,6,77,0,HP Irrigation and Public Health,Directorate of Agriculture and Assam Seed Corporation; Food Civil Supplies and Consumer Affairs Department,1,unsure,,,Same name in two states
+39,J.J.Associates,assam,MS JJ Associates,assam,13,13,0,Public Works Building and NH Department; Guwahati Metropolitan Development Authority,Home B; Public Works Building and NH Department,1,same,,,
+40,M/S P AND P ENTERPRISE,assam,PP ENTERPRISE,assam,2,1,0,Public Health Engineering Department,Public Works Roads Department,1,unsure,,,"Short, common or differently formed name"
+41,AECOM INDIA PRIVATE LIMTED,assam,AECOM India Private Limited,assam,2,2,0,Department of Water Resources,Assam Inland Water Transport Development Society,1,same,,,
+42,M/S PAKHI CONSTRUCTION,assam,M/S PASHA CONSTRUCTION,assam,1,1,0,Public Health Engineering Department,Public Health Engineering Department,57.482,different,,,
+43,A K TRADER,assam,A.K. Traders,hp,1,6,0,General Administration Department,HP Irrigation and Public Health,1,unsure,,,"Short, common or differently formed name"
+44,Brahmaputra Engineers,assam,M/S Brahamaputra Engineers,assam,5,5,0,Directorate of Agriculture and Assam Seed Corporation,Bodoland Territorial Council,1,unsure,,,"Spelling variant or different firm, the name alone does not say"
+45,PIPELINE ENGINEERING CONSULTANTS PRIVATE LIMITED,assam,Pipeline Engineering Consultants,assam,3,2,0,Industries and Commerce Department,Industries and Commerce Department,1,same,,,
+46,M/S S N Enterprise,assam,M/S SN ENTERPRISE,assam,10,10,,Bodoland Territorial Council; Public Health Engineering Department,Bodoland Territorial Council; Public Health Engineering Department,7.425,same,,,
+47,M/S S U ENTERPRISE,assam,S AND R ENTERPRISE,assam,1,3,0,Public Health Engineering Department,Guwahati Metropolitan Development Authority,57.482,different,,,
+48,A AND B ASSOCIATES,assam,B AND B Associates,assam,3,3,0,Directorate of Agriculture and Assam Seed Corporation,Assam Power Distribution Company Ltd; Assam Electricity Grid Corporation Ltd,57.482,different,,,
+49,M/S UNITED ENTERPRISES,assam,UNITED ENTERPRISE,assam,3,2,0,Information - Public Relations - Printing and Stationery Department; Pr. Chief Conservator of Forest and Head of Forest Force,Bodoland Territorial Council; Principal Secretary- P and RD- Assam Secretariat,1,unsure,,,"Short, common or differently formed name"
+50,M/S P D ENTERPRISE,assam,M/S P.G. ENTERPRISE,assam,33,2,0,Welfare of Plain Tribes and Backward Classes; Assam Power Distribution Company Ltd,National Health Mission,57.482,different,,,
+51,K. K. ENTERPRISE,assam,M/S KUKI ENTERPRISE,assam,25,1,0,National Health Mission; Department of Water Resources,Public Health Engineering Department,57.482,different,,,
+52,Ambika Enterprise,assam,Ambika enterprises,hp,2,1,0,Home B; Axom Sarba Siksha Abhijan Mission,HP State Civil Supplies Corporation Limited,1,unsure,,,"Short, common or differently formed name"
+53,MK Plastic,assam,P P Plastic,assam,13,1,0,Public Health Engineering Department,Public Health Engineering Department,1,different,,,
+54,M/S R.K. ENTERPRISE,assam,OK Enterprise,assam,43,49,2,Home B; Public Health Engineering Department,Assam Power Distribution Company Ltd; Public Health Engineering Department,57.482,different,,,
+55,AK CONSTRUCTION,hp,M/s Thakur Constructions,assam,1,12,0,PWD,Department of Water Resources,57.482,different,,,
+56,M/S P B CONSTRUCTION & SUPPLY,assam,PM CONSTRUCTION AND SUPPLY,assam,1,1,0,Public Works Building and NH Department,Health and Family Welfare Department,1,different,,,
+57,K.B.S COMMERCIAL (P) LTD.,assam,SBP Commercial Pvt Ltd,assam,3,1,0,Bodoland Territorial Council-WRD; Department of Water Resources,Public Works Building and NH Department,1,different,,,
+58,M/s MALI ENTERPRISES PRIVATE LIMITED,assam,maa enterprises,assam,1,6,0,Welfare of Plain Tribes and Backward Classes,Cooperation Department; Animal Husbandry and Veterinary Department,57.482,different,,,
+59,M/S D P ENTERPRISE,assam,MS D.P ENTERPRISE,assam,4,2,0,Guwahati Municipal Corporation; Public Works Building and NH Department,Welfare of Plain Tribes and Backward Classes,1,same,,,
+60,SOURA ENGINEERING,assam,Sehra Engineering,assam,2,3,0,Industries and Commerce Department,Assam Power Distribution Company Ltd,57.482,different,,,
+61,DSK CONSTRUCTION,assam,RS CONSTRUCTIONS,hp,2,1,0,Public Works Roads Department,HP Irrigation and Public Health,57.482,different,,,
+62,M R ENTERPRISE,assam,M/S M.R ENTERPRISE,assam,8,8,,Public Health Engineering Department; Public Works Building and NH Department,Public Health Engineering Department; Public Works Building and NH Department,7.425,same,,,
+63,M/S SUNITI CONSTRUCTION,assam,Suniti Construction Private Limited,assam,7,1,0,Guwahati Municipal Corporation; Public Works Roads Department,Public Works Roads Department,1,unsure,,,"Short, common or differently formed name"
+64,MS NILIMA ENTERPRISE,assam,NILIMA ENTERPRISE,assam,1,6,0,Public Works Building and NH Department,Directorate of Agriculture and Assam Seed Corporation; Assam Agricultural University,1,same,,,
+65,MOKSHA SALES & SERVICE,assam,Moksha Sales and Services,assam,2,3,0,Welfare of Plain Tribes and Backward Classes,Principal Secretary- P and RD- Assam Secretariat,1,same,,,
+66,M/S R S TRADING,assam,R AND S Trading,assam,3,1,0,Health and Family Welfare Department,Directorate of Agriculture and Assam Seed Corporation,1,unsure,,,"Short, common or differently formed name"
+67,D.B. ENTERPRISE,assam,M/S P B ENTERPRISE,assam,3,3,0,Public Works Roads Department; Secretariat Administration Department,Public Works Roads Department,57.482,different,,,
+68,BCS INDIA PRIVATE LIMITED,assam,SGS INDIA PRIVATE LIMITED,assam,1,3,0,Directorate of Agriculture and Assam Seed Corporation,Public Works Building and NH Department,1,different,,,
+69,M/S R B ENTERPRISE,assam,M/S R. B. Enterprise,assam,24,24,,Welfare of Plain Tribes and Backward Classes; National Health Mission,Welfare of Plain Tribes and Backward Classes; National Health Mission,7.425,same,,,
+70,SIEMENS LIMITED,assam,Siemens Limited,assam,4,4,,Assam Power Distribution Company Ltd; Assam Electricity Grid Corporation Ltd,Assam Power Distribution Company Ltd; Assam Electricity Grid Corporation Ltd,7.425,same,,,
+71,M/S S.A. ENTERPRISE,assam,Ms. K.A. Enterprise,assam,25,2,0,Department of Water Resources; Public Health Engineering Department,Soil Conservation Department,57.482,different,,,
+72,ESDS Software Solution Ltd,assam,ESDS Software Solution Pvt. Ltd.,assam,1,6,0,Public Health Engineering Department,Assam Power Distribution Company Ltd; Assam Power Generation Company Limited,1,same,,,
+73,M/S H.B. Associates,assam,MS H B Associates,assam,1,3,0,Pr. Chief Conservator of Forest and Head of Forest Force,Public Works Roads Department; Department of Water Resources,1,same,,,
+74,M/S AIYAN ENTERPRISE,assam,M/S. JIYAN ENTERPRISE,assam,2,13,0,Bodoland Territorial Council,Bodoland Territorial Council; Directorate of Agriculture and Assam Seed Corporation,57.482,different,,,
+75,GANAPATI ENTERPRISE,assam,GANPATI ENTERPRISE,assam,19,35,0,Assam Electricity Grid Corporation Ltd; Guwahati Municipal Corporation,Home B; Industries and Commerce Department,1,unsure,,,"Spelling variant or different firm, the name alone does not say"
+76,S AND R ENTERPRISE,assam,S R ENTERPRISE,assam,3,2,0,Guwahati Metropolitan Development Authority,Department of Tourism,1,unsure,,,"Short, common or differently formed name"
+77,M/S N B Enterprise,assam,M/S. N AND B ENTERPRISE,assam,10,4,0,Bodoland Territorial Council; Guwahati Municipal Corporation,Guwahati Municipal Corporation,1,unsure,,,"Short, common or differently formed name"
+78,M.B Enterprise,assam,M/S DMB ENTERPRISE,assam,26,1,0,National Health Mission; Public Health Engineering Department,Guwahati Municipal Corporation,57.482,different,,,
+79,M/S N.K. CONSTRUCTIONS,assam,MS N.K CONSTRUCTION,assam,10,15,0,Guwahati Municipal Corporation,National Health Mission; Public Works Building and NH Department,1,unsure,,,"Short, common or differently formed name"
+80,B R ENTERPRISE,assam,B.R.ENTERPRISES,assam,11,1,0,Public Health Engineering Department; Assam Power Distribution Company Ltd,Directorate of Horticulture Assam,1,unsure,,,"Short, common or differently formed name"
+81,M/s Shyama Construction,assam,Shyama Construction,assam,4,4,,Assam Power Distribution Company Ltd,Assam Power Distribution Company Ltd,7.425,same,,,
+82,A R ENTERPRISE,assam,R. ENTERPRISE,assam,17,10,0,Irrigation Department; Soil Conservation Department,Home B,57.482,different,,,
+83,Abdul Rahman Diet Contarctor and catering Services,assam,Abdul Rahman Diet Contractor and Catering Services,assam,2,1,0,Health and Family Welfare Department; Home B,Health and Family Welfare Department,1,same,,,
+84,M/S MAA ENTERPRISE,assam,maa enterprises,assam,7,6,0,Public Works Building and NH Department; Public Health Engineering Department,Cooperation Department; Animal Husbandry and Veterinary Department,1,unsure,,,"Short, common or differently formed name"
+85,MS S K ENTERPRISE,assam,Ms. K.A. Enterprise,assam,4,2,0,Guwahati Municipal Corporation; National Health Mission,Soil Conservation Department,57.482,different,,,
+86,H.N.SINGH AND COMPANY,hp,R N SINGH AND COMPANY,assam,10,2,0,HP Irrigation and Public Health,Health and Family Welfare Department; Industries and Commerce Department,1,different,,,
+87,Centum Workskills India Limited,assam,Centum Workskills India Ltd,assam,2,2,,Axom Sarba Siksha Abhijan Mission,Axom Sarba Siksha Abhijan Mission,7.425,same,,,
+88,CHOUDHARY ENTERPRISES,hp,Choudhury Enterprise,assam,2,9,0,Baddi Barotiwala Nalagarh Development Authority,Public Health Engineering Department; Guwahati Municipal Corporation,1,different,,,
+89,J & D ENTERPRISE,assam,MS J D ENTERPRISE,assam,2,1,0,Public Health Engineering Department,Bodoland Territorial Council-PWD,1,unsure,,,"Short, common or differently formed name"
+90,M/S SD ENTERPRISE,assam,M/s MRD ENTERPRISE,assam,22,1,0,Department of Water Resources; Guwahati Municipal Corporation,Guwahati Metropolitan Development Authority,57.482,different,,,
+91,M/S OM PARKASH DHIMAN AND SONS,hp,om parkash sharma and sons,hp,2,6,0,HP Irrigation and Public Health,PWD,57.482,different,,,
+92,SARAIGHAT ENTERPRISE,assam,saraighat security and services,assam,1,5,0,Pr. Chief Conservator of Forest and Head of Forest Force,Assam Agricultural University; Health and Family Welfare Department,57.482,different,,,
+93,Ms PM ENTERPRISE,assam,P. M. ENTERPRISE,assam,1,1,0,Social Welfare Department,Food Civil Supplies and Consumer Affairs Department,1,same,,,
+94,SUNITA ENTERPRISES,assam,Sunita Enterprises,assam,2,2,,Public Health Engineering Department; Industries and Commerce Department,Public Health Engineering Department; Industries and Commerce Department,7.425,same,,,
+95,J D CONSTRUCTION,assam,JD Construction,hp,9,1,0,Assam Power Distribution Company Ltd; National Health Mission,PWD,1,unsure,,,Same name in two states
+96,M/s Abhi Enterprise,assam,SATHI ENTERPRISE,assam,1,3,0,Bodoland Territorial Council,Public Health Engineering Department; Public Works Roads Department,57.482,different,,,
+97,M/s North Eastern Enterprise,assam,North East Project,assam,1,3,0,Pr. Chief Conservator of Forest and Head of Forest Force,Guwahati Municipal Corporation,57.482,different,,,
+98,ABM PRINTING PRESS,assam,Om Printing Press,assam,1,1,1,Elementary Education Department,Elementary Education Department,1,different,,,
+99,M.P. ENTERPRISE,assam,Ms PM ENTERPRISE,assam,5,1,0,Public Works Roads Department; Welfare of Plain Tribes and Backward Classes,Social Welfare Department,57.482,different,,,
+100,M/S M D ASSOCIATES,assam,R & D ASSOCIATES,assam,6,3,0,Bodoland Territorial Council; Public Health Engineering Department,Directorate of Agriculture and Assam Seed Corporation,57.482,different,,,
+101,M/S SD ENTERPRISE,assam,M/S SKD ENTERPRISE,assam,22,4,0,Department of Water Resources; Guwahati Municipal Corporation,Public Health Engineering Department; Bodoland Territorial Council,57.482,different,,,
+102,ROYAL ENTERPRISES,assam,ROYAL TRADING,assam,1,12,0,Secretariat Administration Department,Department of Water Resources; Principal Secretary-Department of Information Technology,57.482,different,,,
+103,SHRISTI ENTERPRISE,assam,Shri Sai Enterprise,assam,2,2,0,Public Works Building and NH Department,Public Works Building and NH Department,1,different,,,
+104,HI-TECH CORPORATION,assam,High Tech Enterprise,assam,18,1,0,Assam Electricity Grid Corporation Ltd,Public Health Engineering Department,57.482,different,,,
+105,M.H. CONSTRUCTION,assam,M/S M.H. CONSTRUCTION,assam,16,16,,Guwahati Municipal Corporation; Public Health Engineering Department,Guwahati Municipal Corporation; Public Health Engineering Department,7.425,same,,,
+106,M/S R B CONSTRUCTION,assam,R & B CONSTRUCTION,assam,9,1,0,Public Works Roads Department; Soil Conservation Department,Public Works Roads Department,1,unsure,,,"Short, common or differently formed name"
+107,ABB India Limited,assam,JCB India Limited,hp,1,1,0,Industries and Commerce Department,PWD,1,different,,,
+108,KB ENTERPRISE,assam,M/S B D ENTERPRISE,assam,3,1,0,Industries and Commerce Department; Bodoland Territorial Council,Welfare of Plain Tribes and Backward Classes,57.482,different,,,
+109,M/S RAJ ENTERPRISE,assam,Raj Enterprises,assam,5,1,0,Public Health Engineering Department; Indigenous and Tribal Faith and Culture Department,Assam Agricultural University,1,unsure,,,"Short, common or differently formed name"
+110,SUN SYNDICATE,assam,SYNDICATE ENGINEERING INDUSTRIES,assam,2,1,0,Health and Family Welfare Department,Industries and Commerce Department,57.482,different,,,
+111,M/S K D ASSOCIATES,assam,M/s K.N.D & Associates,assam,1,2,0,Directorate of Agriculture and Assam Seed Corporation,Department of Handloom Textile and Sericulture; Animal Husbandry and Veterinary Department,57.482,different,,,
+112,M/S MAZUMDAR ENTERPRISE,assam,M/S MAZUMDAR ENTERPRISES,assam,1,9,0,Public Health Engineering Department,Pr. Chief Conservator of Forest and Head of Forest Force; Guwahati Municipal Corporation,1,unsure,,,"Short, common or differently formed name"
+113,HADI PAVERB CONSTRUCTION,assam,M/S HADI PAVER CONSTRUCTION,assam,1,1,0,Public Works Roads Department,Public Health Engineering Department,1,same,,,
+114,J.K.COMMERCIAL,assam,K K COMMERCIAL,assam,25,1,0,Principal Secretary- P and RD- Assam Secretariat; Cooperation Department,Cooperation Department,1,different,,,
+115,KGM Enterprise,assam,OK Enterprise,assam,2,49,1,Public Health Engineering Department,Assam Power Distribution Company Ltd; Public Health Engineering Department,57.482,different,,,
+116,BEEKAY INDUSTRIES,assam,VEEKAY INDUSTRIES,assam,1,1,0,Assam Home Guards and Civil Defence Organization,Assam Electricity Grid Corporation Ltd,1,different,,,
+117,KALITA ELECTRICAL PVT LTD,assam,M/s KALITA CONSTRUCTION,assam,1,2,0,Assam Power Distribution Company Ltd,Department of Water Resources,57.482,different,,,
+118,DM ENTERPRISE,assam,Dream Enterprise,assam,1,2,0,Public Health Engineering Department,National Health Mission,57.482,different,,,
+119,M/S SAMIA CONSTRUCTION,assam,S A Construction,assam,12,4,0,Guwahati Municipal Corporation; Public Health Engineering Department,National Health Mission,57.482,different,,,
+120,AGH CONSTRUCTIONS,assam,AGH CONSTRUCTIONS PRIVATE LIMITED,assam,39,5,0,Public Works Roads Department; Directorate of Agriculture and Assam Seed Corporation,Public Works Roads Department; Bodoland Territorial Council-PWD,1,unsure,,,"Short, common or differently formed name"
+121,B & B Associate,assam,B AND B Associates,assam,2,3,0,Secretariat Administration Department; Public Works Roads Department,Assam Power Distribution Company Ltd; Assam Electricity Grid Corporation Ltd,1,unsure,,,"Short, common or differently formed name"
+122,GAUR ENTERPRISES,assam,R. ENTERPRISE,assam,1,10,0,Industries and Commerce Department,Home B,57.482,different,,,
+123,M/S R M ENTERPRISE,assam,M/S R. B. ENTERPRISES,assam,8,2,0,Home B; Public Works Building and NH Department,Public Works Roads Department,57.482,different,,,
+124,S M A ENTERPRISE,assam,S M A Enterprises,assam,2,1,0,Public Health Engineering Department,Industries and Commerce Department,1,unsure,,,"Short, common or differently formed name"
+125,A G Construction,hp,M/s A.G. Construction,assam,2,4,0,Himachal Urban Development Authority,Industries and Commerce Department; Department of Housing and Urban Affairs,1,unsure,,,Same name in two states
+126,Tribeni Constructions Limited,assam,Triveni Constructions,hp,25,1,0,Public Works Building and NH Department; Public Works Roads Department,HP Irrigation and Public Health,57.482,different,,,
+127,M/S ZED ENGINEERS,assam,ZED ENGINEERS,assam,31,31,,Department of Water Resources; Public Works Roads Department,Department of Water Resources; Public Works Roads Department,7.425,same,,,
+128,M/s. Mandal Enterprise,assam,Madhab Enterprise,assam,1,12,0,Public Works Roads Department,Public Works Roads Department; Public Health Engineering Department,57.482,different,,,
+129,M/S Akash Enterprises,assam,PRAKASH ENTERPRISES,assam,1,13,0,Department of Water Resources,Welfare of Plain Tribes and Backward Classes; Bodoland Territorial Council,57.482,different,,,
+130,A K TRADER,assam,AK Traders,assam,1,77,0,General Administration Department,Directorate of Agriculture and Assam Seed Corporation; Food Civil Supplies and Consumer Affairs Department,1,unsure,,,"Short, common or differently formed name"
+131,P K GUPTA & CO,hp,P.K.DUTTA AND CO.,assam,1,2,0,PWD,Assam Electricity Grid Corporation Ltd,1,different,,,
+132,M/S HIMALAYA CONSTRUCTION,assam,MS HIMALAYA CONSTRUCTION,assam,1,9,0,Public Works Roads Department,Public Works Roads Department,1,same,,,
+133,H.P.ENTERPRISE,assam,MS. H.P. Enterprise,assam,1,6,0,Public Health Engineering Department,Guwahati Municipal Corporation,1,same,,,
+134,M/S SD ENTERPRISE,assam,MS S D ENTERPRISE,assam,22,1,0,Department of Water Resources; Guwahati Municipal Corporation,Public Health Engineering Department,1,same,,,
+135,FREEDOM MEDICAL SERVICES,assam,M/S FREEDOM MEDICAL SERVICES,assam,3,3,,Health and Family Welfare Department,Health and Family Welfare Department,7.425,same,,,
+136,MS Unique Construction,assam,Unique Construction,assam,24,1,0,National Health Mission; Public Works Roads Department,Transport Department,1,same,,,
+137,M R ENTERPRISE,assam,M/S M.R ENTERPRISES,assam,8,1,0,Public Health Engineering Department; Public Works Building and NH Department,Department of Housing and Urban Affairs,1,unsure,,,"Short, common or differently formed name"
+138,ANKIT ENTERPRISE,assam,Akta Enterprises Pvt Ltd,assam,4,1,0,Industries and Commerce Department,Directorate of Forensic Science Assam,57.482,different,,,
+139,M/S TRISHUL ASSOCIATES,assam,TRISHUL SECURITY AND SERVICES AGENCY,assam,1,1,0,Public Health Engineering Department,Health and Family Welfare Department,57.482,different,,,
+140,J.A. ENTERPRISE,assam,M/s J. A Enterprise,assam,15,15,,Bodoland Territorial Council; Pr. Chief Conservator of Forest and Head of Forest Force,Bodoland Territorial Council; Pr. Chief Conservator of Forest and Head of Forest Force,7.425,same,,,
+141,Darpan Enterprise,assam,M/S ARPAN ELECTRICALS,assam,1,1,0,Public Health Engineering Department,Assam Power Distribution Company Ltd,57.482,different,,,
+142,Dream Enterprise,assam,MS DREAM ENTERPRISE,assam,2,1,0,National Health Mission,Public Health Engineering Department,1,same,,,
+143,KORON ENTERPRISE,assam,M/S KORON ENTERPRISE,assam,5,5,,Animal Husbandry and Veterinary Department; National Health Mission,Animal Husbandry and Veterinary Department; National Health Mission,7.425,same,,,
+144,GAJRAJ ENTERPRISE,assam,Gajraj Enterprises,assam,9,4,0,Public Works Roads Department; Health and Family Welfare Department,Industries and Commerce Department; Public Works Roads Department,1,same,,,
+145,Oasis Enterprises,assam,Oasis Enterprises,hp,2,2,0,Pr. Chief Conservator of Forest and Head of Forest Force,HP Irrigation and Public Health,1,unsure,,,Same name in two states
+146,M/S N.K. CONSTRUCTION,assam,MS N.K CONSTRUCTION,assam,11,15,0,Public Works Building and NH Department; Pr. Chief Conservator of Forest and Head of Forest Force,National Health Mission; Public Works Building and NH Department,1,same,,,
+147,K. K. ENTERPRISE,assam,M/s K.K. Enterprises,assam,25,2,0,National Health Mission; Department of Water Resources,Public Works Roads Department,1,unsure,,,"Short, common or differently formed name"
+148,AM CONSTRUCTION,assam,M/s A.P Construction,assam,11,1,0,Public Works Roads Department,Public Works Roads Department,57.482,different,,,
+149,SHARMA ELECTRICAL CO.,hp,SHARMA ELECTRICAL WORKS,hp,15,1,0,PWD,HP Irrigation and Public Health,57.482,different,,,
+150,M/s AP Enterprise,assam,P.G.ENTERPRISES,assam,1,1,0,Directorate of Agriculture and Assam Seed Corporation,Department of Tourism,57.482,different,,,
+151,Ambika Enterprise,assam,M/S SAIKIA ENTERPRISE,assam,2,6,0,Home B; Axom Sarba Siksha Abhijan Mission,Public Works Roads Department; Department of Water Resources,57.482,different,,,
+152,M/S ALARI ENTERPRISE,assam,M/S Kalahi Enterprise,assam,2,1,0,Bodoland Territorial Council-PWD; Public Health Engineering Department,Pr. Chief Conservator of Forest and Head of Forest Force,57.482,different,,,
+153,M/s Prakash Steel Stores,assam,PRAKASH STEEL STORE,assam,1,1,0,Public Health Engineering Department,Public Health Engineering Department,1,same,,,
+154,AM CONSTRUCTION,assam,M/S A.M. CONSTRUCTION,assam,11,11,,Public Works Roads Department,Public Works Roads Department,7.425,same,,,
+155,M/s KALITA CONSTRUCTION,assam,MS KALITA CONSTRUCTION,assam,2,1,0,Department of Water Resources,Public Health Engineering Department,1,same,,,
+156,M/S ANSARI & CO.,assam,Ms Ansari & Co,assam,1,3,0,Public Works Roads Department,Directorate of Agriculture and Assam Seed Corporation,1,same,,,
+157,ARUN ENTERPRISES,assam,Arun Enterprise,assam,1,9,0,Industries and Commerce Department,Public Health Engineering Department,1,unsure,,,"Short, common or differently formed name"
+158,BINNI CONSTRUCTION,assam,BINNI CONSTRUCTION PVT LTD,assam,14,3,2,Public Works Roads Department; Public Health Engineering Department,Public Health Engineering Department; Public Works Roads Department,1,unsure,,,"Short, common or differently formed name"
+159,M/S MAZUMDAR ENTERPRISE,assam,MAZUMDER ENTERPRISE,assam,1,1,0,Public Health Engineering Department,Guwahati Municipal Corporation,1,unsure,,,"Spelling variant or different firm, the name alone does not say"
+160,M/S Nur Enterprise,assam,R. ENTERPRISE,assam,6,10,0,Guwahati Municipal Corporation; Public Health Engineering Department,Home B,57.482,different,,,
+161,B.G. Enterprises,assam,B.T.ENTERPRISE,assam,17,4,0,Industries and Commerce Department; Assam Power Generation Company Limited,Assam Power Distribution Company Ltd; Irrigation Department,57.482,different,,,
+162,SAIKIA ASSOCIATES,assam,SAIKIA N ASSOCIATES,assam,5,2,0,Home B,Public Works Roads Department,1,unsure,,,"Spelling variant or different firm, the name alone does not say"
+163,J M ENTERPRISE,assam,M/S J.S. Enterprise,assam,5,21,0,Soil Conservation Department; Public Works Roads Department,Bodoland Territorial Council; National Health Mission,57.482,different,,,
+164,SAMIRAN INFRASTRUCTUE PRIVATE LIMITED,assam,SAMIRAN INFRASTRUCTURE PRIVATE LIMITED,assam,1,12,0,Public Works Roads Department,Public Works Roads Department; Urban Development Department,1,same,,,
+165,M/S Pragati Enterprise,assam,Pragoti Enterprise,assam,3,1,0,Public Works Building and NH Department,Public Works Building and NH Department,1,unsure,,,"Spelling variant or different firm, the name alone does not say"
+166,MS Satyam Enterprise,assam,SATYAM ENTERPRISE,assam,3,2,0,Public Works Building and NH Department; Public Works Roads Department,Public Health Engineering Department,1,same,,,
+167,ALLIANCE SCIENTIFIC,assam,Alliance Scientific,assam,4,4,,Health and Family Welfare Department,Health and Family Welfare Department,7.425,same,,,
+168,M/S M D Enterprise,assam,MS BID ENTERPRISE,assam,4,1,0,Bodoland Territorial Council-PWD; Bodoland Territorial Council,Public Health Engineering Department,57.482,different,,,
+169,BHRAHMAPUTRA ENTERPRISE,assam,BRAHMAPUTRA ENTERPRISE,assam,2,8,0,Public Health Engineering Department,Guwahati Municipal Corporation; National Health Mission,1,unsure,,,"Spelling variant or different firm, the name alone does not say"
+170,TRADE AND TECHNOLOGY,assam,Trade and technology Pvt Ltd,assam,8,1,0,Public Works Building and NH Department; Public Works Roads Department,Industries and Commerce Department,1,unsure,,,"Short, common or differently formed name"
+171,M/S JUMAN ENTERPRISE,assam,M/S SUMAN CONSTRUCTION,assam,2,8,0,Public Health Engineering Department,Public Works Building and NH Department; Industries and Commerce Department,57.482,different,,,
+172,B P Enterprise,assam,M.P. ENTERPRISE,assam,7,5,0,Assam Agricultural University; Public Health Engineering Department,Public Works Roads Department; Welfare of Plain Tribes and Backward Classes,57.482,different,,,
+173,M/S FRIENDS ENTERPRISE,assam,MS FRIENDS ENTERPRISE,assam,1,1,0,Public Health Engineering Department,Public Health Engineering Department,1,same,,,
+174,Buildarch Engineers,assam,Buildtech Engineers,assam,2,1,0,General Administration Department,Assam Power Distribution Company Ltd,1,different,,,
+175,Universal Electric Engineers,hp,VERMA ELECTRIC INDUSTRY,hp,1,6,0,HP Irrigation and Public Health,HP Irrigation and Public Health,57.482,different,,,
+176,M/S. SURJYA ENTERPRISE,assam,M/s.Surya Chemicals,hp,1,2,0,Bodoland Territorial Council,PWD,57.482,different,,,
+177,M/S T.M. ENTERPRISE,assam,MS T M ENTERPRISE,assam,7,23,0,National Health Mission; Public Health Engineering Department,National Health Mission,1,same,,,
+178,ARISYS TECHNOLOGIES,assam,RAVISYS TECHNOLOGIES,assam,1,1,0,Assam Power Generation Company Limited,Assam Agricultural University,57.482,different,,,
+179,MIT ENTERPRISE,assam,Mittal Enterprises,assam,3,17,0,Axom Sarba Siksha Abhijan Mission; Rashtriya Madhyamik Siksha Abhijan,National Health Mission,57.482,different,,,
+180,P M TRADERS,assam,PM TRADERS,assam,2,2,,Public Health Engineering Department,Public Health Engineering Department,7.425,same,,,
+181,TRANSASIA BIO MEDICALS LTD,assam,Transasia Bio Medicals Ltd,assam,3,3,,Health and Family Welfare Department; National Health Mission,Health and Family Welfare Department; National Health Mission,7.425,same,,,
+182,SWASTIK ENTERPRISES,assam,THE SWASTIK PHARMACEUTICALS,assam,1,2,0,Directorate of Agriculture and Assam Seed Corporation,Health and Family Welfare Department; National Health Mission,57.482,different,,,
+183,M/s Vinayak Associates,assam,VINAYAK ASSOCIATE,assam,1,1,0,Directorate of Agriculture and Assam Seed Corporation,Public Health Engineering Department,1,unsure,,,"Short, common or differently formed name"
+184,M/S BHARATI ENTERPRISE,assam,bharat electricals,hp,3,1,0,Pr. Chief Conservator of Forest and Head of Forest Force,Directorate of Urban Development,57.482,different,,,
+185,M/S S.K. ENTERPRISE,assam,MS S K ENTERPRISE,assam,14,4,0,Public Works Roads Department; Directorate of Agriculture and Assam Seed Corporation,Guwahati Municipal Corporation; National Health Mission,1,same,,,
+186,J.P. Enterprise,assam,M/S J. G. ENTERPRISE,assam,1,2,0,Bodoland Territorial Council,Public Works Roads Department,57.482,different,,,
+187,M/S MAA KAMAKHYA ENTERPRISE,assam,MAA KAMAKHYA ENTERPRISE,assam,10,10,,Guwahati Municipal Corporation; National Health Mission,Guwahati Municipal Corporation; National Health Mission,7.425,same,,,
+188,Jumsi Enterprise,assam,M/S Jumsi Enterprises,assam,1,1,0,Welfare of Plain Tribes and Backward Classes,Public Works Roads Department,1,same,,,
+189,M/s S ENTERPRISE,assam,YASH ENTERPRISES,assam,1,1,0,Assam Agricultural University,Welfare of Plain Tribes and Backward Classes,57.482,different,,,
+190,FMK VENTURES PRIVATE LIMITED,assam,KLK Ventures Private Limited,assam,2,1,0,Assam Electricity Grid Corporation Ltd,Department of Science and Technology,1,different,,,
+191,Baijnath Pharmaceuticals,assam,Baijnath Pharmaceuticals,hp,1,2,0,Health and Family Welfare Department,HP State Civil Supplies Corporation Limited,1,same,,,
+192,J. N. ASSOCIATES,assam,J.N ASSOCIATE,assam,6,10,0,Gauhati University; National Health Mission,Guwahati Municipal Corporation; Public Health Engineering Department,1,unsure,,,"Short, common or differently formed name"
+193,K S Infratech,assam,M/s K L Infratech,assam,12,1,0,Public Works Building and NH Department; National Health Mission,Bodoland Territorial Council,1,different,,,
+194,M/S MUCHAHARY ENTERPRISE,assam,M/s M Muchahary Enterprise,assam,4,1,0,Bodoland Territorial Council-PWD; Bodoland Territorial Council,Bodoland Territorial Council,1,unsure,,,"Spelling variant or different firm, the name alone does not say"
+195,H.R. ENTERPRISE,assam,M/S R R ENTERPRISE,assam,15,19,0,Social Welfare Department; Assam Power Distribution Company Ltd,Public Health Engineering Department; Guwahati Municipal Corporation,57.482,different,,,
+196,GANPATI ENTERPRISE,assam,M/S GANPATI ENTERPRISE,assam,35,35,,Home B; Industries and Commerce Department,Home B; Industries and Commerce Department,7.425,same,,,
+197,M R ENTERPRISE,assam,M/s J.R. Enterprise,assam,8,1,1,Public Health Engineering Department; Public Works Building and NH Department,Public Health Engineering Department,57.482,different,,,
+198,M/S D.R. ENTERPRISE,assam,MS D R ENTERPRISE,assam,3,11,0,Public Health Engineering Department,National Health Mission; Gauhati University,1,same,,,
+199,KBG ENGINEERS,assam,KBG ENGINEERS,hp,1,1,0,Public Works Building and NH Department,PWD,1,unsure,,,Same name in two states
+200,A.M. ENTERPRISE,assam,M/S A N ENTERPRISE,assam,3,1,0,Assam Power Distribution Company Ltd; Public Health Engineering Department,Public Health Engineering Department,57.482,different,,,
+201,Das Brothers,assam,S.S. BROTHERS,assam,2,1,0,Animal Husbandry and Veterinary Department; Elementary Education Department,Assam Agricultural University,1,different,,,
+202,M/S SRI KRISHNA ELECTRICALS,assam,RAM KRISHNA ENTERPRISE,assam,3,3,0,Assam Police Housing Corporation Ltd,Guwahati Municipal Corporation; Urban Development Department,57.482,different,,,
+203,DJ Mahanta and Associates,assam,MS MAHANTA ASSOCIATES,assam,1,1,0,Urban Development Department,Assam Power Generation Company Limited,1,different,,,
+204,Bio-Rad Laboratories India Pvt Ltd,assam,Bio-Rad Laboratories India Pvt. Ltd.,hp,2,2,,Assam Agricultural University; Directorate of Medical Education and Research,Assam Agricultural University; Directorate of Medical Education and Research,7.425,same,,,
+205,GDX Facility & Management Services Pvt. Ltd.,assam,Hameer Facility management Pvt.Ltd,hp,1,4,0,Health and Family Welfare Department,Department of Health and Family Welfare,57.482,different,,,
+206,MTE INDIA PRIVATE LIMITED,assam,atw india pvt ltd,assam,1,19,0,Assam Electricity Grid Corporation Ltd,Public Works Building and NH Department; Public Health Engineering Department,1,different,,,
+207,OLECTRA GREENTECH LIMITED,assam,Olectra Greentech Limited,assam,3,3,,Guwahati Smart City Ltd.; Assam State Transport Corporation,Guwahati Smart City Ltd.; Assam State Transport Corporation,7.425,same,,,
+208,M/S MAA KAMAKHYA ENTERPRISE,assam,kamakhya suppliers,assam,10,3,0,Guwahati Municipal Corporation; National Health Mission,Public Health Engineering Department,57.482,different,,,
+209,M/S MAZUMDER CONSTRUCTION,assam,M/s Mazumdar Construction,assam,6,7,0,Guwahati Municipal Corporation,National Health Mission; Directorate of Agriculture and Assam Seed Corporation,1,unsure,,,"Spelling variant or different firm, the name alone does not say"
+210,MARS ENTERPRISE,assam,maa enterprises,assam,1,6,0,ASSAM CANCER CARE FOUNDATION,Cooperation Department; Animal Husbandry and Veterinary Department,57.482,different,,,
+211,M/S.RASHA INFRASTRUCTURE,assam,RISHA INFRASTRUCTURE,assam,2,4,0,Guwahati Municipal Corporation,Department of Housing and Urban Affairs; Pr. Chief Conservator of Forest and Head of Forest Force,57.482,different,,,
+212,ARIHANT ENTERPRISE,assam,M/S ARIHANT AGENCIES,assam,1,1,0,Food Civil Supplies and Consumer Affairs Department,Public Health Engineering Department,57.482,different,,,
+213,M/S P.G. Construction,assam,MS PG Construction,assam,1,31,0,Public Works Roads Department,Department of Water Resources; Public Works Roads Department,1,same,,,
+214,BRAHMAPUTRA COACH BUILDERS,assam,BRAHMAPUTRA CONSTRUCTIONS,assam,1,16,0,Assam State Transport Corporation,Public Health Engineering Department; Department of Water Resources,57.482,different,,,
+215,S.G. ENTERPRISE,assam,SG ENTERPRISES,assam,3,4,0,Public Health Engineering Department,Assam Power Distribution Company Ltd,1,unsure,,,"Short, common or differently formed name"
+216,CR Associates,assam,RKP ASSOCIATES,assam,15,4,0,National Health Mission; Directorate of Land Records and Survey etc. Assam,Assam Power Distribution Company Ltd; Health and Family Welfare Department,57.482,different,,,
+217,ATS Enterprises,hp,SG ENTERPRISES,assam,2,4,0,Directorate of Urban Development,Assam Power Distribution Company Ltd,57.482,different,,,
+218,MS RA ENTERPRISE,assam,R A ENTERPRISE,assam,1,1,0,Public Health Engineering Department,Public Health Engineering Department,1,same,,,
+219,SWASTIK ENTERPRISE,assam,SWASTIK ENTERPRISES,assam,1,1,0,National Health Mission,Directorate of Agriculture and Assam Seed Corporation,1,unsure,,,"Short, common or differently formed name"
+220,Friend Enterprise,assam,M/S FRIENDS ENTERPRISE,assam,15,1,0,Directorate of Agriculture and Assam Seed Corporation; Public Works Roads Department,Public Health Engineering Department,1,unsure,,,"Spelling variant or different firm, the name alone does not say"
+221,K.K.Traders,hp,M/S K.K.Traders,assam,1,8,0,HP State Civil Supplies Corporation Limited,Public Works Roads Department,1,unsure,,,Same name in two states
+222,H & B CONSTRUCTION,assam,H B CONSTRUCTION,assam,1,4,0,Public Works Roads Department,Public Works Building and NH Department; Bodoland Territorial Council,1,unsure,,,"Short, common or differently formed name"
+223,B & B Associate,assam,M/S H.B. Associates,assam,2,1,0,Secretariat Administration Department; Public Works Roads Department,Pr. Chief Conservator of Forest and Head of Forest Force,57.482,different,,,
+224,M/S R. B. ENTERPRISES,assam,R B ENTERPRISES,hp,2,1,0,Public Works Roads Department,HP State Civil Supplies Corporation Limited,1,unsure,,,Same name in two states
+225,ISAP India Foundation,assam,Sai Engineering Foundation,hp,1,1,0,Directorate of Agriculture and Assam Seed Corporation,HP Irrigation and Public Health,57.482,different,,,
+226,IMV India Private Limited,assam,TUV India Private Limited,assam,4,4,0,Animal Husbandry and Veterinary Department,Industries and Commerce Department,1,different,,,
+227,D.K.AND ASSOCIATES,assam,MS DK ASSOCIATES,assam,3,5,0,Public Works Building and NH Department,Animal Husbandry and Veterinary Department; Department of Handloom Textile and Sericulture,1,unsure,,,"Short, common or differently formed name"
+228,M/S MAZUMDAR ENTERPRISES,assam,MAZUMDER ENTERPRISE,assam,9,1,0,Pr. Chief Conservator of Forest and Head of Forest Force; Guwahati Municipal Corporation,Guwahati Municipal Corporation,1,unsure,,,"Spelling variant or different firm, the name alone does not say"
+229,A R ENTERPRISE,assam,S AND R ENTERPRISE,assam,17,3,0,Irrigation Department; Soil Conservation Department,Guwahati Metropolitan Development Authority,57.482,different,,,
+230,M/S R M ASSOCIATE,assam,MS R M ASSOCIATES,assam,2,1,0,National Health Mission; Public Works Roads Department,Information - Public Relations - Printing and Stationery Department,1,unsure,,,"Short, common or differently formed name"
+231,M/S Pragati Enterprise,assam,MS PRAGATI ENTERPRISE,assam,3,7,0,Public Works Building and NH Department,Industries and Commerce Department; Public Health Engineering Department,1,same,,,
+232,J D CONSTRUCTION,assam,M/S J.D. Construction,assam,9,9,,Assam Power Distribution Company Ltd; National Health Mission,Assam Power Distribution Company Ltd; National Health Mission,7.425,same,,,
+233,M/S Swastika Enterprises,hp,SWASTIK ENTERPRISES,assam,2,1,0,HP Irrigation and Public Health,Directorate of Agriculture and Assam Seed Corporation,1,different,,,
+234,M/S S S ENTERPRISE,assam,S.S. ENTERPRISES,assam,78,4,0,Welfare of Plain Tribes and Backward Classes; Directorate of Agriculture and Assam Seed Corporation,Public Health Engineering Department; Urban Affairs Department Externally Aided Project,1,unsure,,,"Short, common or differently formed name"
+235,M/S SUMAN CONSTRUCTION,assam,Suman Construction,assam,8,8,,Public Works Building and NH Department; Industries and Commerce Department,Public Works Building and NH Department; Industries and Commerce Department,7.425,same,,,
+236,H.R. ENTERPRISE,assam,N R ENTERPRISE,assam,15,1,0,Social Welfare Department; Assam Power Distribution Company Ltd,Industries and Commerce Department,57.482,different,,,
+237,Krsnaa Diagnostics Limited,assam,Krsnaa Diagnostics Private Limited,assam,2,1,0,National Health Mission,National Health Mission,1,same,,,
+238,M/S S AND A CONSTRUCTION,assam,S A Construction,assam,2,4,0,National Health Mission,National Health Mission,1,unsure,,,"Short, common or differently formed name"
+239,M/S UDESHNA CONSTRUCTION,assam,MS Udeshna Construction,assam,1,4,0,Public Works Roads Department,Public Works Roads Department,1,same,,,
+240,GLOBAL ENTERPRISE,assam,Global Enterprise,assam,33,33,,Department of Water Resources; Bodoland Territorial Council,Department of Water Resources; Bodoland Territorial Council,7.425,same,,,
+241,RYAN ENTERPRISE,assam,SURYA ENTERPRISES,assam,1,9,0,Public Works Roads Department,Public Health Engineering Department; Welfare of Plain Tribes and Backward Classes,57.482,different,,,
+242,AKD CONSTRUCTION & SUPPLIER,assam,M/S JMK CONSTRUCTION & SUPPLIER,assam,8,7,0,Directorate of Agriculture and Assam Seed Corporation; Public Works Building and NH Department,Public Works Roads Department; Guwahati Municipal Corporation,57.482,different,,,
+243,BRAHMAPUTRA CONSTRUCTION,assam,BRAHMAPUTRA CONSTRUCTIONS,assam,9,16,0,Industries and Commerce Department,Public Health Engineering Department; Department of Water Resources,1,unsure,,,"Short, common or differently formed name"
+244,M/S R D ENTERPRISE,assam,R D Enterprise,assam,16,16,,Public Health Engineering Department; Guwahati Municipal Corporation,Public Health Engineering Department; Guwahati Municipal Corporation,7.425,same,,,
+245,ANJALI CONSTRUCTION,assam,Anjali Constructions,assam,25,3,0,Department of Water Resources; National Health Mission,Assam Electricity Grid Corporation Ltd,1,unsure,,,"Short, common or differently formed name"
+246,M/S SHAKTI ENTERPRISE,assam,M/S. SHANTI ENTERPRISE,assam,2,5,0,Guwahati Municipal Corporation,Department of Tourism; Inland Water Transport,1,different,,,
+247,SERAP INDIA PRIVATE LIMITED,assam,Zera India Pvt. Limited,assam,2,1,0,Cooperation Department,Assam Electricity Grid Corporation Ltd,1,different,,,
+248,Lalit Pipes & Pipes Ltd.,assam,Lalit Pipes and Pipes Pvt. Ltd.,assam,1,1,0,Industries and Commerce Department,Industries and Commerce Department,1,same,,,
+249,M/S T.M. ENTERPRISE,assam,M/S TPM ENTERPRISE,assam,7,3,0,National Health Mission; Public Health Engineering Department,Guwahati Municipal Corporation,57.482,different,,,
+250,KG ASSOCIATES,assam,M/S B.K ASSOCIATES,assam,3,11,0,Public Works Roads Department,Directorate of Agriculture and Assam Seed Corporation; Bodoland Territorial Council-PWD,57.482,different,,,
+251,M N ENTERPRISE,assam,MINU ENTERPRISE,assam,3,3,0,Industries and Commerce Department; Pr. Chief Conservator of Forest and Head of Forest Force,Soil Conservation Department; Public Health Engineering Department,57.482,different,,,
+252,KRISHNA ENTERPRISE,assam,M/S Trishna Enterprise,assam,18,1,0,Directorate of Horticulture Assam; Public Health Engineering Department,Public Health Engineering Department,1,different,,,
+253,KBS Commercial Private Limited,assam,SBP Commercial Pvt Ltd,assam,1,1,0,Department of Water Resources,Public Works Building and NH Department,1,different,,,
+254,BRAHMAPUTRA ENTERPRISE,assam,BRAHMAPUTRA ENTERPRISES,assam,8,1,0,Guwahati Municipal Corporation; National Health Mission,Public Health Engineering Department,1,unsure,,,"Short, common or differently formed name"
+255,MAA LAXMI ENTERPRISE,assam,MAHALAXMI ENTERPRISE,assam,1,6,0,Bodoland Territorial Council,Directorate of Agriculture and Assam Seed Corporation; Animal Husbandry and Veterinary Department,1,different,,,
+256,M/S J. B. ELECTRONICS,assam,M/S J.B. ELECTRONICS,assam,23,23,,Assam Power Distribution Company Ltd; Public Health Engineering Department,Assam Power Distribution Company Ltd; Public Health Engineering Department,7.425,same,,,
+257,JRA INFRATECH,assam,K S Infratech,assam,1,12,0,Public Works Building and NH Department,Public Works Building and NH Department; National Health Mission,57.482,different,,,
+258,M/s Thakur Constructions,assam,M/s Thakur Constructions,hp,12,1,0,Department of Water Resources,HP Irrigation and Public Health,1,unsure,,,Same name in two states
+259,M/S JONALI ENTERPRISE,assam,SONALI ENTERPRISE,assam,1,2,1,Public Health Engineering Department,Public Health Engineering Department,1,different,,,
+260,M/S R B ENTERPRISE,assam,R B ENTERPRISES,hp,24,1,0,Welfare of Plain Tribes and Backward Classes; National Health Mission,HP State Civil Supplies Corporation Limited,1,unsure,,,"Short, common or differently formed name"
+261,M/S Pragati Enterprise,assam,PRAGATI ENTERPRISE,assam,3,3,,Public Works Building and NH Department,Public Works Building and NH Department,7.425,same,,,
+262,AJ Enterprise,assam,M/S A J ENTERPRIZE,assam,5,1,1,Public Works Roads Department; Public Health Engineering Department,Public Health Engineering Department,1,unsure,,,"Short, common or differently formed name"
+263,J J Enterprize,assam,M/S J.J. ENTERPRISE,assam,1,13,0,Public Health Engineering Department,Bodoland Territorial Council; Welfare of Plain Tribes and Backward Classes,1,unsure,,,"Short, common or differently formed name"
+264,M/S R B ENTERPRISE,assam,M/S R. B. ENTERPRISES,assam,24,2,0,Welfare of Plain Tribes and Backward Classes; National Health Mission,Public Works Roads Department,1,unsure,,,"Short, common or differently formed name"
+265,MAHALAXMI ENTERPRISE,assam,MS MAHALAXMI ENTERPRISE,assam,6,2,0,Directorate of Agriculture and Assam Seed Corporation; Animal Husbandry and Veterinary Department,Guwahati Municipal Corporation,1,same,,,
+266,Archana Sales Corporation,assam,Arihant Sales Corporation,assam,1,31,0,Cooperation Department,Guwahati Municipal Corporation; Public Health Engineering Department,1,different,,,
+267,A D CONSTRUCTION,assam,M/S G D CONSTRUCTION,assam,1,8,0,Irrigation Department,Public Works Roads Department; National Health Mission,57.482,different,,,
+268,M/S T.M. ENTERPRISE,assam,R.M. ENTERPRISES,assam,7,1,0,National Health Mission; Public Health Engineering Department,National Health Mission,57.482,different,,,
+269,ATS Enterprises,hp,M/s AP Enterprise,assam,2,1,0,Directorate of Urban Development,Directorate of Agriculture and Assam Seed Corporation,57.482,different,,,
+270,ENGINEERING PROJECTS (INDIA) LIMITED,assam,Engineering Projects (India) Ltd.,assam,9,9,,Public Works Building and NH Department; Assam Police Housing Corporation Ltd,Public Works Building and NH Department; Assam Police Housing Corporation Ltd,7.425,same,,,
+271,ALICE BIOTECH PVT. LTD,assam,Q-Line Biotech Private Limited,assam,2,4,0,Assam Agricultural University; Directorate of Agriculture and Assam Seed Corporation,Health and Family Welfare Department,1,different,,,
+272,D K ENTERPRISE,assam,MS D K ENTERPRISE,assam,8,1,1,Public Works Building and NH Department; Public Health Engineering Department,Public Health Engineering Department,1,unsure,,,Both bid on one tender
+273,MANAB JYOTI GOGOI AND CO,assam,MS MANAB JYOTI GOGOI AND CO.,assam,1,37,0,National Health Mission,Public Works Roads Department; Public Works Building and NH Department,1,same,,,
+274,M/S DJ ENTERPRISE,assam,M/S R.J.ENTERPRISE,assam,1,8,1,Public Health Engineering Department,Public Health Engineering Department; Bodoland Territorial Council-PWD,57.482,different,,,
+275,K. K. ENTERPRISE,assam,K.K ENTERPRISE,assam,25,25,,National Health Mission; Department of Water Resources,National Health Mission; Department of Water Resources,7.425,same,,,
+276,M/s. North East Enterprise,assam,North East Engineers and Consultanta,assam,48,3,0,Directorate of Agriculture and Assam Seed Corporation; Health and Family Welfare Department,Industries and Commerce Department; Assam Power Distribution Company Ltd,57.482,different,,,
+277,M/S R M ENTERPRISE,assam,R.M. ENTERPRISES,assam,8,1,0,Home B; Public Works Building and NH Department,National Health Mission,1,unsure,,,"Short, common or differently formed name"
+278,M/S S. B. ENTERPRISE,assam,S & B ENTERPRISE,assam,85,1,0,National Health Mission; Assam Power Distribution Company Ltd,National Health Mission,1,unsure,,,"Short, common or differently formed name"
+279,M/S R D ASSOCIATES,assam,R & D ASSOCIATES,assam,9,3,2,Public Works Building and NH Department; Directorate of Agriculture and Assam Seed Corporation,Directorate of Agriculture and Assam Seed Corporation,1,unsure,,,"Short, common or differently formed name"
+280,M S ASSOCIATES,assam,M.S.ASSOCIATES,assam,4,4,,Guwahati Municipal Corporation; Industries and Commerce Department,Guwahati Municipal Corporation; Industries and Commerce Department,7.425,same,,,
+281,M/S R M ENTERPRISE,assam,MS R M ENTERPRISE,assam,8,1,0,Home B; Public Works Building and NH Department,Industries and Commerce Department,1,same,,,
+282,M.P. ENTERPRISE,assam,M/S D P ENTERPRISE,assam,5,4,0,Public Works Roads Department; Welfare of Plain Tribes and Backward Classes,Guwahati Municipal Corporation; Public Works Building and NH Department,57.482,different,,,
+283,BM ENTERPRISE,assam,M/S RNB ENTERPRISE,assam,6,11,1,Guwahati Municipal Corporation; Public Health Engineering Department,Bodoland Territorial Council; Public Health Engineering Department,57.482,different,,,
+284,M/S INDIRA ENTERPRISE,assam,M/s. Indira Enterprises,assam,2,1,0,Health and Family Welfare Department,Guwahati Municipal Corporation,1,unsure,,,"Short, common or differently formed name"
+285,M/S Rongpur Constructor Private Limited,assam,Rongpur Constructors Pvt. Ltd.,assam,4,3,0,Public Works Roads Department; Directorate of Agriculture and Assam Seed Corporation,Public Works Roads Department,1,same,,,
+286,MARS PLANNING ENGINEERING SERVICES PVT LTD,assam,MaRS Planning and Engineering Services Pvt. Ltd.,assam,8,7,0,Urban Development Department; Assam State Disaster Management Authority,Public Works Building and NH Department; Public Health Engineering Department,1,same,,,
+287,D J Associates,assam,DD Associates,assam,2,1,0,National Health Mission; Axom Sarba Siksha Abhijan Mission,Elementary Education Department,57.482,different,,,
+288,M/S A H ENTERPRISE,assam,M/S A.H. ENTERPRISE,assam,8,8,,Guwahati Municipal Corporation; Public Health Engineering Department,Guwahati Municipal Corporation; Public Health Engineering Department,7.425,same,,,
+289,MS R M ENTERPRISE,assam,R.M. ENTERPRISES,assam,1,1,0,Industries and Commerce Department,National Health Mission,1,unsure,,,"Short, common or differently formed name"
+290,APPLE FORMULATIONS PVT LTD,assam,Apple Formulationa Pvt. Ltd.,assam,1,1,0,Health and Family Welfare Department,National Health Mission,1,same,,,
+291,M.B Enterprise,assam,M/S R B ENTERPRISE,assam,26,24,1,National Health Mission; Public Health Engineering Department,Welfare of Plain Tribes and Backward Classes; National Health Mission,57.482,different,,,
+292,M/S MM CONSTRUCTION,assam,R M CONSTRUCTION,assam,4,1,0,Bodoland Territorial Council; Public Works Roads Department,Public Health Engineering Department,57.482,different,,,
+293,Hazarika Enterprise.,assam,M/S HAZARIKA ENTERPRISE,assam,6,6,,Pr. Chief Conservator of Forest and Head of Forest Force; Public Works Roads Department,Pr. Chief Conservator of Forest and Head of Forest Force; Public Works Roads Department,7.425,same,,,
+294,Pricewaterhouse Coopers Private Limited,assam,PricewaterhouseCoopers Private Limited,assam,5,5,,Finance Department; Assam Power Distribution Company Ltd,Finance Department; Assam Power Distribution Company Ltd,7.425,same,,,
+295,BRAHMAPUTRA ENTERPRISE,assam,MS BRAHMAPUTRA ENTERPRISE,assam,8,2,0,Guwahati Municipal Corporation; National Health Mission,Public Health Engineering Department,1,same,,,
+296,M/S N.K. CONSTRUCTION,assam,M/S N.K. CONSTRUCTIONS,assam,11,10,0,Public Works Building and NH Department; Pr. Chief Conservator of Forest and Head of Forest Force,Guwahati Municipal Corporation,1,unsure,,,"Short, common or differently formed name"
+297,M/S M.M ENTERPRISE,assam,MS MH ENTERPRISE PVT LTD,assam,33,14,0,Bodoland Territorial Council; Bodoland Territorial Council-PWD,Public Health Engineering Department; Directorate of Agriculture and Assam Seed Corporation,57.482,different,,,
+298,SHREE GAUTAM - CP (JV),assam,SHREE GAUTAM - DP (JV),assam,1,1,0,Public Works Roads Department,Public Works Roads Department,1,different,,,
+299,M/S DUTTA AND SONS,assam,MS DUTTA AND SONS,assam,1,1,0,Welfare of Plain Tribes and Backward Classes,Public Works Roads Department,1,same,,,
+300,BHRAHMAPUTRA ENTERPRISE,assam,BRAHMAPUTRA ENTERPRISES,assam,2,1,0,Public Health Engineering Department,Public Health Engineering Department,1,unsure,,,"Spelling variant or different firm, the name alone does not say"
+301,M/S D ASSOCIATES,assam,M/S R D ASSOCIATES,assam,3,9,0,Guwahati Municipal Corporation; Industries and Commerce Department,Public Works Building and NH Department; Directorate of Agriculture and Assam Seed Corporation,57.482,different,,,
+302,J & D ENTERPRISE,assam,J.D.Enterprise,assam,2,83,0,Public Health Engineering Department,Directorate of Agriculture and Assam Seed Corporation; National Health Mission,1,unsure,,,"Short, common or differently formed name"
+303,GLOBAL ENGINEERING,assam,MS GLOBAL ENGINEERING,assam,2,3,0,Public Health Engineering Department,National Health Mission,1,same,,,
+304,M/S U A ENTERPRISE,assam,M/S U.K. ENTERPRISE,assam,2,78,0,Department of Handloom Textile and Sericulture; Welfare of Plain Tribes and Backward Classes,Assam Power Distribution Company Ltd; Directorate of Agriculture and Assam Seed Corporation,57.482,different,,,
+305,M/S K D ASSOCIATES,assam,M/S K&D Associates,assam,1,1,0,Directorate of Agriculture and Assam Seed Corporation,Public Works Roads Department,1,unsure,,,"Short, common or differently formed name"
+306,MAHALAXMI ENTERPRISE,assam,MAHALUXMI ENTERPRISES,hp,6,1,0,Directorate of Agriculture and Assam Seed Corporation; Animal Husbandry and Veterinary Department,HP State Civil Supplies Corporation Limited,1,different,,,
+307,NATIONAL INSURANCE COMPANY LIMITED,assam,NATIONAL INSURANCE COMPANY LTD.,assam,5,5,,Industries and Commerce Department,Industries and Commerce Department,7.425,same,,,
+308,M/s Maa Construction,assam,MS MAA CONSTRUCTION,assam,5,2,0,Welfare of Plain Tribes and Backward Classes; Public Works Roads Department,Public Works Roads Department,1,same,,,
+309,LAXMI ENTERPRISES,assam,M/S. LAXMI ENTERPRISE,assam,2,3,0,Irrigation Department,Soil Conservation Department; Public Works Roads Department,1,unsure,,,"Short, common or differently formed name"
+310,M/S Swastika Enterprises,hp,SWASTIK ENTERPRISE,assam,2,1,0,HP Irrigation and Public Health,National Health Mission,1,different,,,
+311,S.S.Chauhans Construction Private Limted,hp,S.S.Chauhans Constructions Private Limited,hp,13,6,0,PWD,PWD,1,same,,,
+312,BHARAT ELECTRICAL,assam,bharat electricals,hp,7,1,0,Assam Police Housing Corporation Ltd; Skill Employment and Entrepreneurship Department,Directorate of Urban Development,1,unsure,,,"Short, common or differently formed name"
+313,KALYAN ENTERPRISE,assam,M/S KALYAN & ASSOCIATES,assam,6,4,0,Public Works Building and NH Department; Welfare of Plain Tribes and Backward Classes,Department of Water Resources,57.482,different,,,
+314,JYOTI ENTERPRISE,assam,M/s Jyoti Enterprise,assam,3,3,,Guwahati Municipal Corporation; Public Health Engineering Department,Guwahati Municipal Corporation; Public Health Engineering Department,7.425,same,,,
+315,M/S OM CONSTRUCTION,assam,OM CONSTRUCTIONS,assam,4,55,0,Urban Development Department; Public Health Engineering Department,Public Works Building and NH Department; Directorate of Agriculture and Assam Seed Corporation,1,unsure,,,"Short, common or differently formed name"
+316,M K ENTERPRISE,assam,M. K. ENTERPRISE,assam,45,45,,National Health Mission; Guwahati Municipal Corporation,National Health Mission; Guwahati Municipal Corporation,7.425,same,,,

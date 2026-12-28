@@ -1,0 +1,101 @@
+# Single source of truth for every indicator: what it means, its threshold, and where that threshold comes from.
+# engine/indicators.py holds the calculation. Change a threshold here, bump `version`, and rerun the pipeline.
+# The F-numbers are Team Natkhats' own numbering. The GW-1 problem statement does not define F1-F7.
+F1:
+  version: "1.0"
+  name: Single bid
+  question: Did only one bidder take part?
+  why: With one bidder there is no price competition.
+  formula: number_of_bids = 1
+  threshold: 1
+  unit: bids
+  skip_method: direct
+  required_fields: [Bid list, Bidder-count field]
+  rule: OCP Red Flags guide (2024), indicator R018, single bid received
+  rule_url: https://cardinal.readthedocs.io/en/latest/cli/indicators/R/018.html
+  rule_kind: Published indicator, not a legal limit
+  limitations:
+    - A single bid can be valid. The Department of Expenditure's goods manual (2024) accepts one when the tender was well advertised, the criteria were fair and the price is reasonable.
+    - OCP Cardinal runs this on open and selective tenders only. We also run it on limited tenders, because the Himachal file labels 3,788 of 3,791 tenders "limited".
+    - When bidder counts disagree we do not choose one, so a real single bid can be hidden behind a data conflict.
+    - CPPP collects records from state portals. Its count is shown as evidence but never used to settle a conflict, because it is not independent. Where our source gives no count at all, CPPP's count is used and named as the source.
+F2a:
+  version: "2.0"
+  name: Under 21 clear days to bid
+  question: Was the bidding time shorter than Assam's rule asks for?
+  why: A short window can shut out firms that were not expecting the tender.
+  formula: clear_days = bid_opening_date - published_date - 1; flagged when clear_days < 21
+  threshold: 21
+  unit: clear days
+  required_fields: [Published date, Bid opening date, Procurement method]
+  applies_to: {state: Assam, method: open, published_from: 2021-09-01}
+  rule: Assam Public Procurement Rules 2020, Rule 24(A)(iii). Open Competitive Bidding only, in force from 1 September 2021
+  rule_url: https://courtsandcases.com/case/gahc010123822025_1_2026-06-12
+  rule_kind: Legal rule, applied to portal dates
+  limitations:
+    - The rule counts from the latest advertisement. That may be a press notice, which this data does not hold, so this is a question to ask and not a finding of breach.
+    - Recorded reasons such as urgency or a repeat tender are not in the data.
+    - The rule text was checked against the Gauhati High Court's quotation of it (2026:GAU-AS:8442, para 13), not the gazette copy.
+F2b:
+  version: "1.0"
+  name: Unusually short bidding window
+  question: Was the bidding time among the shortest for similar tenders?
+  why: The window is in the shortest 5% of its comparison group.
+  formula: clear_days = bid_opening_date - published_date - 1; flagged when clear_days <= 5th percentile of similar tenders
+  threshold: null
+  percentile: 0.05
+  min_peers: 30
+  unit: clear days
+  required_fields: [Published date, Bid opening date, Procurement method, Estimated value]
+  rule: OCP Red Flags guide (2024), indicator R003, short submission period, measured against similar tenders
+  rule_url: https://cardinal.readthedocs.io/en/latest/cli/indicators/R/003.html
+  rule_kind: Statistical comparison, not a legal limit
+  limitations:
+    - OCP Cardinal measures from the start to the end of bidding with a fixed 15 days. We measure from publication to bid opening and compare with similar tenders.
+    - Himachal's bid opening date is read from the source field awardPeriod/startDate, which holds the opening time.
+    - Similar means same state, method, value band and financial year. Work type and urgency are not matched.
+    - Days are whole numbers, so ties at the cut-off can flag slightly more than 5% of a group.
+    - The group minimum of 30 tenders is our choice.
+F3:
+  version: "1.0"
+  name: Award far from estimate
+  question: Was the award unusually high or low against the buyer's own estimate?
+  why: An award far above the estimate can mean weak competition or a poor estimate. One far below can mean work that is hard to deliver at that price.
+  formula: ratio = award_value / estimated_value; flagged when ratio >= Q3 + 1.5 x IQR or ratio <= Q1 - 1.5 x IQR of similar tenders
+  threshold: null
+  fence: 1.5
+  scale_limit: 10
+  min_peers: 30
+  unit: times the estimate
+  required_fields: [Award value, Estimated value, Procurement method]
+  rule: OCP Red Flags guide (2024), indicator R031, winning price against estimated price
+  rule_url: https://www.open-contracting.org/wp-content/uploads/2024/12/OCP2024-RedFlagProcurement-1.pdf
+  rule_kind: Statistical comparison, not a legal limit
+  limitations:
+    - The published indicator covers only unusually high awards. Checking the low side the same way is our own addition.
+    - This does not show whether the price was fair. The estimate itself may be wrong or out of date, and these sources have no quantities or unit prices.
+    - A few records are leases or auctions, where the government receives the money. There a high award is good news. The data has no field that marks them.
+    - Himachal awards are usually above the estimate and Assam awards are usually at or below it, so the same ratio can be normal in one state and unusual in the other.
+    - Only tenders with exactly one award are checked. With several awards, the estimate may cover all of them or only one.
+    - If the two values are more than 10 times apart, one is probably a unit rate, a percentage, an amount in lakh or a placeholder. Nothing is computed, so a real gap that large would be missed. The limit of 10 is our choice.
+    - Similar means same state, method, value band and financial year. Work type is not matched.
+F7:
+  version: "1.0"
+  name: Cancelled or re-tendered
+  question: Was this tender cancelled or put out again?
+  why: Repeated cancelling can be used to steer who wins. It also happens for ordinary reasons, such as no bids or an upload mistake.
+  formula: recorded change is a cancellation or a re-tender
+  threshold: null
+  unit: ""
+  recorded_from: 2021-05-01
+  required_fields: [Amendment record, Published date]
+  rule: Our own rule. The OCP Red Flags guide (2024) has no indicator for cancelled tenders, only for changes to signed contracts
+  rule_url: https://www.open-contracting.org/wp-content/uploads/2024/12/OCP2024-RedFlagProcurement-1.pdf
+  rule_kind: Recorded event, not a legal limit
+  limitations:
+    - Cancelling is common. About one in four tenders with a usable record was cancelled or put out again, and most reasons given are routine.
+    - The file keeps at most one change per tender, so repeated changes to one tender can't be counted.
+    - Changes are recorded only for tenders published from about May 2021. The start date is our reading of the data. Older tenders can't be judged.
+    - The data ends in May 2023, so a tender cancelled later still shows as not cancelled.
+    - Where the wording is vague but a reason from the portal's list is given, we read it as cancelled or re-tendered. OCP 131 agreed in all 91 such cases dated before its copy stops.
+    - OCP 131's copy stops around August 2022, so it often shows a tender as active that was cancelled later.

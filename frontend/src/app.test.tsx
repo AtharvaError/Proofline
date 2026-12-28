@@ -1,0 +1,52 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { cleanup, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { day, money, type Indicator, type Replay } from './api'
+import ReplayDialog from './Replay'
+import { EvidenceCard } from './TenderDetail'
+
+// SYNTHETIC values, made up for these tests.
+const base: Indicator = {
+  code: 'F1', name: 'Single bid', question: 'Did only one bidder take part?', why: '', formula: 'number_of_bids = 1', unit: 'bids', version: '1.0', rule: 'Rule', rule_url: 'https://example.org', rule_kind: 'Published indicator',
+  required_fields: [], limitations: ['A single bid can be valid.'], state: 'CANNOT_COMPUTE', reason: 'CONFLICT', value: null, threshold: null, calculation: 'Not calculated', explanation: 'Neither is chosen.',
+  inputs: [{ label: 'Bids in the bid list', path: 'bids', raw: 1, value: 1, source: 'assam' }, { label: 'Bidder-count field', path: 'field', raw: 4, value: 4, source: 'assam' }], peer: null, problems: [], fingerprint: 'abc',
+}
+const replay = (ok: boolean): Replay => ({
+  ocid: 'x', indicator: base, run: { processed_at: '', normaliser_version: '1.0', rules_sha256: '' },
+  steps: [{ key: 'fields', title: 'Fields used', data: base.inputs }, { key: 'result', title: 'Result', data: { state: base.state, reason: base.reason, explanation: base.explanation } }],
+  verification: { ok, checks: [{ name: 'Recalculated result matches', ok }], recalculated: { state: base.state, value: null, fingerprint: ok ? 'abc' : 'zzz' } },
+})
+const open = (r: Replay) => {
+  HTMLDialogElement.prototype.showModal = function () { this.open = true }
+  vi.stubGlobal('fetch', async () => new Response(JSON.stringify(r), { headers: { 'content-type': 'application/json' } }))
+  render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><ReplayDialog ocid="x" code="F1" title="Synthetic" onClose={() => {}} onRaw={() => {}} /></MemoryRouter></QueryClientProvider>)
+}
+afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+
+test('a conflict shows the reason and both source values', () => {
+  render(<EvidenceCard x={base} onReplay={() => {}} />)
+  for (const text of ['Cannot compute', 'Conflicting bidder counts']) expect(screen.getByText(text)).toBeTruthy()
+  expect(screen.getAllByText('1').length).toBeGreaterThan(0)
+  expect(screen.getAllByText('4').length).toBeGreaterThan(0)
+})
+
+test('replay walks through the steps', async () => {
+  open(replay(true))
+  expect(await screen.findByText(/It matches the stored result/)).toBeTruthy()
+  await userEvent.click(screen.getByRole('button', { name: /Next step/ }))
+  expect(screen.getByText('Neither is chosen.')).toBeTruthy()
+  expect(screen.getByText('Step 2 of 2')).toBeTruthy()
+})
+
+test('replay warns when the recalculation does not match', async () => {
+  open(replay(false))
+  expect(await screen.findByText(/does not match the stored one/)).toBeTruthy()
+})
+
+test('amounts and dates are shown the Indian way, without shifting the time', () => {
+  expect(money(31535000)).toBe('₹3.15 crore')
+  expect(money(250000)).toBe('₹2.5 lakh')
+  expect(money(null)).toBe('Not recorded')
+  expect(day('2022-08-17T23:59:00', true)).toBe('17 Aug 2022, 23:59')
+})

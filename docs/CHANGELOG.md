@@ -1,0 +1,64 @@
+# Changelog
+
+## Unreleased (28 December 2026)
+**Added**
+- Three demo case studies on real tenders, with tests that check every figure they quote.
+
+## 0.5.0-dev, Phase 2 step 4 (28 December 2026)
+**Added**
+- F7, cancelled or re-tendered: 3,480 tenders triggered.
+- OCP registry publication 131 as a second source for it.
+- 905 links from a cancelled tender to the one that replaced it, shown on both tender pages.
+- The recorded change on each tender's timeline.
+
+**Corrected**
+- Our plan said OCP 131 holds the amendments. It does not. They come from the CivicDataLab Assam file.
+
+F1, F2a, F2b and F3 results did not change.
+
+## 0.4.0-dev, Phase 2 step 3 (28 December 2026)
+**Added**
+- Suppliers page: 4,908 firms with search by any spelling, wins, award totals and bid counts. Each firm has its own page with spellings, similar names kept separate, wins by buyer and tenders won.
+- Every supplier screen is marked provisional. Individual contractors are not listed.
+
+**Fixed**
+- "Tenders won by" looked only at the largest award in each tender. It missed 565 firm wins and now counts all awards.
+
+No indicators were added or changed.
+
+## 0.3.0-dev, Phase 2 step 2 (28 December 2026)
+**Added**
+- F3, award far from estimate: 327 tenders triggered, with its own evidence card, price ruler and replay.
+- A sort by highest award against estimate.
+- 224 ledger entries where the award and estimate are not on the same scale.
+
+**Fixed**
+- An award written as 0 in the source was shown as missing in the evidence. It now shows 0.
+
+F1, F2a and F2b results did not change.
+
+## 0.2.0-dev, Phase 2 step 1 (28 December 2026)
+**Added**
+- Firm-name linking with twelve rules, a trace for every pair, and suggestions that never merge.
+- Buyer organisations: 222 names grouped into 129.
+- A blind sheet of 316 pairs, a scoring script, and a test on 36,153 registered companies.
+- Name notes on tenders, organisation and office filters, and a names section on the Data Quality page.
+
+**Fixed**
+- 22 names used in both states with no registered company form were treated as one bidder. They are now separate.
+- A winner's name that may cover several bidders now carries a caution.
+
+Indicator results did not change.
+
+## 0.1.0, Phase 1 (28 December 2026)
+**Added**
+- Pipeline for Assam and Himachal, with a CPPP cross-check and a 323,155-row ledger.
+- F1, F2a and F2b with three states and stored evidence.
+- Evidence Replay: eight steps and a live recalculation.
+- Overview, Tender Explorer, Red Flags and Data Quality pages.
+- 54 Python tests and 4 frontend tests.
+
+**Changed from the earlier prototype**
+- The 21-day rule applies to open bidding only.
+- Conflicting bidder counts are never settled, even when CPPP agrees with one side.
+- Ambiguous dates are marked "Inferred" instead of "Repaired".

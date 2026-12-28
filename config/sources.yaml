@@ -1,0 +1,29 @@
+# Every raw file: what it is, where it came from and its licence. Paths are inside data/raw.
+assam:
+  file: assam_current_json.zip
+  sha256: c1f8de1058b0203d521d13423fe346d4011bfc824a27ac0f623c76c7de3a7019
+  title: Assam tenders, OCDS format (CivicDataLab)
+  licence: ODbL 1.0
+  link: https://github.com/CivicDataLab/assam-tenders-data
+  download: https://raw.githubusercontent.com/CivicDataLab/assam-tenders-data/HEAD/data/ProcessedData/ocds-mapped-data/current/ocds_mapped_data.json.zip
+hp:
+  file: hp.xlsx
+  sha256: 0744e24693c73eb84ff9071a8cef6ba5120b77c19cbc442a2c89b56d8460edcf
+  title: Himachal Pradesh health procurement, OCDS format (CivicDataLab)
+  licence: Not stated. Used for analysis, not redistributed
+  link: https://github.com/CivicDataLab/himachal-pradesh-health-procurement-OCDS
+  download: https://raw.githubusercontent.com/CivicDataLab/himachal-pradesh-health-procurement-OCDS/HEAD/HP%20Health%20Procurements(FY%202017-18%20to%202020-21%20July).xlsx
+cppp:
+  file: cppp/cppp_awards_resolved.csv
+  sha256: f43bf8e6af4843798fe0b8aaf901e234ba46663f5663e1eead4df930c8699930
+  title: CPPP contract winners (Netalink open data)
+  licence: CC BY 4.0
+  link: https://huggingface.co/datasets/shreyamm/cppp-contract-winners
+  download: https://huggingface.co/datasets/shreyamm/cppp-contract-winners/resolve/main/data/cppp_awards_resolved.csv
+ocp131:
+  file: ocp131.jsonl.gz
+  sha256: ecf3ee1e37689d1df542a5bfddc86d8017201e18511e1cace31e779f37b87b0e
+  title: Assam tenders, OCP Data Registry publication 131
+  licence: Government Open Data License - India
+  link: https://data.open-contracting.org/en/publication/131
+  download: https://data.open-contracting.org/en/publication/131/download?name=full.jsonl.gz

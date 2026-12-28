@@ -1,0 +1,185 @@
+{
+  "labels": [
+    {
+      "labelled_by": "draft_ai",
+      "pairs": 316,
+      "labels": {
+        "same": 91,
+        "unsure": 79,
+        "different": 146
+      },
+      "merges_between_spellings": 22,
+      "merged_same": 22,
+      "merged_different": 0,
+      "merged_unsure": 0,
+      "precision": 1.0,
+      "precision_range": [
+        0.851,
+        1.0
+      ],
+      "precision_if_unsure_is_wrong": 1.0,
+      "same_total": 50,
+      "same_found": 22,
+      "recall": 0.44,
+      "missed": [
+        [
+          "J.D.Enterprise",
+          "MS J D ENTERPRISE"
+        ],
+        [
+          "NeoGeoInfo Technologies",
+          "NeoGeoInfo Technologies Private Limited"
+        ],
+        [
+          "M/S NIKI CONSTRUCTION",
+          "MS NIKI CONSTRUCTION"
+        ],
+        [
+          "J.J.Associates",
+          "MS JJ Associates"
+        ],
+        [
+          "PIPELINE ENGINEERING CONSULTANTS PRIVATE LIMITED",
+          "Pipeline Engineering Consultants"
+        ],
+        [
+          "M/S D P ENTERPRISE",
+          "MS D.P ENTERPRISE"
+        ],
+        [
+          "ESDS Software Solution Ltd",
+          "ESDS Software Solution Pvt. Ltd."
+        ],
+        [
+          "M/S H.B. Associates",
+          "MS H B Associates"
+        ],
+        [
+          "Ms PM ENTERPRISE",
+          "P. M. ENTERPRISE"
+        ],
+        [
+          "HADI PAVERB CONSTRUCTION",
+          "M/S HADI PAVER CONSTRUCTION"
+        ],
+        [
+          "H.P.ENTERPRISE",
+          "MS. H.P. Enterprise"
+        ],
+        [
+          "M/S SD ENTERPRISE",
+          "MS S D ENTERPRISE"
+        ],
+        [
+          "MS Unique Construction",
+          "Unique Construction"
+        ],
+        [
+          "M/S N.K. CONSTRUCTION",
+          "MS N.K CONSTRUCTION"
+        ],
+        [
+          "M/s KALITA CONSTRUCTION",
+          "MS KALITA CONSTRUCTION"
+        ],
+        [
+          "M/S T.M. ENTERPRISE",
+          "MS T M ENTERPRISE"
+        ],
+        [
+          "M/S S.K. ENTERPRISE",
+          "MS S K ENTERPRISE"
+        ],
+        [
+          "Jumsi Enterprise",
+          "M/S Jumsi Enterprises"
+        ],
+        [
+          "M/S D.R. ENTERPRISE",
+          "MS D R ENTERPRISE"
+        ],
+        [
+          "M/S P.G. Construction",
+          "MS PG Construction"
+        ],
+        [
+          "MS RA ENTERPRISE",
+          "R A ENTERPRISE"
+        ],
+        [
+          "Krsnaa Diagnostics Limited",
+          "Krsnaa Diagnostics Private Limited"
+        ],
+        [
+          "Lalit Pipes & Pipes Ltd.",
+          "Lalit Pipes and Pipes Pvt. Ltd."
+        ],
+        [
+          "M/S R M ENTERPRISE",
+          "MS R M ENTERPRISE"
+        ],
+        [
+          "APPLE FORMULATIONS PVT LTD",
+          "Apple Formulationa Pvt. Ltd."
+        ],
+        [
+          "BRAHMAPUTRA ENTERPRISE",
+          "MS BRAHMAPUTRA ENTERPRISE"
+        ],
+        [
+          "GLOBAL ENGINEERING",
+          "MS GLOBAL ENGINEERING"
+        ],
+        [
+          "M/s Maa Construction",
+          "MS MAA CONSTRUCTION"
+        ]
+      ],
+      "lookalikes_checked": 110,
+      "lookalikes_same": 0,
+      "lookalikes_range": [
+        0.0,
+        0.034
+      ],
+      "lookalikes_in_data": 6323
+    }
+  ],
+  "people_agree": null,
+  "companies": {
+    "companies": 36153,
+    "wrong_merges": 7,
+    "examples": [
+      [
+        "RBC BEARINGS PRIVATE LIMITED",
+        "R.B.C. BEARINGS PRIVATE LIMITED"
+      ],
+      [
+        "MAAN BUILDERS PRIVATE LIMITED",
+        "MAANBUILDERS PRIVATE LIMITED"
+      ],
+      [
+        "TIRUPATI BUILD-CON PRIVATE LIMITED",
+        "TIRUPATI BUILDCON PRIVATE LIMITED"
+      ],
+      [
+        "T.Y. ENGINEERING PRIVATE LIMITED",
+        "TY ENGINEERING PRIVATE LIMITED"
+      ],
+      [
+        "EL CAMINO TECHNOLOGIES PRIVATE LTD",
+        "ELCAMINO TECHNOLOGIES PRIVATE LIMITED"
+      ],
+      [
+        "ROHIT INDUSTRIES GROUP PRIVATE LIMITED",
+        "ROHIT INDUSTRIES GROUP (P) LTD."
+      ],
+      [
+        "ALAKNANDA ADVERTISING PRIVATE LIMITED",
+        "ALAKNANDA ADVERTISING P. LTD."
+      ]
+    ],
+    "spellings": 62356,
+    "spellings_linked": 60311,
+    "agreement": 0.967
+  }
+}
