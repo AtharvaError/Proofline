@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { count, day, money, useApi, type Meta, type Net, type NetEdge, type NetNode, type Page, type Supplier, type Tender } from './api'
 import { Provisional } from './Suppliers'
-import { Failed, keepFocus, Loading, PageError, useTitle, Wide } from './ui'
+import { Failed, keepFocus, Loading, More, PageError, useTitle, Wide } from './ui'
 
 const COL = 250, GAP = 120, ROW = 62, NODE = 50
 const ICON = { buyer: Landmark, firm: Building2, tender: FileText, person: User }
@@ -102,7 +102,7 @@ export default function Network() {
     if (now) before.current = now
   }, [now])
   useTitle(!started ? 'Relationship Network' : net && `Network: ${net.focus.label.slice(0, 80)}`)
-  const intro = <><h1>Relationship Network</h1><p className="mt-2 max-w-prose text-soft">Who bought from whom, one step at a time. Every link is a count of tenders in this data, and you can open the tenders behind it. Winning often is not a sign of wrongdoing.</p></>
+  const intro = <><h1>Relationship Network</h1><p className="mt-2 max-w-prose text-soft">Who bought from whom. Every line opens its tenders. Winning often is not a sign of wrongdoing.</p></>
   if (error) return <PageError title="Network not shown" error={error} retry={refetch}><Link to="/network">Choose another start</Link></PageError>
   if (!started) return <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6"><header>{intro}</header><Provisional /><Start meta={meta} /></div>
   if (!net) return <Loading what="the network" />
@@ -122,20 +122,20 @@ export default function Network() {
         {net.edges.length === 0 ? <p className="p-4">{net.note ?? `No wins by firms are recorded here${fy ? ` for ${fy}` : ''}.`}</p> : <>
           <Diagram net={net} fy={fy} chosen={edge ? key(edge) : ''} choose={choose} />
           <div className="space-y-1 border-t border-line p-4 text-sm text-soft">
-            <p>{isTender ? 'Solid line: won. Dashed line: bid, or asked for bids.' : 'The number on a line is how many tenders the firm won from that buyer. Thicker lines mean more.'} Select a box to move it to the centre, or a line to see its records.</p>
-            {!isTender && <p>{net.shown < net.of ? `Showing the ${net.shown} ${thing}s with the most tenders, of ${count(net.of)}.` : `Showing all ${count(net.of)} ${thing}${net.of === 1 ? '' : 's'}.`} The last column shows up to 3 more links for each, so it is not complete.</p>}
+            <p>{isTender ? 'Solid line: won. Dashed line: bid, or asked for bids.' : 'Numbers are tenders won.'} Select a box to centre it, or a line to see its tenders.</p>
+            {!isTender && <p>{net.shown < net.of ? `Showing the ${net.shown} ${thing}s with the most tenders, of ${count(net.of)}.` : `Showing all ${count(net.of)} ${thing}${net.of === 1 ? '' : 's'}.`} The last column shows up to 3 more for each.</p>}
             {isTender && net.shown < net.of && <p>Showing {net.shown} of {count(net.of)} bidders.</p>}
             {net.note && <p>{net.note}</p>}
           </div></>}
       </section>
       {edge && <Behind key={key(edge)} e={edge} names={names} fy={fy} close={() => { setPicked(null); keepFocus() }} />}
-      {net.edges.length > 0 && <section className="panel p-4 sm:p-5"><h2>The same links as a table</h2>
+      {net.edges.length > 0 && <More fold title="The same links as a table" note={`${net.edges.length} links`}>
         <Wide><table className="table mt-1 w-full"><thead><tr>{isTender ? <><th scope="col">Name</th><th scope="col">Role</th></> : <><th scope="col">Firm</th><th scope="col">Buyer</th><th scope="col" className="num">Tenders won</th></>}<th scope="col"><span className="sr-only">Records</span></th></tr></thead>
           <tbody>{net.edges.map((e) => {
             const who = isTender ? names.get(e.from === net.focus.id ? e.to : e.from)! : names.get(`firm:${e.firm}`)!
             return <tr key={key(e)}><td>{who}</td>{isTender ? <td>{e.how}</td> : <><td>{e.org}<br /><span className="text-sm text-soft">{e.state}</span></td><td className="num">{count(e.n)}</td></>}
               <td className="text-right"><button className="btn" aria-label={`Show records: ${who}${e.org ? `, ${e.org}` : ''}`} onClick={() => choose(e)}>Show records</button></td></tr>
-          })}</tbody></table></Wide></section>}
+          })}</tbody></table></Wide></More>}
     </div>
   )
 }

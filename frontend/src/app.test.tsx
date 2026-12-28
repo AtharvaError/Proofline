@@ -35,6 +35,12 @@ test('a conflict shows the reason and both source values', () => {
   expect(screen.getAllByText('4').length).toBeGreaterThan(0)
 })
 
+test('a finished check shows its calculation at once and keeps the formula one click away', () => {
+  render(<EvidenceCard x={{ ...base, state: 'TRIGGERED', reason: null, value: 1, calculation: '1 = 1 is true', explanation: 'The record shows 1 bid.' }} onReplay={() => {}} />)
+  expect(screen.getByText('1 = 1 is true').closest('details')).toBeNull()
+  expect(screen.getByText('number_of_bids = 1').closest('details')).toBeTruthy()
+})
+
 test('replay walks through the steps', async () => {
   open(replay(true))
   expect(await screen.findByText(/It matches the stored result/)).toBeTruthy()

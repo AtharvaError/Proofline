@@ -21,7 +21,7 @@ These are real public tenders. Every figure comes from the source record and can
 Assam's Public Works Roads Department asked for bids to rebuild damaged parts of three roads in Guwahati. The estimate was ₹3.15 crore.
 
 ### Step by step
-1. **Read the summary.** Published 17 August 2022, bids opened 22 August 2022. That leaves 4 clear days.
+1. **Read the strip of facts at the top.** 4 days to bid. Published 17 August 2022, bids opened 22 August 2022.
 2. **Look at "Under 21 clear days to bid".** It is triggered. Assam's rule asks for at least 21 clear days in open bidding.
 3. **Look at "Unusually short bidding window".** Also triggered. Among 2,182 similar tenders, the shortest 5% had 7 days or fewer, and the middle one had 19.
 4. **Press "Replay evidence" on the 21-day card.** Go to step 3, "Cleaning and repairs". The source says `2022-17-08`. There is no month 17, so it can only be 17 August. The repair is written down.

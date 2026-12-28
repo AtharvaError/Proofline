@@ -14,7 +14,7 @@ export default function Cases() {
   const send = useSend(), go = useNavigate()
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header className="max-w-3xl"><h1>Investigations</h1><p className="mt-2 text-soft">Collect tenders and evidence in a case, add notes, then make a brief or an RTI draft. Cases are stored only on this computer. There is no login, so anyone who uses this computer can read them.</p></header>
+      <header className="max-w-3xl"><h1>Investigations</h1><p className="mt-2 text-soft">Save tenders, add notes, then make a brief or an RTI draft. Cases stay on this computer, and anyone who uses it can read them.</p></header>
       <form className="panel flex flex-wrap items-end gap-3 p-4" onSubmit={async (e) => { e.preventDefault(); const r = await send.mutateAsync(['POST', '/api/cases', { title: String(new FormData(e.currentTarget).get('title')).trim() }]).catch(() => null); if (r) go(`/cases/${r.id}`) }}>
         <label className="min-w-0 grow text-sm font-medium">New case<input name="title" required maxLength={120} pattern=".*\S.*" placeholder="For example: Short bidding times, 2022" className="field mt-1 font-normal" /></label>
         <button className="btn btn-main" disabled={send.isPending}>Create case</button>

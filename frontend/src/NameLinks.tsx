@@ -1,6 +1,7 @@
+import { ArrowRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { count, useApi, type Links } from './api'
-import { Failed, Loading, Wide } from './ui'
+import { Failed, Loading, More, Wide } from './ui'
 
 const WHO: Record<string, string> = { draft_ai: 'Draft labels by an AI, not yet checked by a person', person_1: 'Labels by the first person', person_2: 'Labels by the second person' }
 const STATE: Record<string, string> = { assam: 'Assam', hp: 'Himachal' }
@@ -17,17 +18,18 @@ export default function NameLinks() {
   if (!data) return <Loading what="the name links" />
   const a = data.accuracy
   return (
-    <section className="panel p-4 sm:p-5" aria-labelledby="names">
-      <h2 id="names">Different spellings of one name</h2>
-      <p className="mt-1 max-w-prose">{count(data.firms.names)} firm names were grouped into {count(data.firms.suppliers)} firms, and {count(data.buyers.names)} buyer names into {data.buyers.organisations} organisations. We join two spellings only when a rule is strong enough. The rest are listed as suggestions and stay separate.</p>
-      <p className="mt-2 max-w-prose">Individual contractors are never joined by similar names. {count(data.people_repeated)} of their names appear more than once in a single tender, so even an identical name may be two people.</p>
+    <More fold id="names" title="Different spellings of one name" open={location.hash === '#names'} note="Provisional">
+      <ul className="grid gap-3 sm:grid-cols-2">{([['Firm names', data.firms.names, data.firms.suppliers, 'firms'], ['Buyer names', data.buyers.names, data.buyers.organisations, 'organisations']] as const).map(([name, from, to, unit]) => (
+        <li key={name} className="rounded border border-line bg-page p-3"><span className="text-sm text-soft">{name}</span><span className="mt-0.5 flex items-center gap-2 font-head text-2xl font-semibold">{count(from)}<ArrowRight size={18} className="text-soft" aria-label="grouped into" />{count(to)} <span className="text-base font-medium">{unit}</span></span></li>))}</ul>
+      <p className="mt-2 text-sm text-soft">Doubtful pairs stay separate. Individual contractors are never joined.</p>
 
-      {a && <><h3 className="mt-5">How accurate this is</h3>
-        <ul className="mt-1 max-w-prose list-disc space-y-1 pl-5">
+      {a && <div className="mt-3"><More title="How accurate is this?">
+        <ul className="max-w-prose list-disc space-y-1 pl-5">
           <li><b>Registered companies:</b> we ran the rules on {count(a.companies.companies)} companies with different registration numbers. {a.companies.wrong_merges} pairs were wrongly joined, all with practically identical names.</li>
           {a.labels.map((l) => <li key={l.labelled_by}><b>{WHO[l.labelled_by] ?? l.labelled_by}</b> ({l.pairs} pairs): {l.merged_same} of {l.merges_between_spellings} joined spellings were right{l.precision_range && ` (likely range ${pct(l.precision_range[0])} to ${pct(l.precision_range[1])})`}. The rules found {l.same_found} of {l.same_total} true matches ({pct(l.recall)}). They miss many on purpose.</li>)}
           {a.people_agree ? <li>The two people agreed with a kappa of {a.people_agree.kappa} on {a.people_agree.pairs} pairs.</li> : <li>No person has labelled the pairs yet, so treat these label results as provisional.</li>}
-        </ul></>}
+          <li>{count(data.people_repeated)} contractor names appear more than once in a single tender, so even an identical name may be two people.</li>
+        </ul></More></div>}
 
       <h3 className="mt-5">Rules</h3>
       <Wide><table className="table w-full text-sm"><thead><tr><th scope="col">What the rule sees</th><th scope="col">Result</th><th scope="col" className="num">Pairs</th></tr></thead>
@@ -46,6 +48,6 @@ export default function NameLinks() {
 
       <details className="mt-5"><summary className="text-blue">Show the {data.buyer_links.length} buyer names joined to another buyer</summary>
         <table className="table mt-2 w-full text-sm"><thead><tr><th scope="col">Name in the source</th><th scope="col">Grouped with</th></tr></thead><tbody>{data.buyer_links.map((b) => <tr key={b.state + b.name}><td>{b.name}</td><td>{b.org}</td></tr>)}</tbody></table></details>
-    </section>
+    </More>
   )
 }

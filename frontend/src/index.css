@@ -46,6 +46,16 @@
   .panel { @apply bg-white border border-line rounded-md; }
   .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded border border-line bg-white px-3 min-h-10 text-sm font-medium text-ink no-underline hover:border-blue disabled:opacity-45 disabled:hover:border-line; }
   .btn-main { @apply bg-blue border-blue text-white hover:bg-ink hover:border-ink; }
+  .chev { transition: transform 120ms; }
+  details[open] > summary > .chev { transform: rotate(90deg); }
+  .more > summary, .fold > summary { @apply flex list-none items-center gap-1.5; }
+  .more > summary::-webkit-details-marker, .fold > summary::-webkit-details-marker { display: none; }
+  .more > summary { @apply w-fit text-sm font-medium text-blue; }
+  .fold { @apply bg-white border border-line rounded-md; }
+  .fold + .fold { @apply mt-2; }
+  .fold > summary { @apply min-h-12 px-4 sm:px-5 rounded-md hover:bg-page; }
+  .fold > summary h2 { @apply text-lg; }
+  .sum { @apply rounded bg-page px-3 py-1.5 text-sm tabular-nums; }
   .field { @apply w-full rounded border border-[#8a97a8] bg-white px-2.5 min-h-10 text-sm disabled:bg-page disabled:text-soft disabled:border-line; }
   .table th { @apply text-left font-medium text-soft text-sm py-2 pr-4 border-b border-line align-bottom; }
   .table td { @apply py-2 pr-4 border-b border-rule align-top; }

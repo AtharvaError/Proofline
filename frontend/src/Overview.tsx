@@ -1,7 +1,8 @@
+import { RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { count, day, STATE, useApi, type Overview as Data, type RuleStats, type State } from './api'
-import { CoverageTable, Loading, PageError, useTitle } from './ui'
+import { count, day, money, STATE, useApi, type Detail, type Overview as Data, type RuleStats, type State } from './api'
+import { CoverageTable, Loading, PageError, useTitle, WindowRuler } from './ui'
 
 export const FILL: Record<State, string> = { TRIGGERED: 'var(--color-red)', NOT_TRIGGERED: '#2f6ea5', CANNOT_COMPUTE: 'var(--color-unknown)' }
 const STATES = Object.keys(FILL) as State[]
@@ -14,7 +15,7 @@ export function StateBar({ r }: { r: RuleStats }) {
       <div className="mark flex h-5 gap-0.5" aria-hidden>{STATES.map((s) => <span key={s} title={`${STATE[s]}: ${count(r.counts[s])} (${pct(r.counts[s], all)})`} style={{ width: `${(100 * r.counts[s]) / all}%`, minWidth: r.counts[s] ? 3 : 0, background: FILL[s] }} />)}</div>
       <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-sm">{STATES.map((s) => (
         <li key={s} className="flex items-center gap-1.5"><i className="mark size-3" style={{ background: FILL[s] }} />
-          <Link className="hit" to={`/tenders?indicator=${r.code}&indicator_state=${s}`}>{STATE[s]}: {count(r.counts[s])}</Link><span className="text-soft">{pct(r.counts[s], all)}</span></li>
+          <Link className="hit" to={`/tenders?indicator=${r.code}&indicator_state=${s}`}>{STATE[s]}: {count(r.counts[s])}</Link></li>
       ))}</ul>
     </div>
   )
@@ -37,11 +38,45 @@ function YearChart({ rows }: { rows: Data['window_by_year'] }) {
         ))}</div>
       </div>
       <div aria-hidden className="flex gap-1.5 pt-1 text-center text-xs text-soft sm:text-sm">{rows.map((r) => <span key={r.fy} className="flex-1">{r.fy.slice(2, 4)}–{r.fy.slice(7)}</span>)}</div>
-      <figcaption className="mt-2 text-sm text-soft">Assam tenders by financial year. Half of each year’s tenders had this many clear days or fewer. The 21-day rule began on 1 September 2021, for open bidding only.</figcaption>
+      <figcaption className="mt-2 text-sm text-soft">Clear days for the middle tender of each year. The rule began on 1 September 2021, for open bidding only.</figcaption>
       <details className="mt-2 text-sm"><summary className="text-blue">Show as a table</summary>
         <table className="table mt-1"><thead><tr><th scope="col">Year</th><th scope="col" className="num">Middle tender, clear days</th><th scope="col" className="num">Tenders</th></tr></thead>
           <tbody>{rows.map((r) => <tr key={r.fy}><td>{r.fy}</td><td className="num">{r.days}</td><td className="num">{count(r.n)}</td></tr>)}</tbody></table></details>
     </figure>
+  )
+}
+
+const FEATURE = 'ocds-f5kvwu-2022_PWD_26636_1' // the first case study. Its figures come from the API like any other
+const SORT: Record<string, string> = { F2a: '&sort=window', F2b: '&sort=window', F3: '&sort=gap' }
+
+/** One real tender, drawn, with the way into its evidence. */
+function Feature() {
+  const { data } = useApi<Detail>(`/api/tenders/${FEATURE}`)
+  const x = data?.indicators.find((i) => i.code === 'F2a')
+  if (!data || x?.value == null || x.threshold == null) return null
+  const at = `/tenders/${FEATURE}`
+  return (
+    <section className="panel grid items-center gap-x-8 gap-y-4 p-5 sm:p-6 lg:grid-cols-[1fr_auto]" aria-labelledby="feature">
+      <div className="min-w-0">
+        <h2 id="feature" className="text-2xl">{x.value} days to bid. The rule asks for {x.threshold}.</h2>
+        <p className="mt-1 text-soft">Road repair, {data.tender.org}. {money(data.tender.estimate)}</p>
+        <WindowRuler x={x} />
+      </div>
+      <div className="flex flex-wrap gap-2 lg:flex-col"><Link className="btn btn-main" to={`${at}?replay=F2a`}><RotateCcw size={16} aria-hidden />Replay the evidence</Link><Link className="btn" to={at}>Open this tender</Link></div>
+    </section>
+  )
+}
+
+function Tile({ r }: { r: RuleStats }) {
+  const all = STATES.reduce((a, s) => a + r.counts[s], 0)
+  const to = (s: State) => `/tenders?indicator=${r.code}&indicator_state=${s}${s === 'TRIGGERED' ? SORT[r.code] ?? '' : ''}`
+  return (
+    <section className="panel flex flex-col p-4" aria-label={r.name}>
+      <h3 className="text-base">{r.name}</h3>
+      <p className="mt-1"><Link className="font-head text-4xl font-semibold !text-red no-underline hover:underline" to={to('TRIGGERED')}>{count(r.counts.TRIGGERED)}<span className="ml-1.5 text-base font-medium">triggered</span></Link></p>
+      <div className="mark mt-2 flex h-3 gap-0.5" aria-hidden>{STATES.map((s) => <span key={s} title={`${STATE[s]}: ${pct(r.counts[s], all)}`} style={{ width: `${(100 * r.counts[s]) / all}%`, minWidth: r.counts[s] ? 3 : 0, background: FILL[s] }} />)}</div>
+      <p className="mt-2 flex flex-wrap gap-x-4 text-sm"><Link className="hit" to={to('NOT_TRIGGERED')}>{count(r.counts.NOT_TRIGGERED)} not triggered</Link><Link className="hit" to={to('CANNOT_COMPUTE')}>{count(r.counts.CANNOT_COMPUTE)} cannot compute</Link></p>
+    </section>
   )
 }
 
@@ -53,37 +88,28 @@ export default function Overview() {
   const t = data.totals
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header className="max-w-3xl">
-        <h1>{count(t.tenders)} public tenders and {data.indicators.length} checks you can rerun yourself</h1>
-        <p className="mt-2 text-soft">{count(t.buyers)} government buyers in Assam and Himachal Pradesh, published from {day(t.first)} to {day(t.last)}. {count(t.with_indicator)} tenders triggered at least one indicator. In {count(t.with_conflict)}, the sources give different bidder counts, so we do not judge the number of bids.</p>
-      </header>
-
-      <section className="panel p-4 sm:p-5" aria-labelledby="checks">
-        <h2 id="checks">What each check found</h2>
-        <p className="mb-4 text-soft">Select a number to see those tenders.</p>
-        <div className="space-y-5">{data.indicators.map((r) => <div key={r.code}><h3 className="mb-1.5">{r.name} <span className="font-normal text-soft">({r.code})</span></h3><StateBar r={r} /></div>)}</div>
+      <header><h1>{count(t.tenders)} public tenders. {data.indicators.length} checks you can rerun yourself.</h1></header>
+      <Feature />
+      <section aria-labelledby="checks">
+        <h2 id="checks">What the checks found</h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {data.indicators.map((r) => <Tile key={r.code} r={r} />)}
+          <section className="flex flex-col rounded-md border border-amber/40 bg-amberwash p-4" aria-label="Bid counts that disagree">
+            <h3 className="text-base">Bid counts that disagree</h3>
+            <p className="mt-1"><Link className="font-head text-4xl font-semibold !text-amber no-underline hover:underline" to="/tenders?quality=CONFLICT">{count(t.with_conflict)}<span className="ml-1.5 text-base font-medium">not judged</span></Link></p>
+            <p className="mt-2 text-sm">Two sources, two numbers. We show both and do not guess.</p>
+          </section>
+        </div>
       </section>
-
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="panel min-w-0 p-4 sm:p-5" aria-labelledby="years"><h2 id="years" className="mb-4">Time given to bid in Assam</h2><YearChart rows={data.window_by_year} /></section>
         <section className="panel min-w-0 p-4 sm:p-5" aria-labelledby="gaps">
-          <h2 id="gaps">What the source data holds</h2>
-          <p className="mb-2 text-soft">Share of tenders with each field. A gap here is why a check often can’t be computed.</p>
+          <h2 id="gaps" className="mb-2">How complete the records are</h2>
           <CoverageTable rows={data.coverage} />
-          <p className="mt-3"><Link to="/data-quality">See every repair and conflict</Link></p>
+          <p className="mt-3"><Link to="/data-quality">See what we repaired</Link></p>
         </section>
       </div>
-
-      <section className="panel p-4 sm:p-5" aria-labelledby="start">
-        <h2 id="start">Where to start</h2>
-        <ul className="mt-2 space-y-2">
-          <li><Link to="/tenders?indicator=F2a&indicator_state=TRIGGERED&sort=window">Assam tenders with the shortest bidding time under the 21-day rule</Link></li>
-          <li><Link to="/tenders?indicator=F1&indicator_state=TRIGGERED">Tenders where the record shows one bid</Link></li>
-          <li><Link to="/tenders?indicator=F3&indicator_state=TRIGGERED&sort=gap">Awards furthest above the buyer’s own estimate</Link></li>
-          <li><Link to="/tenders?indicator=F7&indicator_state=TRIGGERED">Tenders that were cancelled or put out again</Link></li>
-          <li><Link to="/tenders?quality=CONFLICT&bidders=1">Tenders with one listed bid but a different bidder count, where we refuse to judge</Link></li>
-        </ul>
-      </section>
+      <p className="text-sm text-soft">{count(t.buyers)} buyers in Assam and Himachal Pradesh, {day(t.first)} to {day(t.last)}. Risk indicators are not proof of corruption.</p>
     </div>
   )
 }

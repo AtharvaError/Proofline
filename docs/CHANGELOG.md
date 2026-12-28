@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0 (28 December 2026)
+**Changed: show first, explain on request**
+- The Overview opens with one real tender drawn against the rule, then a tile for each check.
+- A tender page starts with a strip of key facts. Each evidence card shows its picture, one sentence and the calculation. Values, formula and rule are one click away, and longer tables fold.
+- Red Flags is a grid with the formula on each card. Rules and limits open on request.
+- Data Quality leads with a before-and-after date, the conflicting counts and a count for each status.
+- The timeline runs left to right, and repeated tenders show as a row of steps.
+
+No results or features changed.
+
 ## 0.8.0 (28 December 2026)
 **Polish**
 - Every main page starts at the same left edge. Buttons and filters no longer wrap on a common laptop screen.

@@ -6,8 +6,8 @@ import { Failed, Loading, PageError, useTitle, Wide } from './ui'
 
 /** Shown on every supplier screen until two people have checked the name pairs. */
 export const Provisional = () => (
-  <p className="flex gap-2.5 rounded-md border border-amber/40 bg-amberwash p-3"><Info size={18} className="mt-0.5 shrink-0 text-amber" aria-hidden />
-    <span className="max-w-prose"><b>Provisional.</b> We group spellings by rules that no person has checked yet. Two firms can share a name, and one firm can still be listed twice. <Link to="/data-quality#names">How names are linked</Link></span></p>
+  <p className="flex gap-2.5 rounded-md border border-amber/40 bg-amberwash px-3 py-2 text-sm"><Info size={18} className="mt-0.5 shrink-0 text-amber" aria-hidden />
+    <span className="max-w-prose"><b>Provisional.</b> Names are grouped by rules that no person has checked yet. <Link to="/data-quality#names">How names are linked</Link></span></p>
 )
 const total = (value: number | null, uncounted: number, wins: number) => value == null ? (wins ? 'No usable total' : 'None') : `${money(value)}${uncounted ? ' *' : ''}`
 
@@ -25,7 +25,7 @@ export default function Suppliers() {
   const page = +(at('page') || 1), pages = Math.max(1, Math.ceil((data?.total ?? 0) / 25))
   return (
     <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
-      <header className="max-w-3xl"><h1>Suppliers</h1><p className="mt-2 text-soft">Firms that bid for or won the tenders in this data. Individual contractors are not listed, to protect their privacy. Winning often is not a sign of wrongdoing.</p></header>
+      <header className="max-w-3xl"><h1>Suppliers</h1><p className="mt-2 text-soft">Winning often is not a sign of wrongdoing. Individual contractors are not listed.</p></header>
       <Provisional />
       <section className="panel p-4 sm:p-5" aria-label="Firms">
         <form role="search" className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); set({ q: String(new FormData(e.currentTarget).get('q')).trim() }) }}>

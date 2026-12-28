@@ -65,8 +65,8 @@ GitHub runs the tests that need no data at every push: the calculations, the nam
 
 ## Three-minute demo
 
-1. **Overview.** Five checks, with "cannot compute" shown as openly as "triggered".
-2. **Tender Explorer.** Open `/tenders/ocds-f5kvwu-2022_PWD_26636_1`: a road repair with 4 clear days to bid, where the rule asks for 21.
+1. **Overview.** It opens with a real road repair: 4 clear days to bid, where the rule asks for 21. Below it, five checks, with "cannot compute" shown as openly as "triggered".
+2. Press **Open this tender**.
 3. Press **Replay evidence** on "Under 21 clear days to bid" and step from the raw dates (`2022-17-08`) to the result. Open the green bar to see the three verification checks.
 4. On the same tender, look at **Single bid**. One field says 5 bidders and the bid list has 1, so the tool refuses to judge.
 5. Press **See source record**. The lines used are marked.

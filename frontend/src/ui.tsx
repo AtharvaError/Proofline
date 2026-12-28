@@ -1,4 +1,4 @@
-import { AlertTriangle, CircleHelp, ExternalLink, Flag, Minus, X } from 'lucide-react'
+import { AlertTriangle, ChevronRight, CircleHelp, ExternalLink, Flag, Minus, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { FIX, STATE, type Coverage, type Indicator, type State } from './api'
 
@@ -30,6 +30,17 @@ export function useTitle(title: string | undefined) {
 export const keepFocus = () => setTimeout(() => { if (document.activeElement === document.body) document.getElementById('main')?.focus({ preventScroll: true }) }, 50)
 
 export const Out = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noreferrer">{children}<span className="whitespace-nowrap">{'\u2060'}<ExternalLink size={13} className="ml-1 inline align-baseline" aria-label="(opens in a new tab)" /></span></a>
+
+/** Detail that most readers do not need at once. `fold` is a full-width row with a heading. */
+export function More({ title, children, open, fold, note, id }: { title: string; children: ReactNode; open?: boolean; fold?: boolean; note?: ReactNode; id?: string }) {
+  const [start] = useState(open) // only how it starts. After that the reader decides
+  return (
+    <details open={start} className={fold ? 'fold' : 'more'}>
+      <summary><ChevronRight size={16} className="chev shrink-0" aria-hidden />{fold ? <h2 id={id}>{title}</h2> : title}{note != null && <span className="ml-auto pl-3 text-right text-sm font-normal text-soft">{note}</span>}</summary>
+      <div className={fold ? 'px-4 pb-4 sm:px-5' : 'pt-2'}>{children}</div>
+    </details>
+  )
+}
 
 /** Holds a wide table. It becomes a tab stop only while it really scrolls, so the keyboard can scroll it. */
 export function Wide({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -133,6 +144,18 @@ export function PriceRuler({ x }: { x: Indicator }) {
         <span className="flex items-center gap-1.5"><i className="mark h-3.5 border-l-2 border-dashed border-ink" />Equal to the estimate</span>
       </figcaption>
     </figure>
+  )
+}
+
+/** What each source says about the number of bids, side by side. */
+export function BidCounts({ x }: { x: Indicator }) {
+  const found = x.inputs.filter((i) => i.path && typeof i.value === 'number' && /bid/i.test(i.label))
+  if (x.code !== 'F1' || !found.length) return null
+  const clash = x.reason === 'CONFLICT'
+  return (
+    <ul className="my-3 flex flex-wrap gap-2">{found.map((i) => (
+      <li key={i.path} className={`flex min-w-24 flex-col rounded border px-3 py-1.5 ${clash ? 'border-amber/40 bg-amberwash' : 'border-line bg-page'}`}><b className="font-head text-2xl leading-tight">{String(i.value)}</b><span className="text-sm text-soft">{i.label}</span></li>
+    ))}</ul>
   )
 }
 

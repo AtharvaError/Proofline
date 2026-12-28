@@ -2,7 +2,7 @@ import { ChevronLeft, Copy, Download } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useApi, type CaseRow, type Rti } from './api'
-import { Failed, Loading, Out, PageError, useTitle } from './ui'
+import { Failed, Loading, More, Out, PageError, useTitle } from './ui'
 
 export default function RtiHome() {
   useTitle('RTI Briefs')
@@ -11,13 +11,13 @@ export default function RtiHome() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
       <header><h1>RTI Briefs</h1><p className="mt-2 max-w-prose text-soft">Draft requests under the Right to Information Act, 2005 for the tenders in a case. You review them, fill in your details and send them yourself.</p></header>
-      <section className="panel p-4 sm:p-5"><h2>How the drafts are written</h2><ul className="mt-2 max-w-prose list-disc space-y-1.5 pl-5">
-        <li>They ask for copies of records. An information officer does not have to answer “why” questions.</li>
-        <li>They do not mention our flags. The Act does not ask you to give a reason, and a request is not the place for claims.</li>
-        <li>There is one draft for each tender, so each goes to one office about one subject.</li></ul></section>
       <section className="panel p-4 sm:p-5"><h2>Choose a case</h2>
         {error ? <Failed error={error} retry={refetch} /> : !ready ? <Loading what="your cases" /> : ready.length ? <ul className="mt-2 divide-y divide-rule">{ready.map((c) => <li key={c.id} className="py-2"><Link to={`/rti/${c.id}`}>{c.title}</Link> <span className="text-sm text-soft">{c.tenders} draft{c.tenders === 1 ? '' : 's'}</span></li>)}</ul>
           : <p className="mt-1">No case has a tender yet. Open one in the <Link to="/tenders">Tender Explorer</Link> and choose “Save to a case”.</p>}</section>
+      <More fold title="How the drafts are written"><ul className="max-w-prose list-disc space-y-1.5 pl-5">
+        <li>They ask for copies of records. An information officer does not have to answer “why” questions.</li>
+        <li>They do not mention our flags. The Act does not ask you to give a reason, and a request is not the place for claims.</li>
+        <li>There is one draft for each tender, so each goes to one office about one subject.</li></ul></More>
     </div>
   )
 }
