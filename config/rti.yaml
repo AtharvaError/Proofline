@@ -1,0 +1,55 @@
+# What an RTI draft asks for. Checked on 28 December 2026.
+# Rules for writing here:
+#   records   ask for a copy of a document. Never "why", "when" or "whether": Assam's handbook for information officers says
+#             such questions need not be answered (Dr. Celsa Pinto v. State of Goa, 2008).
+#   question  goes in the case brief only, for a conversation with the department. Never in an RTI application.
+# Keys are an indicator code and either its state or, for CANNOT_COMPUTE, its reason.
+always:
+  - Tender notice and every later change to it, with the date each was published
+requests:
+  F1:TRIGGERED:
+    question: Did the conditions allow other firms to bid?
+    records:
+      - Bid opening record showing the number and names of the bidders
+      - File note recording the decision to accept a single bid
+  F1:CONFLICT:
+    question: How many bids were received? The sources disagree.
+    records:
+      - Bid opening record showing the number and names of the bidders
+  F2a:TRIGGERED:
+    question: When was the latest advertisement published, and was a shorter bidding time approved?
+    records:
+      - Every advertisement of this tender, in newspapers and on portals, with its date
+      - Order or file note approving the bidding period
+  F2b:TRIGGERED:
+    question: What made this bidding time shorter than for similar tenders?
+    records:
+      - Order or file note approving the bidding period
+  F3:TRIGGERED:
+    question: Was the estimate reviewed before the award?
+    records:
+      - Detailed estimate and the order approving it, with its date
+      - Comparative statement of the rates quoted by all bidders
+      - File note or minutes approving the award value
+  F3:INVALID:
+    question: Do the recorded award and estimate mean the same thing? They are too far apart to compare.
+    records:
+      - Work order or award letter showing the total value
+  F3:MISSING:
+    question: Was the work awarded, to whom and for how much?
+    records:
+      - Work order or award letter, if one was issued
+  F7:TRIGGERED:
+    question: What led to the cancellation or re-tender?
+    records:
+      - Order cancelling or re-tendering this tender, with the file note recording the grounds
+states:
+  Assam:
+    fee: Rs 10. No fee for applicants below the poverty line, with proof
+    how: No fixed form. Some departments accept applications at rtionline.assam.gov.in
+    source: https://rtionline.assam.gov.in/guidelines.php?request
+  Himachal Pradesh:
+    fee: Rs 10. No fee for applicants below the poverty line, with proof
+    how: Use Form A of the Himachal Pradesh RTI Rules, 2006 and copy this text into it. The rules ask for a separate application for each subject and each year
+    source: https://www.legitquest.com/act/the-himachal-pradesh-right-to-information-rules-2006/D980
+guide: https://rti.dopt.gov.in/Writereaddata/Guide_2013-issue.pdf

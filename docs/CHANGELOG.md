@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0-dev, Phase 3 step 1 (28 December 2026)
+**Added**
+- Investigations: save tenders and evidence to a case, with notes, a status and a change log that shows tampering.
+- Case briefs that separate facts, checks, statistics, gaps, inconsistencies, questions and sources. Every line names its source.
+- RTI drafts that ask only for records, with the fee and form rules for Assam and Himachal Pradesh.
+- A warning when a saved result has changed since it was saved.
+- The server now answers only to this computer's own names.
+
+No indicators changed.
+
 ## Unreleased (28 December 2026)
 **Added**
 - Three demo case studies on real tenders, with tests that check every figure they quote.

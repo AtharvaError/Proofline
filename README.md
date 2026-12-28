@@ -6,7 +6,7 @@ Team Natkhats, Incursion 2027, track Glass Wall, problem GW-1 (Public Procuremen
 
 > Risk indicators are not proof of corruption. A tender with no triggered indicator is shown as "No defined risk indicators triggered", never as clean.
 
-**Status: Phase 1 is done. Phase 2 is in progress: name linking, the award-against-estimate check, the Suppliers page and the cancelled-tender check are built.** See [the roadmap](docs/DEVELOPMENT_ROADMAP.md).
+**Status: Phase 1 is done. Phase 2 is in progress: name linking, the award-against-estimate check, the Suppliers page and the cancelled-tender check are built. Phase 3 has started with saved cases and RTI drafts.** See [the roadmap](docs/DEVELOPMENT_ROADMAP.md).
 
 ## Set up (Windows PowerShell)
 
@@ -68,14 +68,16 @@ The data and API tests need the full build. They skip themselves if there is no 
 
 For judges, use the [three case studies](docs/CASE_STUDIES.md). They include what to say, what not to say and likely questions.
 
+Saved cases are kept in `data/cases.sqlite` on your computer. They are not in Git, so copy that file if you need a backup. There is no login: run the server only on your own computer.
+
 ## Where things are
 
 | Folder | What it holds |
 |---|---|
-| `config/` | Indicator rules and data sources. Thresholds live only here |
+| `config/` | Indicator rules, data sources and RTI wording. Thresholds live only here |
 | `pipeline/` | Reads raw files, cleans them, writes Parquet |
 | `engine/` | The indicator calculations. The only place they exist |
-| `backend/` | Read-only FastAPI service and the replay |
+| `backend/` | FastAPI service, the replay, saved cases, briefs and RTI drafts |
 | `frontend/` | React site. It displays results and calculates none |
 | `labels/` | Name pairs for the team to label, and the accuracy results |
 | `tests/` | Engine, data and API tests. Frontend tests are in `frontend/src/app.test.tsx` |

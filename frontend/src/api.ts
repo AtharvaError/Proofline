@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 export type State = 'TRIGGERED' | 'NOT_TRIGGERED' | 'CANNOT_COMPUTE'
 export type Input = { label: string; path: string; raw: unknown; value: unknown; source: string }
@@ -67,6 +67,25 @@ export type SupplierDetail = {
   buyers: { state: string; org: string; wins: number; value: number | null; uncounted: number; first: string | null; last: string | null }[]
   wins: { ocid: string; title: string; org: string; published: string | null; estimate: number | null; value: number | null; counted: boolean }[]
 }
+export type CaseStatus = 'TO_REVIEW' | 'REVIEWING' | 'WAITING' | 'CLOSED'
+export type CaseRow = { id: number; title: string; status: CaseStatus; created: string; updated: string; tenders: number; evidence: number }
+export type CaseDetail = Omit<CaseRow, 'tenders' | 'evidence'> & {
+  note: string; log: { at: string; action: string; detail: Record<string, string> }[]; log_check: { ok: boolean; entries: number; broken_at: number | null }
+  tenders: {
+    ocid: string; item: { id: number; note: string } | null
+    tender: null | { ocid: string; tender_id: string; title: string; buyer: string; state: string; published: string | null; estimate: number | null; supplier: string | null; triggered: string[] | null; cannot_compute: number }
+    evidence: { id: number; code: string; name: string; note: string; added: string; changed: boolean; saved: { state: State; explanation: string }; current: { state: State; reason: string | null; explanation: string } | null }[]
+  }[]
+}
+export type BriefLine = { text: string; source: string; code?: string; state?: State }
+export type Brief = {
+  id: number; title: string; status: CaseStatus; note: string; updated: string; notice: string; processed_at: string
+  tenders: ({ ocid: string; title: string; notes: { text: string; about: string }[] } & Record<'facts' | 'checks' | 'statistics' | 'missing' | 'unresolved' | 'questions' | 'sources', BriefLine[]>)[]
+}
+export type Rti = {
+  id: number; title: string; guide: string
+  drafts: { ocid: string; title: string; state: string; fee: string; how: string; source: string; before: string; after: string; records: { text: string; because: null | { code: string; name: string; reason: string } }[] }[]
+}
 export type Raw = { record: unknown; people_coded: number; sha256: string; position: number; source: Source }
 
 export async function get<T>(path: string): Promise<T> {
@@ -83,6 +102,26 @@ export async function get<T>(path: string): Promise<T> {
 
 export const useApi = <T>(path: string | null, keep = false) =>
   useQuery({ queryKey: [path], queryFn: () => get<T>(path!), enabled: !!path, placeholderData: keep ? keepPreviousData : undefined })
+
+/** Every change goes through here. Afterwards all case screens load again. */
+export async function send(method: 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown) {
+  let r: Response
+  try {
+    r = await fetch(path, { method, headers: { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
+  } catch {
+    throw new Error('The TenderLens server is not answering. Nothing was saved.')
+  }
+  if (r.ok) return r.json()
+  const detail = await r.json().then((x) => x.detail, () => null)
+  throw new Error(typeof detail === 'string' ? detail : r.status === 422 ? 'That text is empty or too long. Nothing was saved.' : `The server returned error ${r.status}. Nothing was saved.`)
+}
+export function useSend() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: ([method, path, body]: [method: 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown]) => send(method, path, body),
+    onSuccess: () => client.invalidateQueries({ predicate: (q) => String(q.queryKey[0]).startsWith('/api/cases') }),
+  })
+}
 
 /* Display only. Every figure and state comes from the API. */
 export const count = (n: number) => n.toLocaleString('en-IN')
@@ -109,4 +148,5 @@ export const CAUTION: Record<string, string> = {
   REPEATED: 'This name appears more than once among the bidders of a single tender, so it may cover more than one bidder.',
   SHORT_NAME: 'This is a short name that several firms could share.',
 }
+export const CASE_STATUS: Record<CaseStatus, string> = { TO_REVIEW: 'To review', REVIEWING: 'Reviewing', WAITING: 'Waiting for a reply', CLOSED: 'Closed' }
 export const FIX: Record<string, string> = { REPAIRED: 'Repaired', INFERRED: 'Inferred', FLAGGED: 'Flagged', CONFLICT: 'Conflict', INVALID: 'Invalid' }

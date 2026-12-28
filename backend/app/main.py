@@ -1,5 +1,6 @@
-"""TenderLens API. Read-only. Also serves the built website, so the demo needs one process and no internet."""
+"""TenderLens API. The tender data is read-only; only saved cases can be written. Also serves the built website."""
 import json
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -8,16 +9,23 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from engine.indicators import RULES
 from pipeline.link import AUTO, ORG, WHY
 
+from . import cases
 from .replay import raw_of, replay, stored
 from .store import RUN, like, one, rows
 
 NOT_PROOF = "Risk indicators are not proof of corruption."
 NO_FLAGS = "No defined risk indicators triggered"
 app = FastAPI(title="TenderLens API", version="0.1.0", description="Evidence-first explorer for Indian public tenders. " + NOT_PROOF)
+
+# Cases can be changed without a login, so only this computer may ask. This stops a hostile web page from pointing its own name at us.
+HOSTS = [h.strip() for h in os.environ.get("TENDERLENS_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=HOSTS)
+app.include_router(cases.router)
 
 State = Literal["TRIGGERED", "NOT_TRIGGERED", "CANNOT_COMPUTE"]
 CARD = """t.ocid, t.source, t.tender_id, t.title, t.buyer_id, t.buyer, t.org, t.state, t.category, t.fy, t.estimate, t.award_value, t.published, t.opens, t.clear_days,

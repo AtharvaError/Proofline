@@ -28,12 +28,12 @@ export function Failed({ error, retry }: { error: Error; retry?: () => void }) {
   )
 }
 
-export function Dialog({ title, sub, onClose, children }: { title: string; sub?: string; onClose: () => void; children: ReactNode }) {
+export function Dialog({ title, sub, onClose, children, small }: { title: string; sub?: string; onClose: () => void; children: ReactNode; small?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => { ref.current?.showModal() }, [])
   return (
     <dialog ref={ref} aria-label={title} onClose={onClose} onClick={(e) => e.target === ref.current && ref.current?.close()}
-      className="m-auto h-[92dvh] w-[min(1080px,96vw)] rounded-md bg-white text-ink">
+      className={`m-auto rounded-md bg-white text-ink ${small ? 'max-h-[92dvh] w-[min(560px,96vw)]' : 'h-[92dvh] w-[min(1080px,96vw)]'}`}>
       <div className="flex h-full flex-col">
         <header className="flex items-start justify-between gap-4 border-b border-line px-5 py-3">
           <div className="min-w-0"><h2>{title}</h2>{sub && <p className="truncate text-sm text-soft">{sub}</p>}</div>

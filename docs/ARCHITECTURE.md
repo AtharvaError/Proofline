@@ -14,7 +14,10 @@ One Python process serves the API and the built site. There is no database serve
 ## Decisions
 | Decision | Why | Cost |
 |---|---|---|
-| Parquet files read by in-memory DuckDB | No server, fast filters, easy to inspect | Read-only. Phase 3 cases will need a small writable store |
+| Parquet files read by in-memory DuckDB | No server, fast filters, easy to inspect | Read-only |
+| Saved cases in one SQLite file (`data/cases.sqlite`) | Part of Python, safe with several writers, survives a data rebuild | One computer only. Sharing cases would need accounts |
+| Change log where each entry carries the hash of the one before | An edit to one entry shows | Someone who can rewrite the whole file can rebuild it. It proves care, not innocence |
+| Notes and titles are logged only as a hash | Deleting a case removes what was written in it | The log can't show old wording |
 | One normaliser used by both pipeline and replay | A replay really starts from the raw record | A bug in it affects both, so `tests/test_data.py` recalculates F1 and F2a with separate code |
 | Thresholds only in `config/indicators.yaml` | One place to change and to cite | Any edit means a pipeline rerun. Replay reports a mismatch until then |
 | Raw record stored with its SHA-256 | A changed record is noticed | The hash is of our sorted JSON copy, not the publisher's bytes. The whole source file is hashed too |
@@ -38,6 +41,7 @@ The eight steps come from the stored calculation. Alongside them, `verify` hashe
 
 ## Security and privacy
 - Every query uses bound parameters. All inputs have length or range limits.
-- The API is read-only. It binds to this computer unless told otherwise.
+- Tender data is read-only. Only saved cases can be written, and there is no login. The server answers only to `127.0.0.1` and `localhost` (`TENDERLENS_HOSTS`), sends no cross-site permission and accepts only JSON, so other web pages can't read or change cases. Do not open it to a network.
+- RTI drafts leave blanks for the applicant's name and address. The app never asks for them.
 - Names judged to be individuals become "Contractor C-n" before they leave the API. Contact fields are withheld.
 - Judging firm or person is rule-based and can be wrong. Names inside titles and descriptions are not detected.

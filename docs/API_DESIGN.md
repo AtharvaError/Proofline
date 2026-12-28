@@ -1,6 +1,6 @@
 # API
 
-Read-only JSON under `/api`. Interactive docs are at `/docs` while the server runs. Errors are `{"detail": ...}` with 404 (not found) or 422 (bad input).
+JSON under `/api`. Only `/api/cases` can be written. Interactive docs are at `/docs` while the server runs. Errors are `{"detail": ...}` with 404 (not found) or 422 (bad input).
 
 | Endpoint | Returns |
 |---|---|
@@ -17,6 +17,18 @@ Read-only JSON under `/api`. Interactive docs are at `/docs` while the server ru
 | `GET /api/suppliers/{supplier_id}` | One firm: spellings, why they are joined, similar names kept separate, wins by buyer, up to 100 wins. 404 for individuals |
 | `GET /api/links` | Firm-name links, rules, buyer links and accuracy. Filters: `rule`, `merged`, `q` |
 | `GET /api/quality/ledger` | Ledger page. Filters: `status`, `field`, `change`, `ocid` |
+
+## Saved cases
+| Endpoint | Does |
+|---|---|
+| `GET /api/cases`, `POST /api/cases` | List cases. Create one with `{"title"}` |
+| `GET`, `PATCH`, `DELETE /api/cases/{id}` | Read a case with its history. Change `title`, `status` or `note`. Delete it |
+| `POST /api/cases/{id}/items` | Save `{"ocid", "code"}`. Without `code`, only the tender. The result is copied as it stands |
+| `PATCH`, `DELETE /api/cases/{id}/items/{item}` | Change its `note`. Remove it. Removing a tender removes its evidence |
+| `GET /api/cases/{id}/brief` | The brief. Every line has a `source` |
+| `GET /api/cases/{id}/rti` | One draft for each tender: text, suggested records and why, fee and form |
+
+Status is `TO_REVIEW`, `REVIEWING`, `WAITING` or `CLOSED`. A case holds up to 200 entries. Saved evidence has `changed: true` when the result differs from the one saved.
 
 ## `GET /api/tenders`
 | Parameter | Meaning |

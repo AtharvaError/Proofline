@@ -1,9 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
-import { day, money, type Indicator, type Replay } from './api'
+import { MemoryRouter, Route, Routes } from 'react-router'
+import { day, money, type Indicator, type Replay, type Rti } from './api'
 import ReplayDialog from './Replay'
+import { RtiDrafts } from './Rti'
 import { EvidenceCard } from './TenderDetail'
 
 // SYNTHETIC values, made up for these tests.
@@ -42,6 +43,14 @@ test('replay walks through the steps', async () => {
 test('replay warns when the recalculation does not match', async () => {
   open(replay(false))
   expect(await screen.findByText(/does not match the stored one/)).toBeTruthy()
+})
+
+test('an unticked record leaves the RTI draft and the rest are renumbered', async () => {
+  const rti: Rti = { id: 1, title: 'Synthetic', guide: 'https://example.org', drafts: [{ ocid: 'x', title: 'Synthetic tender', state: 'Assam', fee: 'Rs 10', how: 'No fixed form', source: 'https://example.org', before: 'Records requested:', after: 'Name:', records: ['First record', 'Second record', 'Third record'].map((text) => ({ text, because: null })) }] }
+  vi.stubGlobal('fetch', async () => new Response(JSON.stringify(rti), { headers: { 'content-type': 'application/json' } }))
+  render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={['/rti/1']}><Routes><Route path="/rti/:id" element={<RtiDrafts />} /></Routes></MemoryRouter></QueryClientProvider>)
+  await userEvent.click(await screen.findByRole('checkbox', { name: /Second record/ }))
+  expect(screen.getByLabelText('Draft text').textContent).toContain('1. First record\n2. Third record')
 })
 
 test('amounts and dates are shown the Indian way, without shifting the time', () => {
