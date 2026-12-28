@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, TriangleAlert } f
 import { useState, type ReactNode } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { count, day, money, STATE, useApi, type Meta, type Page, type State, type SupplierDetail, type Tender } from './api'
+import { Art } from './art'
 import TenderDetail from './TenderDetail'
 import { Failed, Loading, StateTag, useTitle } from './ui'
 
@@ -19,12 +20,19 @@ const orgs = (meta: Meta, state: string) => {
   return [...sum].sort(([a], [b]) => a.localeCompare(b))
 }
 
+/** The drawing for the first check that triggered, or for counts that disagree. */
+const Tile = ({ t }: { t: Tender }) => {
+  const art = t.triggered?.[0] ?? (t.quality === 'CONFLICT' ? 'CONFLICT' : '')
+  return art ? <Art name={art} className="night h-14 w-20 shrink-0 rounded-lg p-1.5" /> : <span className="grid h-14 w-20 shrink-0 place-items-center rounded-lg bg-wash" aria-hidden><i className="mark size-3 rounded-full bg-unknown" /></span>
+}
+
 function Row({ t, here, to }: { t: Tender; here: boolean; to: string }) {
   const clash = t.quality === 'CONFLICT'
   return (
     <li>
-      <Link to={to} aria-current={here || undefined} className={`block border-b border-rule border-l-4 px-3 py-2.5 text-ink no-underline ${here ? 'border-l-blue bg-wash' : 'border-l-transparent hover:bg-page'}`}>
-        <span className="line-clamp-2 font-medium leading-snug">{t.title}</span>
+      <Link to={to} aria-current={here || undefined} className={`flex gap-3 border-b border-rule border-l-4 px-3 py-3 text-ink no-underline ${here ? 'border-l-blue bg-wash' : 'border-l-transparent hover:bg-page'}`}>
+        <Tile t={t} /><span className="min-w-0 flex-1">
+        <span className="line-clamp-2 font-semibold leading-snug">{t.title}</span>
         <span className="mt-0.5 block truncate text-sm text-soft">{t.buyer}</span>
         <span className="mt-1 flex flex-wrap gap-x-4 text-sm tabular-nums"><span>{t.estimate ? money(t.estimate) : 'No estimate'}</span><span>{day(t.published)}</span>
           <span>{clash && t.bid_list && t.bid_field && t.bid_list !== t.bid_field ? `Bids: ${t.bid_list} or ${t.bid_field}` : `Bids: ${t.bid_list ?? t.bid_field ?? 'not recorded'}`}</span></span>
@@ -33,7 +41,7 @@ function Row({ t, here, to }: { t: Tender; here: boolean; to: string }) {
           {!t.triggered?.length && <span className="text-sm text-soft">No defined risk indicators triggered</span>}
           {t.cannot_compute > 0 && <StateTag state="CANNOT_COMPUTE">{t.cannot_compute} not computed</StateTag>}
           {clash && <span className="inline-flex items-center gap-1 rounded border border-amber/30 bg-amberwash px-1.5 text-[13px] font-medium text-amber"><TriangleAlert size={13} aria-hidden />Counts conflict</span>}
-        </span>
+        </span></span>
       </Link>
     </li>
   )
@@ -65,7 +73,7 @@ export default function Explorer() {
   const back = `/tenders?${query}`
 
   return (
-    <div className="lg:grid lg:h-dvh lg:grid-cols-[minmax(340px,2fr)_minmax(0,3fr)]">
+    <div className="lg:grid lg:h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(340px,2fr)_minmax(0,3fr)]">
       <section aria-label="Find tenders" className={`flex min-h-0 flex-col border-r border-line bg-white ${ocid ? 'max-lg:hidden' : ''}`}>
         <h1 className="sr-only">Tender Explorer</h1>
         <form role="search" className="border-b border-line p-3" onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget); set(Object.fromEntries(['q', 'supplier', 'pincode', 'min_value', 'max_value', 'bidders'].filter((k) => data.has(k)).map((k) => [k, String(data.get(k)).trim()]))) }}>

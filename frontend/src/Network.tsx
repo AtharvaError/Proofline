@@ -2,6 +2,7 @@ import { Building2, FileText, Landmark, Search, User, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { count, day, money, useApi, type Meta, type Net, type NetEdge, type NetNode, type Page, type Supplier, type Tender } from './api'
+import { PageHead } from './art'
 import { Provisional } from './Suppliers'
 import { Failed, keepFocus, Loading, More, PageError, useTitle, Wide } from './ui'
 
@@ -24,22 +25,24 @@ function Diagram({ net, fy, chosen, choose }: { net: Net; fy: string; chosen: st
   const height = Math.max(...columns.map((c) => c.length)) * ROW
   const at = new Map<string, { x: number; y: number }>()
   columns.forEach((c, i) => c.forEach((n, j) => at.set(n.id, { x: i * (COL + GAP), y: (height - c.length * ROW) / 2 + j * ROW + ROW / 2 })))
+  const wins = new Set(columns.flat().filter((n) => n.kind === 'firm' || n.kind === 'person').map((n) => n.id))
   return (
-    <Wide className="p-4">
+    <Wide className="night p-6">
       <div className="relative" style={{ width: columns.length * COL + (columns.length - 1) * GAP, height }}>
         <svg aria-hidden className="mark absolute inset-0 size-full">{net.edges.map((e) => {
           const a = at.get(e.from)!, b = at.get(e.to)!
-          const [l, r] = a.x < b.x ? [a, b] : [b, a]
+          const [l, r] = a.x < b.x ? [a, b] : [b, a], right = a.x < b.x ? e.to : e.from
           const x1 = l.x + COL, x2 = r.x, mid = (x1 + x2) / 2, on = key(e) === chosen
           const path = `M${x1},${l.y} C${mid},${l.y} ${mid},${r.y} ${x2},${r.y}`
           return <g key={key(e)} className="cursor-pointer" onClick={() => choose(e)}>
-            <path d={path} fill="none" stroke={on ? 'var(--color-ink)' : e.how === 'won' ? '#2f6ea5' : '#6b7a8f'} strokeWidth={1.5 + Math.min(e.n, 24) / 5 + (on ? 1.5 : 0)} strokeDasharray={e.how === 'won' ? undefined : '5 4'} />
+            <path d={path} fill="none" stroke={on ? '#fff' : e.how === 'won' ? '#7c8bff' : '#8d94c9'} strokeWidth={1.5 + Math.min(e.n, 24) / 5 + (on ? 1.5 : 0)} {...(e.how === 'won' ? { pathLength: 1, strokeDasharray: 1, className: 'a-line' } : { strokeDasharray: '5 4' })} />
+            {e.how === 'won' && <path d={path} fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.1 31.9" className="a-flow" style={{ animationDirection: wins.has(right) ? 'normal' : 'reverse' }} />}
             <path d={path} fill="none" stroke="transparent" strokeWidth="14"><title>{said(e)}</title></path>
-            {e.org && <text x={x2 - 14} y={r.y - 6} textAnchor="end" className="fill-ink text-[13px] font-semibold" stroke="white" strokeWidth="4" paintOrder="stroke">{e.n}</text>}</g>
+            {e.org && <text x={x2 - 14} y={r.y - 6} textAnchor="end" className="fill-white text-[14px] font-bold" stroke="var(--color-night)" strokeWidth="4" paintOrder="stroke">{e.n}</text>}</g>
         })}</svg>
         <ul>{columns.flat().map((n) => {
           const p = at.get(n.id)!, Icon = ICON[n.kind], focus = n.id === net.focus.id
-          const look = `absolute flex items-center gap-2 rounded border px-2.5 text-sm leading-tight ${focus ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink hover:border-blue'}`
+          const look = `a-pop absolute flex items-center gap-2 rounded-xl px-3 text-sm leading-tight ${focus ? 'bg-[#dfe3ff] font-bold !text-night ring-4 ring-white/40' : n.kind === 'person' ? 'border border-white/40 text-white' : 'bg-white !text-night hover:bg-wash'}`
           const inside = <><Icon size={16} className="shrink-0" aria-hidden /><span className="min-w-0"><span className="sr-only">{KIND[n.kind]}: </span><span className="line-clamp-2">{n.label}</span></span></>
           return <li key={n.id} title={n.label}>{focus || n.kind === 'person' ? <span aria-current={focus || undefined} className={look} style={{ left: p.x, top: p.y - NODE / 2, width: COL, height: NODE }}>{inside}</span>
             : <Link to={centre(n, fy)} className={`${look} no-underline`} style={{ left: p.x, top: p.y - NODE / 2, width: COL, height: NODE }}>{inside}</Link>}</li>
@@ -102,19 +105,19 @@ export default function Network() {
     if (now) before.current = now
   }, [now])
   useTitle(!started ? 'Relationship Network' : net && `Network: ${net.focus.label.slice(0, 80)}`)
-  const intro = <><h1>Relationship Network</h1><p className="mt-2 max-w-prose text-soft">Who bought from whom. Every line opens its tenders. Winning often is not a sign of wrongdoing.</p></>
+  const intro = <PageHead title="Relationship Network" art="network" sub="Who bought from whom. Every line opens its tenders. Winning often is not a sign of wrongdoing." />
   if (error) return <PageError title="Network not shown" error={error} retry={refetch}><Link to="/network">Choose another start</Link></PageError>
-  if (!started) return <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6"><header>{intro}</header><Provisional /><Start meta={meta} /></div>
+  if (!started) return <>{intro}<div className="mx-auto max-w-6xl space-y-5 px-4 py-8 sm:px-6"><Provisional /><Start meta={meta} /></div></>
   if (!net) return <Loading what="the network" />
   const names = new Map(net.columns.flat().map((n) => [n.id, n.label]))
   const isTender = net.focus.kind === 'tender'
   const choose = (e: NetEdge) => { setPicked({ query: query.toString(), edge: e }); setTimeout(() => document.getElementById('behind')?.focus(), 60) }
   const thing = net.focus.kind === 'buyer' ? 'firm' : 'buyer'
   return (
-    <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
-      <header>{intro}</header>
+    <>{intro}
+    <div className="mx-auto max-w-6xl space-y-5 px-4 py-8 sm:px-6">
       <Provisional />
-      <section className={`panel ${isPlaceholderData ? 'opacity-60' : ''}`} aria-labelledby="centre">
+      <section className={`panel overflow-hidden ${isPlaceholderData ? 'opacity-60' : ''}`} aria-labelledby="centre">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line p-4">
           <div className="min-w-0"><p className="text-sm text-soft">{KIND[net.focus.kind]} at the centre</p><h2 id="centre" tabIndex={-1} className="scroll-mt-8">{net.focus.label}</h2><p className="mt-1 flex flex-wrap gap-x-4 text-sm"><Link className="hit" to={pageOf(net.focus)}>{net.focus.kind === 'firm' ? 'Open the firm’s page' : net.focus.kind === 'buyer' ? 'Open its tenders' : 'Open the tender'}</Link><Link className="hit" to="/network">Choose another start</Link></p></div>
           {!isTender && <label className="text-sm font-medium">Financial year<select className="field mt-1 font-normal" value={fy} onChange={(e) => setParams((p) => { e.target.value ? p.set('fy', e.target.value) : p.delete('fy'); return p }, { replace: true })}><option value="">All</option>{meta?.years.map((y) => <option key={y}>{y}</option>)}</select></label>}
@@ -122,7 +125,7 @@ export default function Network() {
         {net.edges.length === 0 ? <p className="p-4">{net.note ?? `No wins by firms are recorded here${fy ? ` for ${fy}` : ''}.`}</p> : <>
           <Diagram net={net} fy={fy} chosen={edge ? key(edge) : ''} choose={choose} />
           <div className="space-y-1 border-t border-line p-4 text-sm text-soft">
-            <p>{isTender ? 'Solid line: won. Dashed line: bid, or asked for bids.' : 'Numbers are tenders won.'} Select a box to centre it, or a line to see its tenders.</p>
+            <p>{isTender ? 'Solid line: won. Dashed line: bid, or asked for bids.' : 'Numbers are tenders won. Moving dots run from the buyer to the winner.'} Select a box to centre it, or a line to see its tenders.</p>
             {!isTender && <p>{net.shown < net.of ? `Showing the ${net.shown} ${thing}s with the most tenders, of ${count(net.of)}.` : `Showing all ${count(net.of)} ${thing}${net.of === 1 ? '' : 's'}.`} The last column shows up to 3 more for each.</p>}
             {isTender && net.shown < net.of && <p>Showing {net.shown} of {count(net.of)} bidders.</p>}
             {net.note && <p>{net.note}</p>}
@@ -136,6 +139,6 @@ export default function Network() {
             return <tr key={key(e)}><td>{who}</td>{isTender ? <td>{e.how}</td> : <><td>{e.org}<br /><span className="text-sm text-soft">{e.state}</span></td><td className="num">{count(e.n)}</td></>}
               <td className="text-right"><button className="btn" aria-label={`Show records: ${who}${e.org ? `, ${e.org}` : ''}`} onClick={() => choose(e)}>Show records</button></td></tr>
           })}</tbody></table></Wide></More>}
-    </div>
+    </div></>
   )
 }

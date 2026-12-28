@@ -1,6 +1,7 @@
 import { ChevronLeft, TriangleAlert } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useApi, type Compare } from './api'
+import { PageHead } from './art'
 import { Loading, PageError, StateTag, useTitle } from './ui'
 
 const MOST = 4 // more columns than this can't be read side by side
@@ -23,8 +24,8 @@ export default function CompareTenders() {
     setParams((p) => { p.delete('t'); next.sort((a, b) => a - b).forEach((x) => p.append('t', c.tenders[x].ocid)); return p }, { replace: true, preventScrollReset: true })
   }
   return (
-    <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
-      <header>{back}<h1 className="mt-2">Compare tenders: {c.title}</h1><p className="mt-2 max-w-prose font-semibold">{c.notice}</p></header>
+    <><PageHead title={`Compare tenders: ${c.title}`} back={back} art="F3" sub={<p className="font-semibold">{c.notice}</p>} />
+    <div className="mx-auto max-w-6xl space-y-5 px-4 py-8 sm:px-6">
       {c.tenders.length < 2 ? <p>A comparison needs at least two tenders. Add another from the <Link to="/tenders">Tender Explorer</Link>.</p> : <>
         <div className="noprint panel flex flex-wrap items-start gap-x-8 gap-y-3 p-4">
           <fieldset className="min-w-0"><legend className="text-sm font-medium">Tenders to show, 2 to {MOST}</legend>
@@ -47,6 +48,6 @@ export default function CompareTenders() {
             })}
           </table></div>
       </>}
-    </div>
+    </div></>
   )
 }

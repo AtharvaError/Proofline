@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0 (29 December 2026)
+A new design for the whole website. No check, rule, number or source changed.
+- The Overview opens with all 47,460 tenders as moving dots. Choose a check and they sort into triggered, not triggered and cannot compute. Each dot is a real tender and opens it. The dots are drawn on the computer's own graphics chip with no new library.
+- Bidding days are blocks that fill, swapped dates change places, bid counts clash, and network links draw themselves with dots running from buyer to winner.
+- Each check has its own small drawing. The drawings explain the idea. They are not figures.
+- The menu is now a bar at the top. A button there pauses all movement, and it starts paused when the computer asks for less motion.
+- New API: `/api/dots` and `/api/dots/{i}`. A test compares every dot's results with the stored ones.
+
 ## 0.9.0 (28 December 2026)
 **Changed: show first, explain on request**
 - The Overview opens with one real tender drawn against the rule, then a tile for each check.

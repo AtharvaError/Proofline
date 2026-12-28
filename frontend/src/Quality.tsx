@@ -1,6 +1,7 @@
-import { ArrowRight } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router'
 import { count, day, FIX, show, useApi, type LedgerRow, type Page, type Quality as Data } from './api'
+import { DateSwap, PageHead } from './art'
+import { Show } from './motion'
 import NameLinks from './NameLinks'
 import { CoverageTable, Failed, FixTag, Loading, More, Out, PageError, useTitle, Wide } from './ui'
 
@@ -34,8 +35,8 @@ function Ledger({ kinds }: { kinds: Data['kinds'] }) {
 /** One bar cut into parts, with the figures underneath. */
 const Split = ({ parts }: { parts: [number, string, string][] }) => {
   const all = parts.reduce((a, [n]) => a + n, 0)
-  return <><div className="mark mt-3 flex h-4 gap-0.5" aria-hidden>{parts.map(([n, name, fill]) => <span key={name} style={{ width: `${(100 * n) / all}%`, background: fill }} />)}</div>
-    <ul className="mt-1.5 flex flex-wrap gap-x-5 text-sm">{parts.map(([n, name, fill]) => <li key={name} className="flex items-center gap-1.5"><i className="mark size-3" style={{ background: fill }} /><b>{count(n)}</b> {name}</li>)}</ul></>
+  return <Show><div className="a-growx mark mt-4 flex h-6 gap-0.5 overflow-hidden rounded-full" aria-hidden>{parts.map(([n, name, fill]) => <span key={name} style={{ width: `${(100 * n) / all}%`, background: fill }} />)}</div>
+    <ul className="mt-1.5 flex flex-wrap gap-x-5 text-sm">{parts.map(([n, name, fill]) => <li key={name} className="flex items-center gap-1.5"><i className="mark size-3" style={{ background: fill }} /><b>{count(n)}</b> {name}</li>)}</ul></Show>
 }
 
 export default function Quality() {
@@ -45,24 +46,24 @@ export default function Quality() {
   if (!data) return <Loading what="data quality" />
   const b = data.bid_counts, d = data.date_orders
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header><h1>What we repaired</h1><p className="mt-1 text-soft">The source files never change. Every fix keeps the original value and a reason.</p></header>
+    <><PageHead title="What we repaired" art="repair" sub="The source files never change. Every fix keeps the original value and a reason." />
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="panel p-4 sm:p-5" aria-labelledby="dates"><h2 id="dates">Dates written back to front</h2>
-          <p className="mt-3 flex flex-wrap items-center gap-3 font-head text-2xl font-semibold"><span>2016-<mark className="rounded bg-[#ffe9a8] px-1">23</mark>-09</span><ArrowRight size={20} className="text-soft" aria-label="becomes" /><span>23 Sep 2016</span></p>
+          <div className="mt-3"><DateSwap raw="2016-23-09" /></div>
           <p className="mt-1 text-sm text-soft">There is no month 23, so it is the day.</p>
-          <Split parts={[[d.certain ?? 0, 'only one reading possible', '#2f6ea5'], [d.inferred ?? 0, 'could be either, marked “Inferred”', 'var(--color-unknown)']]} /></section>
+          <Split parts={[[d.certain ?? 0, 'only one reading possible', 'var(--color-not)'], [d.inferred ?? 0, 'could be either, marked “Inferred”', 'var(--color-unknown)']]} /></section>
         <section className="panel p-4 sm:p-5" aria-labelledby="counts"><h2 id="counts">Bid counts that disagree</h2>
-          <p className="mt-3 flex items-center gap-3 font-head text-2xl font-semibold"><span>1 bid</span><span className="text-amber">≠</span><span>5 bids</span></p>
+          <Show className="mt-3"><p className="flex items-center gap-3 font-head text-4xl font-bold"><span className="a-left rounded-lg bg-amberwash px-3">1 bid</span><span className="text-amber" aria-label="is not equal to">≠</span><span className="a-right rounded-lg bg-amberwash px-3">5 bids</span></p></Show>
           <p className="mt-1 text-sm text-soft">From <Link to="/tenders/ocds-f5kvwu-2022_PWD_26636_1">one real tender</Link>. We show both numbers and do not judge.</p>
-          <Split parts={[[b.disagree, 'disagree', '#c98a00'], [b.both_present - b.disagree, 'agree', '#2f6ea5']]} />
+          <Split parts={[[b.disagree, 'disagree', 'var(--color-marigold)'], [b.both_present - b.disagree, 'agree', 'var(--color-not)']]} />
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1"><Link className="hit" to="/tenders?quality=CONFLICT">See these tenders</Link>
             <More title="Which one is right?"><p className="max-w-prose text-sm">For {count(b.checked)} of them CPPP has one clear count. It matches the bid list in {b.list_right === b.checked ? 'all of them' : count(b.list_right)} and the field in {b.field_right ? count(b.field_right) : 'none'}. But CPPP collects from the same state portals, so we do not treat it as proof.</p></More></div></section>
       </div>
 
       <section aria-labelledby="fixes"><h2 id="fixes">Every change has a status</h2>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-3 xl:grid-cols-5">{Object.entries(MEANING).map(([k, v]) => <li key={k} className="panel p-3"><FixTag status={k} /><b className="mt-1 block font-head text-2xl">{count(data.statuses.find((s) => s.status === k)?.n ?? 0)}</b><span className="text-sm text-soft">{v}</span></li>)}</ul></section>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-3 xl:grid-cols-5">{Object.entries(MEANING).map(([k, v]) => <li key={k} className="panel p-3"><FixTag status={k} /><b className="mt-1 block font-head text-3xl">{count(data.statuses.find((s) => s.status === k)?.n ?? 0)}</b><span className="text-sm text-soft">{v}</span></li>)}</ul></section>
 
       <div>
         <More fold title="Changes by type, with examples" note={`${data.kinds.length} types`}>
@@ -76,5 +77,6 @@ export default function Quality() {
           <p className="mt-4 text-sm text-soft">Processed on {day(data.run.processed_at)} with cleaning rules version {data.run.normaliser_version}.</p></More>
       </div>
     </div>
+    </>
   )
 }

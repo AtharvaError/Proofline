@@ -133,3 +133,19 @@ def test_reissued_tenders_point_at_each_other():
     r = one("select ocid, next_ocid from reissue limit 1")
     assert [x["ocid"] for x in get(f"/api/tenders/{r['ocid']}")["later"]] == [r["next_ocid"]]
     assert [x["ocid"] for x in get(f"/api/tenders/{r['next_ocid']}")["earlier"]] == [r["ocid"]]
+
+
+def test_every_dot_is_a_real_tender_with_its_real_results():
+    import base64
+    d = get("/api/dots")
+    raw = base64.b64decode(d["data"])
+    values = [int.from_bytes(raw[i:i + 2], "little") for i in range(0, len(raw), 2)]
+    assert len(values) == d["n"] == one("select count(*) n from tender")["n"]
+    for i, code in enumerate(d["codes"]):
+        n = {r["state"]: r["n"] for r in rows("select state, count(*) n from state_of where code = ? group by 1", [code])}
+        assert [sum(v // 3 ** i % 3 == k for v in values) for k in range(3)] == [n.get(s, 0) for s in ("TRIGGERED", "NOT_TRIGGERED", "CANNOT_COMPUTE")]
+    assert sum(v // 3 ** len(d["codes"]) for v in values) == one("select count(*) n from brief where quality = 'CONFLICT'")["n"]
+    for i in (0, 777, d["n"] - 1):  # the dot opens the tender whose results it shows
+        saved = {r["code"]: r["state"] for r in rows("select code, state from state_of where ocid = ?", [get(f"/api/dots/{i}")["ocid"]])}
+        assert [saved[c] for c in d["codes"]] == [("TRIGGERED", "NOT_TRIGGERED", "CANNOT_COMPUTE")[values[i] // 3 ** k % 3] for k in range(len(d["codes"]))]
+    get(f"/api/dots/{d['n']}", 404)

@@ -1,9 +1,9 @@
 # Accessibility check
 
-Checked on 28 December 2026, against WCAG 2.2 level AA as a guide.
+First checked on 28 December 2026, and again on 29 December after the redesign (version 1.0.0), against WCAG 2.2 level AA as a guide.
 
 ## Result
-The automatic checker (axe-core 4.14.1, with its target-size rule on) finds no failures on 14 pages and the relationship network added later, at 1440 and at 320 pixels wide, or in the replay, source record, save and filter panels at 1440. A checker finds only part of all problems, so the list below was tested by hand as well.
+For version 1.0.0 the automatic checker (axe-core 4.14.1) finds no failures on 18 addresses, including the replay, at 1366 and at 320 pixels wide, with motion off. No page scrolls sideways. The hand tests in the table were made on earlier versions, except the last row. A checker finds only part of all problems, so the list below was tested by hand as well.
 
 | Tested by hand | Result |
 |---|---|
@@ -15,6 +15,7 @@ The automatic checker (axe-core 4.14.1, with its target-size rule on) finds no f
 | No sideways page scrolling at 320 pixels (400% zoom) | Fixed |
 | Text contrast on five main pages, at least 4.5 to 1 | Works |
 | Meaning never by colour alone: every state has a word and an icon | Works |
+| Pause button stops all movement, and is remembered | Works, new in 1.0.0 |
 
 ## Not tested
 - **A real screen reader.** The names, roles and announcements were read from the page, not listened to. NVDA is free on Windows and would be the next step.
@@ -23,6 +24,8 @@ The automatic checker (axe-core 4.14.1, with its target-size rule on) finds no f
 - **Saved PDF files** with a screen reader. The printed layout was looked at and is fine.
 
 ## Choices to know about
+- The moving dots are hidden from screen readers and can't be reached by keyboard. The counts under them are links to the same tenders, and are also read out when a check is chosen.
+- The checker can't judge the contrast of text that sits over the moving dots. It is white or near white on dark indigo.
 - The bidding-time chart is hidden from screen readers. The table below it has the same figures.
 - The network drawing's lines are hidden from screen readers. The table below it lists the same links, with the same buttons.
 - The comparison table is wide by nature and scrolls sideways on a small screen.

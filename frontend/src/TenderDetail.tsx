@@ -2,6 +2,8 @@ import { FileJson, FolderPlus, Link2, RotateCcw, Waypoints } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { CAUTION, day, money, REASON, show, useApi, type Detail, type Indicator, type Page, type Raw, type Tender } from './api'
+import { Art } from './art'
+import { Show } from './motion'
 import ReplayDialog from './Replay'
 import SaveDialog from './SaveDialog'
 import { BidCounts, Dialog, Failed, FixTag, Loading, More, Out, PriceRuler, StateTag, useTitle, WindowRuler, Wide } from './ui'
@@ -12,8 +14,9 @@ const ORDER = ['TRIGGERED', 'NOT_TRIGGERED', 'CANNOT_COMPUTE']
 export function EvidenceCard({ x, onReplay, onSave }: { x: Indicator; onReplay: () => void; onSave?: () => void }) {
   const done = x.state !== 'CANNOT_COMPUTE'
   return (
-    <article className="panel p-4" aria-label={x.name}>
-      <header className="flex items-start justify-between gap-3"><h3>{x.name}</h3><StateTag state={x.state} /></header>
+    <article className="panel p-5" aria-label={x.name}><Show>
+      {(x.code === 'F1' || x.code === 'F7') && x.state === 'TRIGGERED' && <Art name={x.code} className="night float-right mb-2 ml-4 h-24 w-40 rounded-xl p-3 max-sm:hidden" />}
+      <header className="flex items-start justify-between gap-3"><h3 className="text-xl font-bold">{x.name}</h3><StateTag state={x.state} /></header>
       <WindowRuler x={done ? x : { ...x, value: null }} />
       <PriceRuler x={x} />
       <BidCounts x={x} />
@@ -32,7 +35,7 @@ export function EvidenceCard({ x, onReplay, onSave }: { x: Indicator; onReplay: 
           <dt className="text-soft">Formula</dt><dd>{x.formula}</dd>
           <dt className="text-soft">Rule</dt><dd><Out href={x.rule_url}>{x.rule}</Out> <span className="text-soft">({x.rule_kind}, version {x.version})</span></dd>
         </dl></More></div>
-    </article>
+    </Show></article>
   )
 }
 
@@ -45,8 +48,8 @@ function KeyFacts({ d }: { d: Detail }) {
     ['Estimate', money(t.estimate)], ['Award', money(t.award_value)],
     ['Winner', d.winner?.kind === 'firm' ? <Link to={`/suppliers/${d.winner.id}`}>{t.supplier}</Link> : t.supplier ?? 'Not recorded'],
   ]
-  return <dl className="mt-4 flex flex-wrap overflow-hidden rounded-md border border-line bg-white">{cells.map(([k, v, warn]) => (
-    <div key={k} className={`min-w-28 flex-1 border-b border-r border-rule px-3 py-2 ${warn ? 'bg-amberwash' : ''} ${k === 'Winner' ? 'basis-48' : ''}`}><dt className="text-sm text-soft">{k}{warn && ' (conflict)'}</dt><dd className="font-head text-lg font-semibold leading-tight">{v}</dd></div>))}</dl>
+  return <dl className="mt-4 flex flex-wrap overflow-hidden rounded-xl bg-white text-ink">{cells.map(([k, v, warn]) => (
+    <div key={k} className={`min-w-28 flex-1 border-b border-r border-rule px-3 py-2 ${warn ? 'bg-amberwash' : ''} ${k === 'Winner' ? 'basis-48' : ''}`}><dt className="text-sm text-soft">{k}{warn && ' (conflict)'}</dt><dd className={`font-head font-bold leading-tight ${k === 'Winner' || /^No/.test(String(v)) ? 'text-lg' : 'text-2xl'}`}>{v}</dd></div>))}</dl>
 }
 
 /** The same work put out more than once, in order. */
@@ -112,10 +115,10 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
     ['Place', [t.place, t.pincode].filter(Boolean).join(', ') || 'Not recorded'],
   ]
   return (
-    <div className="mx-auto max-w-4xl space-y-7 p-4 sm:p-6">
-      <header>
-        <p className="text-sm text-soft">{t.buyer}, {t.state}</p>
-        <h1 className="mt-1 text-2xl">{t.title}</h1>
+    <div>
+      <header className="night px-4 py-6 sm:px-8">
+        <p className="text-sm text-white/80">{t.buyer}, {t.state}</p>
+        <h1 className="mt-1 text-2xl sm:text-3xl">{t.title}</h1>
         <p className="mt-1 text-sm font-semibold">{data.headline}</p>
         <KeyFacts d={data} />
         <div className="mt-3"><More title="Read it in plain words"><p className="max-w-prose">{data.summary}</p></More></div>
@@ -123,17 +126,18 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
           <button className="btn btn-main" onClick={() => setSaving({ code: '', name: '' })}><FolderPlus size={16} aria-hidden />Save to a case</button>
           <button className="btn" onClick={() => setRaw(true)}><FileJson size={16} aria-hidden />See source record</button>
           <Link className="btn" to={`/network?tender=${encodeURIComponent(ocid)}`}><Waypoints size={16} aria-hidden />Show in network</Link>
-          <button className="btn" onClick={copy}><Link2 size={16} aria-hidden />Copy link</button><span role="status" className="text-sm text-soft">{copied}</span>
+          <button className="btn" onClick={copy}><Link2 size={16} aria-hidden />Copy link</button><span role="status" className="text-sm">{copied}</span>
         </div>
       </header>
+      <div className="space-y-8 p-4 sm:p-8">
 
       <section><h2 className="mb-3">Evidence</h2><div className="space-y-4">{[...data.indicators].sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state)).map((x) => <EvidenceCard key={x.code} x={x} onReplay={() => setReplay(x.code)} onSave={() => setSaving({ code: x.code, name: x.name })} />)}</div></section>
 
       <section><h2>Timeline</h2>
-        <ol className="mt-3 grid gap-y-3 sm:auto-cols-fr sm:grid-flow-col">{data.timeline.map((e) => (
-          <li key={e.label} className="relative border-line pl-5 pr-2 max-sm:border-l-2 sm:border-t-2 sm:pl-0 sm:pt-4"><i className={`absolute size-3 rounded-full border-2 max-sm:-left-[7px] max-sm:top-1.5 sm:-top-[7px] sm:left-0 ${e.at ? 'border-blue bg-blue' : 'border-[#8a97a8] bg-page'}`} />
+        <Show><ol className="relative mt-4 grid gap-y-3 sm:auto-cols-fr sm:grid-flow-col"><li aria-hidden role="presentation" className="a-growx absolute left-0 top-0 h-1 w-full rounded bg-not max-sm:hidden" />{data.timeline.map((e, n) => (
+          <li key={e.label} className="relative border-line pl-5 pr-2 max-sm:border-l-2 sm:pl-0 sm:pt-5"><i style={{ animationDelay: `${n * 0.14}s` }} className={`a-pop absolute size-4 rounded-full border-2 max-sm:-left-[9px] max-sm:top-1 sm:-top-1.5 sm:left-0 ${e.at ? 'border-blue bg-blue' : 'border-[#8a97a8] bg-page'}`} />
             <span className="block text-sm font-medium leading-snug">{e.label}</span><span className={`text-sm ${e.at ? '' : 'text-soft'}`}>{day(e.at, true)}</span></li>
-        ))}</ol>
+        ))}</ol></Show>
       </section>
 
       {(data.earlier.length > 0 || data.later.length > 0) && <Calls d={data} />}
@@ -170,6 +174,7 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
       </More>
       </div>
 
+      </div>
       {saving && <SaveDialog ocid={ocid} code={saving.code} what={saving.name ? `“${saving.name}” for ${t.title}` : t.title} onClose={() => setSaving(null)} />}
       {raw && <RawDialog ocid={ocid} inputs={data.indicators.flatMap((x) => x.inputs)} onClose={() => setRaw(false)} />}
       {replay && <ReplayDialog ocid={ocid} code={replay.code} title={t.title} onClose={() => setReplay('')} onRaw={() => { setReplay(''); setRaw(true) }} />}

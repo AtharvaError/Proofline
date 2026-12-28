@@ -3,7 +3,9 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { day, money, type Indicator, type Net, type Replay, type Rti } from './api'
+import { DateSwap } from './art'
 import CompareTenders from './Compare'
+import { setMotion } from './motion'
 import Network from './Network'
 import ReplayDialog from './Replay'
 import { RtiDrafts } from './Rti'
@@ -102,4 +104,22 @@ test('amounts and dates are shown the Indian way, without shifting the time', ()
   expect(money(250000)).toBe('₹2.5 lakh')
   expect(money(null)).toBe('Not recorded')
   expect(day('2022-08-17T23:59:00', true)).toBe('17 Aug 2022, 23:59')
+})
+
+test('motion starts off when the system asks for less of it, and the button is remembered', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true }))
+  localStorage.clear()
+  vi.resetModules()
+  await import('./motion')
+  expect(document.documentElement.dataset.motion).toBe('off')
+  setMotion(true)
+  expect(document.documentElement.dataset.motion).toBe('on')
+  vi.resetModules()
+  await import('./motion')
+  expect(document.documentElement.dataset.motion).toBe('on')
+})
+
+test('a swapped date is also said in words', () => {
+  render(<DateSwap raw="2022-17-08T12:00" />)
+  expect(screen.getByText('2022-17-08 becomes 2022-08-17')).toBeTruthy()
 })

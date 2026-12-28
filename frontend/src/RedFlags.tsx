@@ -1,5 +1,7 @@
 import { Link } from 'react-router'
 import { count, REASON, useApi, type RuleStats } from './api'
+import { Art, PageHead } from './art'
+import { Show } from './motion'
 import { StateBar } from './Overview'
 import { Loading, More, Out, PageError, useTitle } from './ui'
 
@@ -9,12 +11,13 @@ export default function RedFlags() {
   if (error) return <PageError title="Red Flags" error={error} retry={refetch} />
   if (!data) return <Loading what="the indicators" />
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header className="flex flex-wrap items-center justify-between gap-3"><div><h1>Red flags</h1><p className="mt-1 text-soft">Three answers, no overall score, and never proof of corruption.</p></div>
-        <Link className="btn btn-main" to="/tenders?any_indicator=true">See all triggered tenders</Link></header>
-      <div className="grid items-start gap-4 lg:grid-cols-2">{data.map((r) => (
-        <section key={r.code} className="panel p-4 sm:p-5" aria-labelledby={r.code}>
-          <h2 id={r.code}>{r.name} <span className="font-normal text-soft">({r.code})</span></h2>
+    <>
+      <PageHead title="Red flags" art="F7" sub="Three answers, no overall score, and never proof of corruption."><Link className="btn" to="/tenders?any_indicator=true">See all triggered tenders</Link></PageHead>
+      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">{data.map((r) => (
+        <section key={r.code} className="panel grid overflow-hidden rounded-2xl md:grid-cols-[19rem_1fr]" aria-labelledby={r.code}>
+          <Art name={r.code} className="night h-48 p-8 md:h-full md:max-h-80" />
+          <Show className="min-w-0 p-5 sm:p-6">
+          <h2 id={r.code} className="text-2xl font-bold">{r.name} <span className="font-normal text-soft">({r.code})</span></h2>
           <p className="mb-3 mt-1">{r.question}</p>
           <StateBar r={r} />
           <p className="sum mb-3 mt-4"><span className="text-soft">Formula: </span>{r.formula}</p>
@@ -25,8 +28,8 @@ export default function RedFlags() {
             <h3 className="mt-3">Limits</h3><ul className="mt-1 max-w-prose list-disc space-y-1 pl-5">{r.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
             <h3 className="mt-3">Why it could not be computed</h3><table className="table mt-1 w-full"><tbody>{r.reasons.map((x) => <tr key={x.reason}><td>{REASON[x.reason] ?? x.reason}</td><td className="num">{count(x.n)}</td></tr>)}</tbody></table>
           </More>
-        </section>
+          </Show></section>
       ))}</div>
-    </div>
+    </>
   )
 }

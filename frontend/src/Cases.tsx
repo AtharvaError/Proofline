@@ -2,7 +2,8 @@ import { CheckCircle2, ChevronLeft, Columns3, FileText, Printer, Trash2, Triangl
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { CASE_STATUS, count, day, money, useApi, useSend, type Brief, type BriefLine, type CaseDetail, type CaseRow, type CaseStatus } from './api'
-import { Failed, keepFocus, Loading, Out, PageError, StateTag, useTitle, Wide } from './ui'
+import { PageHead } from './art'
+import { Failed, keepFocus, Loading, Out, PageError, StateTag, useTitle } from './ui'
 
 /** Times in the log are UTC. Shown in the reader's own time zone. */
 const when = (s: string) => new Date(s).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
@@ -13,18 +14,20 @@ export default function Cases() {
   const { data, error, refetch } = useApi<CaseRow[]>('/api/cases')
   const send = useSend(), go = useNavigate()
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header className="max-w-3xl"><h1>Investigations</h1><p className="mt-2 text-soft">Save tenders, add notes, then make a brief or an RTI draft. Cases stay on this computer, and anyone who uses it can read them.</p></header>
+    <><PageHead title="Investigations" art="cases" sub="Save tenders, add notes, then make a brief or an RTI draft. Cases stay on this computer, and anyone who uses it can read them." />
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <form className="panel flex flex-wrap items-end gap-3 p-4" onSubmit={async (e) => { e.preventDefault(); const r = await send.mutateAsync(['POST', '/api/cases', { title: String(new FormData(e.currentTarget).get('title')).trim() }]).catch(() => null); if (r) go(`/cases/${r.id}`) }}>
         <label className="min-w-0 grow text-sm font-medium">New case<input name="title" required maxLength={120} pattern=".*\S.*" placeholder="For example: Short bidding times, 2022" className="field mt-1 font-normal" /></label>
         <button className="btn btn-main" disabled={send.isPending}>Create case</button>
       </form>
       {send.error && <Failed error={send.error} />}
       {error ? <Failed error={error} retry={refetch} /> : !data ? <Loading what="your cases" /> : data.length === 0 ? <p>No cases yet. Create one here, or open a tender and choose “Save to a case”.</p> : (
-        <section className="panel p-4"><Wide><table className="table w-full"><thead><tr><th scope="col">Case</th><th scope="col">Status</th><th scope="col" className="num">Tenders</th><th scope="col" className="num">Saved evidence</th><th scope="col">Last changed</th></tr></thead>
-          <tbody>{data.map((c) => <tr key={c.id}><td className="min-w-52"><Link to={`/cases/${c.id}`}>{c.title}</Link></td><td className="whitespace-nowrap">{CASE_STATUS[c.status]}</td><td className="num">{c.tenders}</td><td className="num">{c.evidence}</td><td className="whitespace-nowrap">{when(c.updated)}</td></tr>)}</tbody></table></Wide></section>
+        <ul className="grid gap-x-5 gap-y-8 pt-4 sm:grid-cols-2 lg:grid-cols-3">{data.map((c) => (
+          <li key={c.id} className="relative"><span aria-hidden className="absolute -top-3 left-0 h-6 w-28 rounded-t-xl bg-blue" /><Link to={`/cases/${c.id}`} className="relative flex h-full flex-col rounded-xl rounded-tl-none border-t-8 border-blue bg-white p-5 text-ink !no-underline hover:bg-wash">
+            <span className="font-head text-xl font-bold leading-tight">{c.title}</span><span className="mt-1 text-sm text-soft">{CASE_STATUS[c.status]}. Changed {when(c.updated)}</span>
+            <span className="mt-auto pt-4"><b className="font-head text-3xl">{c.tenders}</b> tender{c.tenders === 1 ? '' : 's'}, <b className="font-head text-3xl">{c.evidence}</b> saved evidence</span></Link></li>))}</ul>
       )}
-    </div>
+    </div></>
   )
 }
 
@@ -54,15 +57,15 @@ export function CasePage() {
   if (!c) return <Loading what="the case" />
   const remove = (item: number, what: string) => window.confirm(`Remove ${what} from this case? Its notes are deleted too.`) && send.mutate(['DELETE', `${path}/items/${item}`], { onSuccess: () => setTimeout(keepFocus, 300) })
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header>{back}<h1 className="mt-2">{c.title}</h1>
-        <div className="mt-3 flex flex-wrap items-end gap-3">
+    <><PageHead title={c.title} back={back} art="cases">
+        <div className="flex flex-wrap items-end gap-3">
           <label className="text-sm font-medium">Status<select className="field mt-1 font-normal" value={c.status} onChange={(e) => send.mutate(['PATCH', path, { status: e.target.value as CaseStatus }])}>{Object.entries(CASE_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
           {c.tenders.length > 0 && <><Link className="btn btn-main" to={`/cases/${c.id}/brief`}><FileText size={16} aria-hidden />Open the brief</Link><Link className="btn btn-main" to={`/rti/${c.id}`}><FileText size={16} aria-hidden />RTI drafts</Link></>}
           {c.tenders.length > 1 && <Link className="btn" to={`/cases/${c.id}/compare`}><Columns3 size={16} aria-hidden />Compare tenders</Link>}
           <button className="btn text-red" onClick={async () => { if (window.confirm(`Delete the case “${c.title}” with all its notes? This can’t be undone.`) && await send.mutateAsync(['DELETE', path]).catch(() => null)) go('/cases') }}><Trash2 size={16} aria-hidden />Delete case</button>
         </div>
-      </header>
+      </PageHead>
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       {send.error && <Failed error={send.error} />}
       <section className="panel p-4"><Note label="Case note" value={c.note} save={(note) => send.mutateAsync(['PATCH', path, { note }])} rows={4} /></section>
 
@@ -87,7 +90,7 @@ export function CasePage() {
         <p className={`mt-2 flex items-center gap-2 ${c.log_check.ok ? 'text-teal' : 'text-red'}`}>{c.log_check.ok ? <CheckCircle2 size={16} aria-hidden /> : <TriangleAlert size={16} aria-hidden />}{c.log_check.ok ? `The log of ${some(c.log_check.entries, 'change')} across all cases is unbroken.` : `The log was altered outside the app at entry ${c.log_check.broken_at}. Do not rely on it.`}</p>
         <p className="mt-1 max-w-prose text-sm text-soft">Each entry carries a fingerprint of the one before it, so a later edit shows. Someone who can rewrite the whole file could still rebuild it. The text of notes is not kept here.</p>
         <ol className="mt-3 space-y-1 text-sm">{c.log.map((l, i) => <li key={i}><span className="text-soft">{when(l.at)}</span> {l.action}{l.detail.status && `: ${CASE_STATUS[l.detail.status as CaseStatus]}`}{l.detail.ocid && `: ${l.detail.ocid}`}{l.detail.code && `, ${l.detail.code}`}</li>)}</ol></details>
-    </div>
+    </div></>
   )
 }
 

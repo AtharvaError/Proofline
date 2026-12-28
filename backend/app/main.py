@@ -1,4 +1,5 @@
 """TenderLens API. The tender data is read-only; only saved cases can be written. Also serves the built website."""
+import base64
 import json
 import os
 import re
@@ -20,7 +21,7 @@ from .store import RUN, like, one, rows
 
 NOT_PROOF = "Risk indicators are not proof of corruption."
 NO_FLAGS = "No defined risk indicators triggered"
-app = FastAPI(title="TenderLens API", version="0.9.0", description="Evidence-first explorer for Indian public tenders. " + NOT_PROOF)
+app = FastAPI(title="TenderLens API", version="1.0.0", description="Evidence-first explorer for Indian public tenders. " + NOT_PROOF)
 
 # Cases can be changed without a login, so only this computer may ask. This stops a hostile web page from pointing its own name at us.
 HOSTS = [h.strip() for h in os.environ.get("TENDERLENS_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
@@ -50,6 +51,34 @@ def meta():
         "indicators": [{"code": c, "name": r["name"]} for c, r in RULES.items()],
         "sample": RUN["sample"], "processed_at": RUN["processed_at"],
     }
+
+
+@lru_cache
+def dot_order():
+    """Every tender in one fixed order, with its result for each check. The website draws one dot for each."""
+    found = rows("""select t.ocid, list(s.state order by s.code) states, any_value(b.quality) quality from tender t join state_of s using (ocid) join brief b using (ocid)
+        group by t.ocid, t.published order by t.published nulls last, t.ocid""")
+    digit = {"TRIGGERED": 0, "NOT_TRIGGERED": 1, "CANNOT_COMPUTE": 2}
+    packed = bytearray()
+    for r in found:
+        n = sum(digit[s] * 3 ** i for i, s in enumerate(r["states"])) + (3 ** len(r["states"]) if r["quality"] == "CONFLICT" else 0)
+        packed += n.to_bytes(2, "little")
+    return [r["ocid"] for r in found], base64.b64encode(packed).decode()
+
+
+@app.get("/api/dots")
+def dots():
+    """Two bytes per tender: one base-3 digit per check (0 triggered, 1 not, 2 cannot compute), then 1 if bid counts conflict."""
+    ids, packed = dot_order()
+    return {"codes": sorted(RULES), "n": len(ids), "data": packed}
+
+
+@app.get("/api/dots/{i}")
+def dot(i: int):
+    ids, _ = dot_order()
+    if not 0 <= i < len(ids):
+        raise HTTPException(404, "No tender at this position")
+    return {"ocid": ids[i]}
 
 
 @app.get("/api/overview")

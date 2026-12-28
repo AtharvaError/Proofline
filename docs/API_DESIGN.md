@@ -7,6 +7,8 @@ JSON under `/api`. Only `/api/cases` can be written. Interactive docs are at `/d
 | `GET /api/health` | Tender count and build time |
 | `GET /api/meta` | Filter choices |
 | `GET /api/overview` | Totals, result counts, field coverage, median bidding time by year |
+| `GET /api/dots` | Every tender's results in two bytes each, in a fixed order, for the moving picture |
+| `GET /api/dots/{i}` | The tender at one place in that order |
 | `GET /api/indicators` | Each rule with counts and reasons |
 | `GET /api/tenders` | A page of tenders |
 | `GET /api/tenders/{ocid}` | Details, summary, timeline, indicators, bids, changes, CPPP matches, earlier and later tenders with the same title |
