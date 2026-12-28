@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { count, day, money, useApi, type Detail, type Overview as Data } from './api'
 import { Art } from './art'
-import Swarm, { SORT, viewsOf, type Views } from './Swarm'
+import Sheets, { EACH, SORT, viewsOf, type Views } from './Sheets'
 import { Show } from './motion'
 import { CoverageTable, Loading, PageError, useTitle, WindowRuler } from './ui'
 
@@ -34,7 +34,7 @@ function YearChart({ rows }: { rows: Data['window_by_year'] }) {
 
 const FEATURE = 'ocds-f5kvwu-2022_PWD_26636_1' // the first case study. Its figures come from the API like any other
 
-/** The opening: every tender is a dot, and the dots sort themselves into the results of a check. */
+/** The opening: the tenders as sheets of paper that sort themselves into the results of a check. */
 function Hero({ data }: { data: Data }) {
   const [view, setView] = useState('all')
   const t = data.totals, r = data.indicators.find((x) => x.code === view)
@@ -45,11 +45,10 @@ function Hero({ data }: { data: Data }) {
     <section className="night relative flex min-h-[calc(100dvh-7.5rem)] lg:min-h-[calc(100dvh-4rem)] flex-col overflow-hidden" aria-label="All tenders">
       <div className="pointer-events-none relative z-10 px-4 pt-6 sm:px-8 lg:pt-8">
         <h1 className="kinetic text-4xl sm:text-6xl xl:text-7xl">{count(t.tenders)} public tenders.</h1>
-        <p role="status" className="mt-1 text-lg text-white/85">{view === 'all' ? 'Every dot is one of them.' : view === 'CONFLICT' ? 'Two sources, two bid counts. We refuse to guess.' : r!.question}<span className="sr-only">{view !== 'all' && ` ${groups[view].map((g) => `${count(g.n)} ${g.name}`).join(', ')}.`}</span></p>
+        <p role="status" className="mt-1 text-lg text-white/85">{view === 'all' ? `Each sheet stands for ${EACH} of them.` : view === 'CONFLICT' ? 'Two sources, two bid counts. We refuse to guess.' : r!.question}<span className="sr-only">{view !== 'all' && ` ${groups[view].map((g) => `${count(g.n)} ${g.name}`).join(', ')}.`}</span></p>
         <div className="pointer-events-auto mt-4 flex gap-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1 sm:flex-wrap" role="group" aria-label="Sort the tenders by a check">{chip('all', 'All')}{data.indicators.map((x) => chip(x.code, x.name))}{chip('CONFLICT', 'Bid counts that disagree')}</div>
       </div>
-      <Swarm view={view} views={groups} className="min-h-80 flex-1" />
-      <p className="relative z-10 px-4 pb-3 text-sm text-white/75 max-lg:hidden sm:px-8">Move the pointer over the dots to look closer. Select one to open that tender.</p>
+      <Sheets view={view} views={groups} className="min-h-80 flex-1" />
     </section>
   )
 }

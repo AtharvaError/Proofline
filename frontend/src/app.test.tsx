@@ -10,6 +10,7 @@ import Life from './Life'
 import Network from './Network'
 import ReplayDialog from './Replay'
 import { RtiDrafts } from './Rti'
+import Sheets from './Sheets'
 import { SupplierPage } from './Suppliers'
 import { EvidenceCard } from './TenderDetail'
 
@@ -141,4 +142,16 @@ test('a tender with no dates still shows its timeline section', () => {
   render(<Life d={{ timeline: [{ stage: 'Tender', label: 'Published', at: null }], bids: [], indicators: [] } as unknown as Detail} />)
   expect(screen.getByText('Not recorded: published.')).toBeTruthy()
   expect(screen.queryByRole('button')).toBeNull()
+})
+
+test('each group gets one sheet for every 100 tenders, rounded up, with its exact number', () => {
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(900)
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500)
+  const g = (n: number, name: string, colour: number) => ({ n, name, to: '/tenders', colour })
+  render(<MemoryRouter><Sheets view="F1" views={{ F1: [g(157, 'triggered', 1), g(943, 'not triggered', 2), g(1, 'cannot compute', 3)] }} className="" /></MemoryRouter>)
+  const seen: Record<string, number> = {}
+  document.querySelectorAll<HTMLElement>('.sheet').forEach((x) => { seen[x.style.background] = (seen[x.style.background] ?? 0) + 1 })
+  expect(Object.values(seen)).toEqual([2, 10, 1])
+  expect(screen.getAllByRole('link').map((x) => x.textContent)).toEqual(['157triggered', '943not triggered', '1cannot compute'])
+  vi.restoreAllMocks()
 })

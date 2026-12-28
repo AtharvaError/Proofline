@@ -94,6 +94,7 @@
   .a-date-a { animation: date-a 1100ms cubic-bezier(0.6, 0, 0.2, 1) 500ms both; }
   .a-date-b { animation: date-b 1100ms cubic-bezier(0.6, 0, 0.2, 1) 500ms both; }
   .a-flow { animation: flow 1.6s linear infinite; }
+  .sheet { transition: translate 900ms cubic-bezier(0.5, 0, 0.2, 1); animation-fill-mode: backwards !important; }
   .a-run { animation: run 4.5s linear both; }
   .a-window { animation: growx 1s linear both; transform-origin: left; }
   .a-fall { animation: fall 620ms cubic-bezier(0.4, 1.4, 0.6, 1) both; }

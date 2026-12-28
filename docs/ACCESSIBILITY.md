@@ -25,8 +25,7 @@ For version 1.0.0 the automatic checker (axe-core 4.14.1) finds no failures on 1
 
 ## Choices to know about
 - The timeline picture on a tender is hidden from screen readers. The numbered list under it has the same dates. With motion off the finished picture is shown, without the light or the "Play again" button.
-- The moving dots are hidden from screen readers and can't be reached by keyboard. The counts under them are links to the same tenders, and are also read out when a check is chosen.
-- The checker can't judge the contrast of text that sits over the moving dots. It is white or near white on dark indigo.
+- The paper sheets are hidden from screen readers. The counts under them are links to the tenders, and the Overview also reads them out when a check is chosen.
 - The bidding-time chart is hidden from screen readers. The table below it has the same figures.
 - The network drawing's lines are hidden from screen readers. The table below it lists the same links, with the same buttons.
 - The comparison table is wide by nature and scrolls sideways on a small screen.

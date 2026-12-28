@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 (29 December 2026)
+- The bright turning circle of dots is gone from the Overview and Red Flags. It was hard on the eyes, and in a small window it became one solid shape. Tenders are now paper sheets in softer colours, 100 to a sheet and rounded up for each group. They lie still, and move only when a check is chosen.
+- `/api/dots` and the WebGL drawing are removed, because nothing uses them now.
+
 ## 1.1.0 (29 December 2026)
 Bigger movement on two pages. No check, rule or number changed.
 - Red Flags: all 47,460 dots stay on screen while you scroll, and sort themselves again for each check.
