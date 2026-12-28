@@ -1,15 +1,16 @@
-import { ExternalLink, FileJson, Link2, RotateCcw } from 'lucide-react'
+import { ExternalLink, FileJson, FolderPlus, Link2, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { CAUTION, day, money, REASON, show, useApi, type Detail, type Indicator, type Page, type Raw, type Tender } from './api'
 import ReplayDialog from './Replay'
+import SaveDialog from './SaveDialog'
 import { Dialog, Failed, FixTag, Loading, PriceRuler, StateTag, WindowRuler } from './ui'
 
 const PORTAL: Record<string, string> = { assam: 'https://assamtenders.gov.in', hp: 'https://hptenders.gov.in' }
 const ORDER = ['TRIGGERED', 'NOT_TRIGGERED', 'CANNOT_COMPUTE']
 const Out = ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href} target="_blank" rel="noreferrer">{children}<ExternalLink size={13} className="ml-1 inline align-baseline" aria-label="(opens in a new tab)" /></a>
 
-export function EvidenceCard({ x, onReplay }: { x: Indicator; onReplay: () => void }) {
+export function EvidenceCard({ x, onReplay, onSave }: { x: Indicator; onReplay: () => void; onSave?: () => void }) {
   return (
     <article className="panel p-4" aria-label={x.name}>
       <header className="flex items-start justify-between gap-3">
@@ -29,7 +30,8 @@ export function EvidenceCard({ x, onReplay }: { x: Indicator; onReplay: () => vo
         <dt className="text-soft">Calculation</dt><dd className="tabular-nums">{x.calculation}</dd>
         <dt className="text-soft">Rule</dt><dd><Out href={x.rule_url}>{x.rule}</Out> <span className="text-soft">({x.rule_kind}, version {x.version})</span></dd>
       </dl>
-      <button className="btn btn-main mt-4" onClick={onReplay} aria-label={`Replay evidence for ${x.name}`}><RotateCcw size={16} aria-hidden />Replay evidence</button>
+      <div className="noprint mt-4 flex flex-wrap gap-2"><button className="btn btn-main" onClick={onReplay} aria-label={`Replay evidence for ${x.name}`}><RotateCcw size={16} aria-hidden />Replay evidence</button>
+        {onSave && <button className="btn" onClick={onSave} aria-label={`Save evidence for ${x.name}`}><FolderPlus size={16} aria-hidden />Save evidence</button>}</div>
     </article>
   )
 }
@@ -67,6 +69,7 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
   const [params, setParams] = useSearchParams()
   const [raw, setRaw] = useState(false)
   const [copied, setCopied] = useState('')
+  const [saving, setSaving] = useState<{ code: string; name: string } | null>(null)
   if (error) return <Failed error={error} retry={refetch} />
   if (!data) return <Loading what="the tender" />
   const t = data.tender
@@ -86,12 +89,13 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
         <p className="mt-3 max-w-prose">{data.summary}</p>
         <p className="mt-2 font-semibold">{data.headline}</p>
         <div className="noprint mt-4 flex flex-wrap items-center gap-2">
+          <button className="btn btn-main" onClick={() => setSaving({ code: '', name: '' })}><FolderPlus size={16} aria-hidden />Save to a case</button>
           <button className="btn" onClick={() => setRaw(true)}><FileJson size={16} aria-hidden />See source record</button>
           <button className="btn" onClick={copy}><Link2 size={16} aria-hidden />Copy link</button><span role="status" className="text-sm text-soft">{copied}</span>
         </div>
       </header>
 
-      <section><h2 className="mb-3">Evidence</h2><div className="space-y-4">{[...data.indicators].sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state)).map((x) => <EvidenceCard key={x.code} x={x} onReplay={() => setReplay(x.code)} />)}</div></section>
+      <section><h2 className="mb-3">Evidence</h2><div className="space-y-4">{[...data.indicators].sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state)).map((x) => <EvidenceCard key={x.code} x={x} onReplay={() => setReplay(x.code)} onSave={() => setSaving({ code: x.code, name: x.name })} />)}</div></section>
 
       <section><h2>Timeline</h2>
         <ol className="mt-3 border-l-2 border-line">{data.timeline.map((e) => (
@@ -138,6 +142,7 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
         <p className="mt-1 max-w-prose">This record comes from <Out href={data.source.link}>{data.source.title}</Out> (licence: {data.source.licence}). You can also search for tender ID <b>{t.tender_id}</b> on the <Out href={PORTAL[t.source]}>official state portal</Out>, though older tenders may no longer be listed.</p>
       </section>
 
+      {saving && <SaveDialog ocid={ocid} code={saving.code} what={saving.name ? `“${saving.name}” for ${t.title}` : t.title} onClose={() => setSaving(null)} />}
       {raw && <RawDialog ocid={ocid} inputs={data.indicators.flatMap((x) => x.inputs)} onClose={() => setRaw(false)} />}
       {replay && <ReplayDialog ocid={ocid} code={replay.code} title={t.title} onClose={() => setReplay('')} onRaw={() => { setReplay(''); setRaw(true) }} />}
     </div>

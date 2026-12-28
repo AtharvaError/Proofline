@@ -1,18 +1,20 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { Building2, Database, Flag, LayoutList, Table2 } from 'lucide-react'
+import { Building2, Database, FileText, Flag, FolderOpen, LayoutList, Table2 } from 'lucide-react'
 import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import { useApi, type Meta } from './api'
 import Explorer from './Explorer'
+import Cases, { CaseBrief, CasePage } from './Cases'
 import './index.css'
 import Overview from './Overview'
 import Quality from './Quality'
 import RedFlags from './RedFlags'
+import RtiHome, { RtiDrafts } from './Rti'
 import Suppliers, { SupplierPage } from './Suppliers'
 
-const NAV = [['/', 'Overview', Table2], ['/tenders', 'Tender Explorer', LayoutList], ['/red-flags', 'Red Flags', Flag], ['/suppliers', 'Suppliers', Building2], ['/data-quality', 'Data Quality', Database]] as const
-const LATER = [['Price Intelligence', 2], ['Relationship Network', 3], ['Investigations', 3], ['RTI Briefs', 3]] as const
+const NAV = [['/', 'Overview', Table2], ['/tenders', 'Tender Explorer', LayoutList], ['/red-flags', 'Red Flags', Flag], ['/suppliers', 'Suppliers', Building2], ['/data-quality', 'Data Quality', Database], ['/cases', 'Investigations', FolderOpen], ['/rti', 'RTI Briefs', FileText]] as const
+const LATER = [['Price Intelligence', 2], ['Relationship Network', 3]] as const
 
 function Shell() {
   const { pathname } = useLocation()
@@ -45,6 +47,11 @@ function Shell() {
           <Route path="/suppliers" element={<Suppliers />} />
           <Route path="/suppliers/:id" element={<SupplierPage />} />
           <Route path="/data-quality" element={<Quality />} />
+          <Route path="/cases" element={<Cases />} />
+          <Route path="/cases/:id" element={<CasePage />} />
+          <Route path="/cases/:id/brief" element={<CaseBrief />} />
+          <Route path="/rti" element={<RtiHome />} />
+          <Route path="/rti/:id" element={<RtiDrafts />} />
           <Route path="*" element={<div className="p-6"><h1>Page not found</h1><p className="mt-2">Go to the <Link to="/tenders">Tender Explorer</Link> to search for a tender.</p></div>} />
         </Routes>
       </main>
