@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 (28 December 2026)
+**Polish**
+- Every main page starts at the same left edge. Buttons and filters no longer wrap on a common laptop screen.
+- Empty values in the evidence say "Not recorded" and not "Missing", because often nothing was expected there.
+- The menu says why price comparison is not built. Printed briefs have proper margins and keep each entry on one page.
+- The roadmap, architecture and indicator documents describe what is built today.
+
 **Relationship network**
 - Start from a firm, buyer or tender and see what it is linked to, two steps out. Every line opens the tenders behind it, and a table lists the same links. Marked provisional.
 - No shares, scores or new flags. Individual contractors are left out, or shown by code on a tender.

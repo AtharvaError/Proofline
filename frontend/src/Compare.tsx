@@ -23,7 +23,7 @@ export default function CompareTenders() {
     setParams((p) => { p.delete('t'); next.sort((a, b) => a - b).forEach((x) => p.append('t', c.tenders[x].ocid)); return p }, { replace: true, preventScrollReset: true })
   }
   return (
-    <div className="mx-auto max-w-7xl space-y-5 p-4 sm:p-6">
+    <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
       <header>{back}<h1 className="mt-2">Compare tenders: {c.title}</h1><p className="mt-2 max-w-prose font-semibold">{c.notice}</p></header>
       {c.tenders.length < 2 ? <p>A comparison needs at least two tenders. Add another from the <Link to="/tenders">Tender Explorer</Link>.</p> : <>
         <div className="noprint panel flex flex-wrap items-start gap-x-8 gap-y-3 p-4">

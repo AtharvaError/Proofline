@@ -4,7 +4,7 @@
 
 Each result is `TRIGGERED`, `NOT_TRIGGERED` or `CANNOT_COMPUTE`. The last always carries a reason: `NOT_APPLICABLE`, `MISSING`, `CONFLICT`, `INVALID` or `FEW_PEERS`.
 
-## Built in Phase 1
+## F1, F2a and F2b
 | | F1 Single bid | F2a Under 21 clear days | F2b Unusually short window |
 |---|---|---|---|
 | Formula | `number_of_bids = 1` | `opens − published − 1 < 21` | `opens − published − 1 ≤ P5 of group` |
@@ -21,7 +21,7 @@ Each result is `TRIGGERED`, `NOT_TRIGGERED` or `CANNOT_COMPUTE`. The last always
 
 **F2b.** A group shares state, method, value band and financial year. Bands: under ₹25 lakh, ₹25 lakh to ₹1 crore, ₹1 to 5 crore, ₹5 crore and above. The percentile uses linear interpolation. The bands, the 5% cut and the minimum of 30 are our choices.
 
-## F3 Award far from estimate (Phase 2)
+## F3 Award far from estimate
 | | |
 |---|---|
 | Formula | `ratio = award ÷ estimate`; triggered at or outside `Q1 − 1.5 × IQR` and `Q3 + 1.5 × IQR` of the group |
@@ -39,7 +39,7 @@ Each result is `TRIGGERED`, `NOT_TRIGGERED` or `CANNOT_COMPUTE`. The last always
 
 **Not a price check.** F3 compares a price with the buyer's own estimate. It can't say whether either was fair.
 
-## F7 Cancelled or re-tendered (Phase 2)
+## F7 Cancelled or re-tendered
 | | |
 |---|---|
 | Rule | The recorded change is a cancellation or a re-tender |
@@ -65,12 +65,12 @@ Eight more tenders have no change record, but OCP 131 lists them as cancelled or
 
 F2a and F2b use the same dates, so a tender that triggers both has one unusual fact, not two.
 
-## Planned for Phase 2
-| Code | Check | Needs |
+## Not built, and what each waits for
+| Code | Check | Waits for |
 |---|---|---|
-| F4 | One supplier's share of a buyer's awards | Name linking |
-| F5 | Market concentration (HHI) | A defensible market definition |
-| F6 | Repeat winner | Name linking |
+| F4 | One supplier's share of a buyer's awards | Name pairs labelled by two people |
+| F5 | Market concentration (HHI) | The same labels, and a defensible market definition |
+| F6 | Repeat winner | Name pairs labelled by two people |
 | Price | Unit price against similar items | GeM sample with quantity and unit |
 
 ## Changing or adding one

@@ -6,7 +6,7 @@ Team Natkhats, Incursion 2027, track Glass Wall, problem GW-1 (Public Procuremen
 
 > Risk indicators are not proof of corruption. A tender with no triggered indicator is shown as "No defined risk indicators triggered", never as clean.
 
-**Status: Phase 1 is done. Phase 2 is in progress: name linking, the award-against-estimate check, the Suppliers page and the cancelled-tender check are built. Phase 3 is built: saved cases, RTI drafts, comparison and a provisional relationship network.** See [the roadmap](docs/DEVELOPMENT_ROADMAP.md).
+**Status: ready to demo.** Five checks with Evidence Replay, name linking, suppliers, a relationship network, saved cases, RTI drafts and an offline package are built. Suppliers and the network are marked provisional until two people have checked the firm names. Three more checks wait for that, and price comparison waits for data with quantities. See [the roadmap](docs/DEVELOPMENT_ROADMAP.md).
 
 ## Set up (Windows PowerShell)
 

@@ -20,7 +20,7 @@ from .store import RUN, like, one, rows
 
 NOT_PROOF = "Risk indicators are not proof of corruption."
 NO_FLAGS = "No defined risk indicators triggered"
-app = FastAPI(title="TenderLens API", version="0.1.0", description="Evidence-first explorer for Indian public tenders. " + NOT_PROOF)
+app = FastAPI(title="TenderLens API", version="0.8.0", description="Evidence-first explorer for Indian public tenders. " + NOT_PROOF)
 
 # Cases can be changed without a login, so only this computer may ask. This stops a hostile web page from pointing its own name at us.
 HOSTS = [h.strip() for h in os.environ.get("TENDERLENS_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]

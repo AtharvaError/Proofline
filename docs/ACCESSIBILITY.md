@@ -20,7 +20,7 @@ The automatic checker (axe-core 4.14.1, with its target-size rule on) finds no f
 - **A real screen reader.** The names, roles and announcements were read from the page, not listened to. NVDA is free on Windows and would be the next step.
 - **Windows high-contrast mode.** The charts are marked to keep their colours, but nobody has looked at it.
 - **Voice control**, and people who use these tools every day.
-- **Printed briefs** and PDF files saved from the browser.
+- **Saved PDF files** with a screen reader. The printed layout was looked at and is fine.
 
 ## Choices to know about
 - The bidding-time chart is hidden from screen readers. The table below it has the same figures.

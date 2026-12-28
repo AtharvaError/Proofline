@@ -59,4 +59,4 @@ Done. See [CHANGELOG.md](CHANGELOG.md) for what was built and [DEVELOPMENT_ROADM
 4. **"We can benchmark prices."** Not with Assam or Himachal data. Estimated values of different works are not comparable prices.
 5. **"Splink will match the names."** It needs several fields, and bidders here have only a name. Clear rules did better and can be explained. RapidFuzz is used for edit distance only.
 6. **"OCP #131 has the amendments."** It has none. They were in our main Assam file all along. OCP #131 turned out to be useful as an independent check on them.
-7. **Tools dropped.** Polars and pandas add nothing over DuckDB here. ECharts waits for Phase 2 and Cytoscape for Phase 3. shadcn/ui was replaced by a few small components.
+7. **Tools dropped.** Polars and pandas add nothing over DuckDB here. ECharts, Cytoscape and shadcn/ui were not needed either: the few charts, the network and the components are small enough to write directly.

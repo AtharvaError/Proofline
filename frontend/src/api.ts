@@ -145,7 +145,7 @@ export function money(v: number | null | undefined) {
   const short = (n: number) => n.toLocaleString('en-IN', { maximumFractionDigits: 2 })
   return v >= 1e7 ? `₹${short(v / 1e7)} crore` : v >= 1e5 ? `₹${short(v / 1e5)} lakh` : `₹${short(v)}`
 }
-export const show = (v: unknown) => (v == null || v === '' ? 'Missing' : Array.isArray(v) ? v.join(', ') : String(v))
+export const show = (v: unknown) => (v == null || v === '' ? 'Not recorded' : Array.isArray(v) ? v.join(', ') : String(v))
 export const STATE: Record<State, string> = { TRIGGERED: 'Triggered', NOT_TRIGGERED: 'Not triggered', CANNOT_COMPUTE: 'Cannot compute' }
 export const SOURCE: Record<string, string> = { assam: 'Assam', hp: 'Himachal Pradesh' }
 export const REASON: Record<string, string> = {

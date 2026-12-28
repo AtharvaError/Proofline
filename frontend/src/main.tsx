@@ -17,7 +17,6 @@ import Suppliers, { SupplierPage } from './Suppliers'
 import { keepFocus, useTitle } from './ui'
 
 const NAV = [['/', 'Overview', Table2], ['/tenders', 'Tender Explorer', LayoutList], ['/red-flags', 'Red Flags', Flag], ['/suppliers', 'Suppliers', Building2], ['/network', 'Relationship Network', Waypoints], ['/data-quality', 'Data Quality', Database], ['/cases', 'Investigations', FolderOpen], ['/rti', 'RTI Briefs', FileText]] as const
-const LATER = [['Price Intelligence', 2]] as const
 
 function NotFound() {
   useTitle('Page not found')
@@ -51,7 +50,7 @@ function Shell() {
         </ul>
         <div className="hidden px-5 pt-5 text-sm text-white/70 lg:block">
           <p className="mb-1.5 border-t border-white/20 pt-4">Not built yet</p>
-          <ul>{LATER.map(([name, phase]) => <li key={name} className="flex justify-between py-1"><span>{name}</span><span className="whitespace-nowrap">Phase {phase}</span></li>)}</ul>
+          <p>Price Intelligence. The sources have no quantities or unit prices to compare.</p>
         </div>
         <p className="mt-auto hidden p-5 text-sm text-white/75 lg:block">Real public records from Assam and Himachal Pradesh, 2012 to 2023. Risk indicators are not proof of corruption.</p>
       </nav>

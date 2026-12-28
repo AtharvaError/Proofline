@@ -9,7 +9,7 @@ export default function RtiHome() {
   const { data, error, refetch } = useApi<CaseRow[]>('/api/cases')
   const ready = data?.filter((c) => c.tenders > 0)
   return (
-    <div className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
       <header><h1>RTI Briefs</h1><p className="mt-2 max-w-prose text-soft">Draft requests under the Right to Information Act, 2005 for the tenders in a case. You review them, fill in your details and send them yourself.</p></header>
       <section className="panel p-4 sm:p-5"><h2>How the drafts are written</h2><ul className="mt-2 max-w-prose list-disc space-y-1.5 pl-5">
         <li>They ask for copies of records. An information officer does not have to answer “why” questions.</li>

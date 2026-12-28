@@ -13,7 +13,7 @@ export default function Cases() {
   const { data, error, refetch } = useApi<CaseRow[]>('/api/cases')
   const send = useSend(), go = useNavigate()
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
       <header className="max-w-3xl"><h1>Investigations</h1><p className="mt-2 text-soft">Collect tenders and evidence in a case, add notes, then make a brief or an RTI draft. Cases are stored only on this computer. There is no login, so anyone who uses this computer can read them.</p></header>
       <form className="panel flex flex-wrap items-end gap-3 p-4" onSubmit={async (e) => { e.preventDefault(); const r = await send.mutateAsync(['POST', '/api/cases', { title: String(new FormData(e.currentTarget).get('title')).trim() }]).catch(() => null); if (r) go(`/cases/${r.id}`) }}>
         <label className="min-w-0 grow text-sm font-medium">New case<input name="title" required maxLength={120} pattern=".*\S.*" placeholder="For example: Short bidding times, 2022" className="field mt-1 font-normal" /></label>
@@ -54,7 +54,7 @@ export function CasePage() {
   if (!c) return <Loading what="the case" />
   const remove = (item: number, what: string) => window.confirm(`Remove ${what} from this case? Its notes are deleted too.`) && send.mutate(['DELETE', `${path}/items/${item}`], { onSuccess: () => setTimeout(keepFocus, 300) })
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
       <header>{back}<h1 className="mt-2">{c.title}</h1>
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <label className="text-sm font-medium">Status<select className="field mt-1 font-normal" value={c.status} onChange={(e) => send.mutate(['PATCH', path, { status: e.target.value as CaseStatus }])}>{Object.entries(CASE_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
@@ -104,7 +104,7 @@ export function CaseBrief() {
   if (error) return <PageError title="Brief not shown" error={error} retry={refetch} />
   if (!b) return <Loading what="the brief" />
   return (
-    <div className="mx-auto max-w-4xl space-y-6 bg-white p-4 sm:p-8">
+    <div className="mx-auto max-w-4xl space-y-6 bg-white p-4 sm:p-8 print:max-w-none print:p-0">
       <div className="noprint flex flex-wrap items-center justify-between gap-3"><Link to={`/cases/${b.id}`} className="hit gap-1"><ChevronLeft size={16} aria-hidden />Back to the case</Link><button className="btn btn-main" onClick={() => window.print()}><Printer size={16} aria-hidden />Print or save as PDF</button></div>
       <header><h1>{b.title}</h1><p className="mt-1 text-soft">TenderLens case brief. {CASE_STATUS[b.status]}. {some(b.tenders.length, 'tender')}. Data processed on {day(b.processed_at)}.</p><p className="mt-3 font-semibold">{b.notice}</p></header>
       {b.note && <section><h2>Note by the case author</h2><p className="text-sm text-soft">Written by a person and not checked by TenderLens.</p><p className="mt-1 whitespace-pre-wrap">{b.note}</p></section>}

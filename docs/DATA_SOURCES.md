@@ -1,6 +1,6 @@
 # Data sources
 
-Phase 1 uses only real public data. The only synthetic records are the small ones written inside `tests/test_engine.py` and `frontend/src/app.test.tsx`. They are labelled and never loaded into the site.
+TenderLens uses only real public data. The only synthetic records are the small ones written inside the test files. They are labelled and never loaded into the site.
 
 | | Assam | Himachal Pradesh | CPPP |
 |---|---|---|---|

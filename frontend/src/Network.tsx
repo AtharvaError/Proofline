@@ -59,7 +59,7 @@ function Behind({ e, names, fy, close }: { e: NetEdge; names: Map<string, string
       <p className="mt-1">{e.org ? `${names.get(`firm:${e.firm}`)} won ${count(e.n)} from ${e.org}, ${e.state}${fy && `, in ${fy}`}` : e.how === 'asked for bids' ? `${names.get(e.from)} asked for bids: ${names.get(e.to)}` : `${names.get(e.to)} ${e.how === 'won' ? 'won' : 'bid for'}: ${names.get(e.from)}`}.</p>
       {e.tender ? <p className="mt-2"><Link to={`/tenders/${encodeURIComponent(e.tender)}`}>Open the tender with its bids and source record</Link></p>
         : error ? <Failed error={error} retry={refetch} /> : !data ? <Loading what="the tenders" /> : <>
-          <ul className="mt-3 divide-y divide-rule">{data.items.map((t) => <li key={t.ocid} className="py-2"><Link to={`/tenders/${encodeURIComponent(t.ocid)}`}>{t.title}</Link><br /><span className="text-sm text-soft">{t.tender_id}, published {day(t.published)}. Estimate: {money(t.estimate)}. </span><Link className="text-sm" to={`/network?tender=${encodeURIComponent(t.ocid)}`} >Show in the network<span className="sr-only">: {t.tender_id}</span></Link></li>)}</ul>
+          <ul className="mt-3 divide-y divide-rule">{data.items.map((t) => <li key={t.ocid} className="py-2"><Link to={`/tenders/${encodeURIComponent(t.ocid)}`}>{t.title}</Link><br /><span className="text-sm text-soft">{t.tender_id}, published {day(t.published)}. Estimate: {money(t.estimate)}. </span><Link className="text-sm" to={`/network?tender=${encodeURIComponent(t.ocid)}`} >Show in network<span className="sr-only">: {t.tender_id}</span></Link></li>)}</ul>
           {data.total > data.items.length && <p className="mt-2"><Link to={`/tenders?${q}`}>Open all {count(data.total)} in the Tender Explorer</Link></p>}</>}
     </section>
   )
@@ -81,7 +81,7 @@ function Start({ meta }: { meta: Meta | undefined }) {
       <section className="panel min-w-0 p-4 sm:p-5"><h2>Start from a buyer</h2>
         <form className="mt-3 flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); const b = buyers[+String(new FormData(e.currentTarget).get('buyer'))]; if (b) go({ org: b.org, state: b.state }) }}>
           <label className="min-w-0 grow text-sm font-medium">Buyer<select name="buyer" className="field mt-1 font-normal">{meta?.states.map((s) => <optgroup key={s} label={s}>{buyers.map((b, i) => b.state === s && <option key={i} value={i}>{b.org}</option>)}</optgroup>)}</select></label><button className="btn btn-main" disabled={!meta}>Show</button></form>
-        <h2 className="mt-6">Start from a tender</h2><p className="mt-1">Open any tender in the <Link to="/tenders">Tender Explorer</Link> and choose “Show in the network”.</p></section>
+        <h2 className="mt-6">Start from a tender</h2><p className="mt-1">Open any tender in the <Link to="/tenders">Tender Explorer</Link> and choose “Show in network”.</p></section>
     </div>
   )
 }

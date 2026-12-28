@@ -33,8 +33,8 @@ export default function Suppliers() {
           <button className="btn btn-main"><Search size={16} aria-hidden />Search</button>
           <label className="text-sm font-medium">State<select className="field mt-1 font-normal" value={at('state')} onChange={(e) => set({ state: e.target.value })}><option value="">All</option>{Object.entries(SOURCE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
           <label className="text-sm font-medium">Sort<select className="field mt-1 font-normal" value={at('sort') || 'wins'} onChange={(e) => set({ sort: e.target.value })}><option value="wins">Most wins</option><option value="value">Highest award total</option><option value="bids">Most bids</option><option value="name">Name</option></select></label>
-          <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" className="size-4" checked={at('won') === 'true'} onChange={(e) => set({ won: e.target.checked ? 'true' : '' })} />Won at least once</label>
-          <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" className="size-4" checked={at('spelled') === 'true'} onChange={(e) => set({ spelled: e.target.checked ? 'true' : '' })} />Has several spellings</label>
+          <div className="flex basis-full flex-wrap gap-x-6"><label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" className="size-4" checked={at('won') === 'true'} onChange={(e) => set({ won: e.target.checked ? 'true' : '' })} />Won at least once</label>
+          <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" className="size-4" checked={at('spelled') === 'true'} onChange={(e) => set({ spelled: e.target.checked ? 'true' : '' })} />Has several spellings</label></div>
         </form>
         {error ? <Failed error={error} retry={refetch} /> : !data ? <Loading what="suppliers" /> : <>
           <p role="status" className="mt-4 text-sm">{count(data.total)} firm{data.total === 1 ? '' : 's'}{(at('q') || at('state') || at('won') || at('spelled')) && <Link className="ml-3" to="/suppliers">Clear all</Link>}</p>
@@ -61,9 +61,9 @@ export function SupplierPage() {
   if (!data) return <Loading what="the firm" />
   const s = data.supplier
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
       <header>{back}<h1 className="mt-2">{s.name}</h1>
-        {s.wins > 0 && <p className="mt-2"><Link className="btn" to={`/network?firm=${id}`}><Waypoints size={16} aria-hidden />Show in the network</Link></p>}
+        {s.wins > 0 && <p className="mt-2"><Link className="btn" to={`/network?firm=${id}`}><Waypoints size={16} aria-hidden />Show in network</Link></p>}
         <p className="mt-2 max-w-prose">{s.wins ? <>Won {count(s.wins)} tender{s.wins === 1 ? '' : 's'} from {data.buyers.length} buyer{data.buyers.length === 1 ? '' : 's'} in this data.</> : 'No wins are recorded in this data.'}{s.bids > 0 && ` Appears in ${count(s.bids)} Assam bid list${s.bids === 1 ? '' : 's'}.`}{s.value != null && ` The awards that can be added up come to ${money(s.value)}.`}</p>
         {s.uncounted > 0 && <p className="mt-1 max-w-prose text-soft">{count(s.uncounted)} award{s.uncounted === 1 ? ' is' : 's are'} left out of the total, because the value is missing or more than 10 times apart from the estimate.</p>}
         {s.caution && <p className="mt-2 max-w-prose font-medium text-amber">{CAUTION[s.caution]}</p>}

@@ -56,4 +56,10 @@
   .step { animation: step 180ms ease-out; }
   @keyframes step { from { opacity: 0; transform: translateX(8px); } }
 }
-@media print { nav, .noprint { display: none !important; } }
+@media print {
+  nav, .noprint { display: none !important; }
+  @page { margin: 16mm; }
+  body { background: white; font-size: 10.5pt; }
+  h1, h2, h3 { break-after: avoid; }
+  li, tr { break-inside: avoid; }
+}

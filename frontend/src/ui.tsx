@@ -29,7 +29,7 @@ export function useTitle(title: string | undefined) {
 /** When the focused control has just gone away, put focus on the page and not at the very top of the document. */
 export const keepFocus = () => setTimeout(() => { if (document.activeElement === document.body) document.getElementById('main')?.focus({ preventScroll: true }) }, 50)
 
-export const Out = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noreferrer">{children}<ExternalLink size={13} className="ml-1 inline align-baseline" aria-label="(opens in a new tab)" /></a>
+export const Out = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noreferrer">{children}<span className="whitespace-nowrap">{'\u2060'}<ExternalLink size={13} className="ml-1 inline align-baseline" aria-label="(opens in a new tab)" /></span></a>
 
 /** Holds a wide table. It becomes a tab stop only while it really scrolls, so the keyboard can scroll it. */
 export function Wide({ children, className = '' }: { children: ReactNode; className?: string }) {

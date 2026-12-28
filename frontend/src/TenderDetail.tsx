@@ -92,7 +92,7 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
         <div className="noprint mt-4 flex flex-wrap items-center gap-2">
           <button className="btn btn-main" onClick={() => setSaving({ code: '', name: '' })}><FolderPlus size={16} aria-hidden />Save to a case</button>
           <button className="btn" onClick={() => setRaw(true)}><FileJson size={16} aria-hidden />See source record</button>
-          <Link className="btn" to={`/network?tender=${encodeURIComponent(ocid)}`}><Waypoints size={16} aria-hidden />Show in the network</Link>
+          <Link className="btn" to={`/network?tender=${encodeURIComponent(ocid)}`}><Waypoints size={16} aria-hidden />Show in network</Link>
           <button className="btn" onClick={copy}><Link2 size={16} aria-hidden />Copy link</button><span role="status" className="text-sm text-soft">{copied}</span>
         </div>
       </header>

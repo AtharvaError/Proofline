@@ -44,7 +44,7 @@ export default function Quality() {
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="panel p-4 sm:p-5"><h2>Bidder counts that disagree</h2>
           <p className="mt-2">{count(b.both_present)} Assam tenders have both a bid list and a bidder-count field. They disagree in <b>{count(b.disagree)}</b> of them ({Math.round((100 * b.disagree) / b.both_present)}%). We show both numbers and do not compute the single-bid check.</p>
-          <p className="mt-2">For {count(b.checked)} of these, CPPP has one clear bid count. It matches the bid list in {count(b.list_right)} and the field in {count(b.field_right)}. This hints that the bid list is right, but CPPP collects from the same state portals, so we do not treat it as proof.</p>
+          <p className="mt-2">For {count(b.checked)} of these, CPPP has one clear bid count. It matches the bid list in {b.list_right === b.checked ? 'all of them' : count(b.list_right)} and the field in {b.field_right ? count(b.field_right) : 'none'}. This hints that the bid list is right, but CPPP collects from the same state portals, so we do not treat it as proof.</p>
           <p className="mt-3"><Link to="/tenders?quality=CONFLICT">See the tenders with conflicting counts</Link></p></section>
         <section className="panel p-4 sm:p-5"><h2>Dates written year-day-month</h2>
           <p className="mt-2">The Assam file writes 23 September 2016 as 2016-23-09. In {count(d.certain ?? 0)} dates the middle number is above 12, so only one reading is possible.</p>
