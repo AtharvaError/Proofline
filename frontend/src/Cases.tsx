@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { CASE_STATUS, count, day, money, useApi, useSend, type Brief, type BriefLine, type CaseDetail, type CaseRow, type CaseStatus } from './api'
 import { PageHead } from './art'
+import { tr } from './lang'
 import { Failed, keepFocus, Loading, Out, PageError, StateTag, useTitle } from './ui'
 
 /** Times in the log are UTC. Shown in the reader's own time zone. */
@@ -55,14 +56,14 @@ export function CasePage() {
   const back = <Link to="/cases" className="hit gap-1"><ChevronLeft size={16} aria-hidden />All cases</Link>
   if (error) return <PageError title="Case not shown" error={error} retry={refetch}>{back}</PageError>
   if (!c) return <Loading what="the case" />
-  const remove = (item: number, what: string) => window.confirm(`Remove ${what} from this case? Its notes are deleted too.`) && send.mutate(['DELETE', `${path}/items/${item}`], { onSuccess: () => setTimeout(keepFocus, 300) })
+  const remove = (item: number, what: string) => window.confirm(tr(`Remove ${what} from this case? Its notes are deleted too.`)) && send.mutate(['DELETE', `${path}/items/${item}`], { onSuccess: () => setTimeout(keepFocus, 300) })
   return (
     <><PageHead title={c.title} back={back} art="cases">
         <div className="flex flex-wrap items-end gap-3">
           <label className="text-sm font-medium">Status<select className="field mt-1 font-normal" value={c.status} onChange={(e) => send.mutate(['PATCH', path, { status: e.target.value as CaseStatus }])}>{Object.entries(CASE_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
           {c.tenders.length > 0 && <><Link className="btn btn-main" to={`/cases/${c.id}/brief`}><FileText size={16} aria-hidden />Open the brief</Link><Link className="btn btn-main" to={`/rti/${c.id}`}><FileText size={16} aria-hidden />RTI drafts</Link></>}
           {c.tenders.length > 1 && <Link className="btn" to={`/cases/${c.id}/compare`}><Columns3 size={16} aria-hidden />Compare tenders</Link>}
-          <button className="btn text-red" onClick={async () => { if (window.confirm(`Delete the case “${c.title}” with all its notes? This can’t be undone.`) && await send.mutateAsync(['DELETE', path]).catch(() => null)) go('/cases') }}><Trash2 size={16} aria-hidden />Delete case</button>
+          <button className="btn text-red" onClick={async () => { if (window.confirm(tr(`Delete the case “${c.title}” with all its notes? This can’t be undone.`)) && await send.mutateAsync(['DELETE', path]).catch(() => null)) go('/cases') }}><Trash2 size={16} aria-hidden />Delete case</button>
         </div>
       </PageHead>
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
@@ -79,7 +80,7 @@ export function CasePage() {
             <li key={e.id} className="border-l-4 border-line pl-3"><div className="flex flex-wrap items-center gap-2"><h3>{e.name}</h3><StateTag state={e.saved.state} /></div>
               <p className="mt-1">{e.saved.explanation}</p>
               {e.changed && <p className="mt-1 flex gap-2 text-amber"><TriangleAlert size={16} className="mt-1 shrink-0" aria-hidden />{e.current ? <>The result has changed since you saved it on {when(e.added)}. It now says: {e.current.explanation}</> : 'This check no longer exists in the current data.'}</p>}
-              <p className="my-1.5 flex flex-wrap gap-x-4 text-sm"><Link className="hit" to={`/tenders/${encodeURIComponent(ocid)}?replay=${e.code}`}>Replay evidence<span className="sr-only"> for {e.name}</span></Link><button className="hit text-blue underline underline-offset-2" onClick={() => remove(e.id, `“${e.name}”`)}>Remove this evidence<span className="sr-only">: {e.name}</span></button></p>
+              <p className="my-1.5 flex flex-wrap gap-x-4 text-sm"><Link className="hit" to={`/tenders/${encodeURIComponent(ocid)}?replay=${e.code}`}>Replay evidence<span className="sr-only">: {e.name}</span></Link><button className="hit text-blue underline underline-offset-2" onClick={() => remove(e.id, `“${e.name}”`)}>Remove this evidence<span className="sr-only">: {e.name}</span></button></p>
               <Note label={`Note on “${e.name}”`} value={e.note} save={(note) => send.mutateAsync(['PATCH', `${path}/items/${e.id}`, { note }])} rows={2} /></li>
           ))}</ul>}
           {item && <div className="mt-4"><Note label="Note on this tender" value={item.note} save={(note) => send.mutateAsync(['PATCH', `${path}/items/${item.id}`, { note }])} rows={2} /></div>}

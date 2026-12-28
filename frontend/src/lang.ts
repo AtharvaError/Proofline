@@ -26,6 +26,17 @@ export function lookUp(text: string): string | null {
     const m = test.exec(core)
     if (m) { found = hi.replace(/\{(\d)#?\}/g, (_, n) => { const part = m[names.indexOf(n) + 1]; return lookUp(part) ?? part }); break }
   }
+  if (found === undefined) { // "Name: anything", when the name is known
+    const m = /^([^:]{2,60}): (.+)$/s.exec(core), name = m && plain.get(m[1])
+    if (name) found = `${name}: ${lookUp(m[2]) ?? m[2]}`
+  }
+  if (found === undefined) { // several sentences: Hindi only if the dictionary has every one of them
+    const cuts = [...core.matchAll(/[.?!] (?=[A-Z\d₹])/g)].map((m) => m.index + 1)
+    for (const c of cuts) {
+      const first = lookUp(core.slice(0, c)), rest = first && lookUp(core.slice(c + 1))
+      if (first && rest) { found = `${first} ${rest}`; break }
+    }
+  }
   if (found === undefined) return null
   if (seen.size < 5000) seen.set(core, found)
   return text.replace(core, () => found!)

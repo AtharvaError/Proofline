@@ -23,8 +23,8 @@ export default function NameLinks() {
 
       {a && <div className="mt-3"><More title="How accurate is this?">
         <ul className="max-w-prose list-disc space-y-1 pl-5">
-          <li><b>Registered companies:</b> we ran the rules on {count(a.companies.companies)} companies with different registration numbers. {a.companies.wrong_merges} pairs were wrongly joined, all with practically identical names.</li>
-          {a.labels.map((l) => <li key={l.labelled_by}><b>{WHO[l.labelled_by] ?? l.labelled_by}</b> ({l.pairs} pairs): {l.merged_same} of {l.merges_between_spellings} joined spellings were right{l.precision_range && ` (likely range ${pct(l.precision_range[0])} to ${pct(l.precision_range[1])})`}. The rules found {l.same_found} of {l.same_total} true matches ({pct(l.recall)}). They miss many on purpose.</li>)}
+          <li><b>Registered companies:</b> {`We ran the rules on ${count(a.companies.companies)} companies with different registration numbers. ${a.companies.wrong_merges} pairs were wrongly joined, all with practically identical names.`}</li>
+          {a.labels.map((l) => <li key={l.labelled_by}><b>{WHO[l.labelled_by] ?? l.labelled_by}</b>. {`${l.pairs} pairs: ${l.merged_same} of ${l.merges_between_spellings} joined spellings were right${l.precision_range ? ` (likely range ${pct(l.precision_range[0])} to ${pct(l.precision_range[1])})` : ''}. The rules found ${l.same_found} of ${l.same_total} true matches (${pct(l.recall)}). They miss many on purpose.`}</li>)}
           {a.people_agree ? <li>The two people agreed with a kappa of {a.people_agree.kappa} on {a.people_agree.pairs} pairs.</li> : <li>No person has labelled the pairs yet, so treat these label results as provisional.</li>}
           <li>{count(data.people_repeated)} contractor names appear more than once in a single tender, so even an identical name may be two people.</li>
         </ul></More></div>}

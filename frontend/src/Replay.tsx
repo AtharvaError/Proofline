@@ -43,7 +43,7 @@ export default function ReplayDialog({ ocid, all, code, title, onClose, onRaw }:
           <details className={`border-b px-5 py-2.5 ${r.verification.ok ? 'border-teal/30 bg-[#e4f2f1]' : 'border-red/30 bg-redwash'}`} open={!r.verification.ok}>
             <summary className={`font-semibold ${r.verification.ok ? 'text-teal' : 'text-red'}`}>{r.verification.ok ? 'Recalculated just now from the source record. It matches the stored result.' : 'The recalculated result does not match the stored one. Do not rely on it.'}</summary>
             <ul className="mt-2 space-y-1">{r.verification.checks.map((c) => <li key={c.name} className="flex items-center gap-2">{c.ok ? <CheckCircle2 size={16} className="text-teal" aria-label="Passed" /> : <XCircle size={16} className="text-red" aria-label="Failed" />}{c.name}</li>)}</ul>
-            <p className="mt-2 break-all text-sm text-soft">Stored result: {r.indicator.fingerprint}<br />Recalculated: {r.verification.recalculated.fingerprint}</p>
+            <p className="mt-2 break-all text-sm text-soft">{`Stored result: ${r.indicator.fingerprint}`}<br />{`Recalculated: ${r.verification.recalculated.fingerprint}`}</p>
           </details>
           <div className="grid flex-1 md:grid-cols-[17rem_1fr]">
             <ol className="flex overflow-x-auto border-line max-md:border-b md:block md:border-r md:py-3">{r.steps.map((s, i) => (
@@ -52,7 +52,7 @@ export default function ReplayDialog({ ocid, all, code, title, onClose, onRaw }:
             ))}</ol>
             <div className="flex min-w-0 flex-col p-5">
               <div key={at} className="step flex-1"><h3 className="mb-3 text-3xl font-bold">{r.steps[at].title}</h3><Step r={r} all={all} k={r.steps[at].key} d={r.steps[at].data} onRaw={onRaw} /></div>
-              <div className="mt-6 flex items-center justify-between"><button className="btn" disabled={at === 0} onClick={() => setAt(at - 1)}><ChevronLeft size={16} aria-hidden />Back</button><span role="status" className="text-sm text-soft">Step {at + 1} of {r.steps.length}<span className="sr-only">: {r.steps[at].title}</span></span>
+              <div className="mt-6 flex items-center justify-between"><button className="btn" disabled={at === 0} onClick={() => setAt(at - 1)}><ChevronLeft size={16} aria-hidden />Back</button><span role="status" className="text-sm text-soft">{`Step ${at + 1} of ${r.steps.length}`}<span className="sr-only">: {r.steps[at].title}</span></span>
                 {at < r.steps.length - 1 ? <button className="btn btn-main" onClick={() => setAt(at + 1)}>Next step<ChevronRight size={16} aria-hidden /></button> : <button className="btn" onClick={() => setAt(0)}>Start again</button>}</div>
             </div>
           </div>

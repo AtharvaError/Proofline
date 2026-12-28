@@ -75,8 +75,7 @@ function RawDialog({ ocid, inputs, onClose }: { ocid: string; inputs: Indicator[
   return (
     <Dialog title="Source record" sub={ocid} onClose={onClose}>
       {error ? <Failed error={error} /> : !data ? <Loading what="the source record" /> : <div className="p-5">
-        <p className="max-w-3xl">This is record {data.position.toLocaleString('en-IN')} in <b>{data.source.file}</b>, before any cleaning. Lines used by the indicators are marked.
-          {data.people_coded > 0 && ` Names of ${data.people_coded} individual ${data.people_coded === 1 ? 'contractor is' : 'contractors are'} replaced by a code.`} Contact details are withheld.</p>
+        <p className="max-w-3xl">{`This is record ${data.position.toLocaleString('en-IN')} in ${data.source.file}, before any cleaning. Lines used by the indicators are marked.`}{data.people_coded > 0 && ` Names of ${data.people_coded} individual ${data.people_coded === 1 ? 'contractor is' : 'contractors are'} replaced by a code.`} Contact details are withheld.</p>
         <p className="mt-2 break-all text-sm text-soft">SHA-256 of the full stored record: {data.sha256}</p>
         <p className="mt-2"><Out href={data.source.link}>Open the published dataset</Out></p>
         <pre className="mt-4 overflow-x-auto rounded border border-line bg-page p-3 text-[13px] leading-relaxed" role="region" aria-label="Source record text" tabIndex={0}>{JSON.stringify(data.record, null, 2).split('\n').map((line, i) => keys.some(([k, v]) => line.includes(k) && line.includes(v)) ? <mark key={i} className="block bg-[#ffe9a8] font-semibold">{line}</mark> : line + '\n')}</pre>
@@ -167,10 +166,10 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
           {data.winner.caution && <p className="mt-1">{CAUTION[data.winner.caution]}</p>}
           <p className="mt-1"><Link to={`/tenders?supplier_id=${data.winner.id}`}>See tenders won under {data.winner.names.length > 1 ? 'these names' : 'this name'}</Link></p>
         </div>}
-        {data.buyer_link.rule && data.buyer_link.rule !== 'SOURCE_LEVEL' && <p className="mt-3 max-w-prose">Buyer grouped with <b>{data.buyer_link.org}</b>. {data.buyer_link.why[data.buyer_link.rule]}.</p>}
+        {data.buyer_link.rule && data.buyer_link.rule !== 'SOURCE_LEVEL' && <p className="mt-3 max-w-prose">{`Buyer grouped with ${data.buyer_link.org}.`} {data.buyer_link.why[data.buyer_link.rule]}.</p>}
         {t.description && t.description !== t.title && <p className="mt-3 max-w-prose">{t.description}</p>}
         <h3 className="mt-6">Check it at the source</h3>
-        <p className="mt-1 max-w-prose">This record comes from <Out href={data.source.link}>{data.source.title}</Out> (licence: {data.source.licence}). You can also search for tender ID <b>{t.tender_id}</b> on the <Out href={PORTAL[t.source]}>official state portal</Out>, though older tenders may no longer be listed.</p>
+        <p className="mt-1 max-w-prose">This record comes from <Out href={data.source.link}>{data.source.title}</Out> {`(licence: ${data.source.licence}). You can also search for tender ID ${t.tender_id} on the`} <Out href={PORTAL[t.source]}>official state portal</Out>, though older tenders may no longer be listed.</p>
       </section>}
       </Tabs>
       </div>

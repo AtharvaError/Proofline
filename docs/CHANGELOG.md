@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0 (29 December 2026)
+- Hindi now covers every page: the limits and rules under each check, all tabs, the printable brief, the comparison, name matching, repair reasons, messages, and the portal's own fixed words such as categories, bid status and reasons for a change.
+- Two tests keep it complete. One reads the source code of every page and fails if a text has no Hindi. The other covers the server's sentences, and checks that no tender title, buyer, firm or place is ever altered.
+
 ## 1.4.0 (29 December 2026)
 **The processed data must be rebuilt for this version** (`python -m pipeline.run`, about a minute), because the rules file changed.
 - New check F4, "One firm wins most": the winner has more than 40% of what the buyer awarded that year, with at least 10 awards and at least 2 wins. It flags 17 tenders. Provisional, because it depends on the name links.

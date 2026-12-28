@@ -60,7 +60,7 @@ export default function Quality() {
           <Split parts={[[d.certain ?? 0, 'only one reading possible', 'var(--color-not)'], [d.inferred ?? 0, 'could be either, marked “Inferred”', 'var(--color-unknown)']]} /></section>
         <section className="panel p-4 sm:p-5" aria-labelledby="counts"><h2 id="counts">Bid counts that disagree</h2>
           <Show className="mt-3"><p className="flex flex-wrap items-center gap-3 font-head text-3xl font-bold sm:text-4xl"><span className="a-left rounded-lg bg-amberwash px-3">1 bid</span><span className="text-amber" aria-label="is not equal to">≠</span><span className="a-right rounded-lg bg-amberwash px-3">5 bids</span></p></Show>
-          <p className="mt-1 text-sm text-soft">From <Link to="/tenders/ocds-f5kvwu-2022_PWD_26636_1">one real tender</Link>. We show both numbers and do not judge.</p>
+          <p className="mt-1 text-sm text-soft"><Link to="/tenders/ocds-f5kvwu-2022_PWD_26636_1">One real tender</Link>. We show both numbers and do not judge.</p>
           <Split parts={[[b.disagree, 'disagree', 'var(--color-marigold)'], [b.both_present - b.disagree, 'agree', 'var(--color-not)']]} />
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1"><Link className="hit" to="/tenders?quality=CONFLICT">See these tenders</Link>
             <More title="Which one is right?"><p className="max-w-prose text-sm">For {count(b.checked)} of them CPPP has one clear count. It matches the bid list in {b.list_right === b.checked ? 'all of them' : count(b.list_right)} and the field in {b.field_right ? count(b.field_right) : 'none'}. But CPPP collects from the same state portals, so we do not treat it as proof.</p></More></div></section>
@@ -77,7 +77,7 @@ export default function Quality() {
       {tab === 'names' && <NameLinks />}
       {tab === 'sources' && <div className="space-y-6"><section className="panel p-5"><h2>How complete each source is</h2><CoverageTable rows={data.coverage} /></section>
         <section className="panel p-5"><h2>Source files</h2>
-          <ul className="space-y-4 pt-2">{data.sources.map((s) => <li key={s.key}><Out href={s.link}>{s.title}</Out><br />Licence: {s.licence}. {(s.bytes / 1e6).toFixed(1)} MB.<br /><span className="break-all text-sm text-soft">{s.file}, SHA-256 {s.sha256}</span></li>)}</ul>
+          <ul className="space-y-4 pt-2">{data.sources.map((s) => <li key={s.key}><Out href={s.link}>{s.title}</Out><br />{`Licence: ${s.licence}. ${(s.bytes / 1e6).toFixed(1)} MB.`}<br /><span className="break-all text-sm text-soft">{s.file}, SHA-256 {s.sha256}</span></li>)}</ul>
           <p className="mt-4 text-sm text-soft">Processed on {day(data.run.processed_at)} with cleaning rules version {data.run.normaliser_version}.</p></section></div>}
       </Tabs>
     </div>

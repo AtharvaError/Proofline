@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { count, REASON, useApi, type RuleStats } from './api'
 import { Art } from './art'
+import { tr } from './lang'
 import { Show } from './motion'
 import Sheets, { EACH, viewsOf } from './Sheets'
 import { Loading, More, Out, PageError, useTitle } from './ui'
@@ -43,7 +44,7 @@ function Story({ rules }: { rules: RuleStats[] }) {
           <More title="Rule and limits">
             <p>{r.why}</p>
             <h3 className="mt-3">Rule</h3><p className="mt-1"><Out href={r.rule_url}>{r.rule}</Out> <span className="text-soft">({r.rule_kind}, version {r.version})</span></p>
-            <p className="text-soft">Needs: {r.required_fields.join(', ').toLowerCase()}</p>
+            <p className="text-soft">Needs: {r.required_fields.map(tr).join(', ').toLowerCase()}</p>
             <h3 className="mt-3">Limits</h3><ul className="mt-1 max-w-prose list-disc space-y-1 pl-5">{r.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
             <h3 className="mt-3">Why it could not be computed</h3><table className="table mt-1 w-full"><tbody>{r.reasons.map((x) => <tr key={x.reason}><td>{REASON[x.reason] ?? x.reason}</td><td className="num">{count(x.n)}</td></tr>)}</tbody></table>
           </More>
