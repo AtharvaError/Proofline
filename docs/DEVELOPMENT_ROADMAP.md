@@ -29,7 +29,7 @@ Saved cases with a hash-chained log, cited briefs, RTI drafts and side-by-side c
 | Item | State |
 |---|---|
 | Offline package with Docker ([OFFLINE_DEMO.md](OFFLINE_DEMO.md)) | Built. Not yet tried on a second laptop |
-| Case studies ([CASE_STUDIES.md](CASE_STUDIES.md)) | Written. Not yet timed aloud |
+| Case studies ([CASE_STUDIES.md](CASE_STUDIES.md)) | Written, with a [three-minute pitch](PITCH.md). Not yet timed aloud |
 | Accessibility ([ACCESSIBILITY.md](ACCESSIBILITY.md)) | Checked by tool and keyboard, not with a screen reader |
 | Tests on GitHub at every push | Running, for the tests that need no data |
 | Hindi labels | Not started |

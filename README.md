@@ -72,7 +72,7 @@ GitHub runs the tests that need no data at every push: the calculations, the nam
 5. Press **See source record**. The lines used are marked.
 6. **Data Quality.** Every repair, with the original value and the reason.
 
-For judges, use the [three case studies](docs/CASE_STUDIES.md). They include what to say, what not to say and likely questions.
+For the stage, use the [three-minute pitch](docs/PITCH.md), which also has answers to hard questions. For judges who want more, use the [three case studies](docs/CASE_STUDIES.md). They include what to say, what not to say and likely questions.
 
 Saved cases are kept in `data/cases.sqlite` on your computer. They are not in Git, so copy that file if you need a backup. There is no login: run the server only on your own computer.
 
@@ -91,4 +91,4 @@ Saved cases are kept in `data/cases.sqlite` on your computer. They are not in Gi
 
 ## Documents
 
-[Project context](docs/PROJECT_CONTEXT.md) · [Architecture](docs/ARCHITECTURE.md) · [Repository analysis](docs/REPOSITORY_ANALYSIS.md) · [Data sources](docs/DATA_SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Indicators](docs/INDICATOR_SPECIFICATIONS.md) · [Name linking](docs/NAME_LINKING.md) · [API](docs/API_DESIGN.md) · [Case studies](docs/CASE_STUDIES.md) · [Network](docs/NETWORK.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md) · [Changelog](docs/CHANGELOG.md)
+[Project context](docs/PROJECT_CONTEXT.md) · [Architecture](docs/ARCHITECTURE.md) · [Repository analysis](docs/REPOSITORY_ANALYSIS.md) · [Data sources](docs/DATA_SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Indicators](docs/INDICATOR_SPECIFICATIONS.md) · [Name linking](docs/NAME_LINKING.md) · [API](docs/API_DESIGN.md) · [Pitch](docs/PITCH.md) · [Case studies](docs/CASE_STUDIES.md) · [Network](docs/NETWORK.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md) · [Changelog](docs/CHANGELOG.md)

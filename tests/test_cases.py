@@ -49,3 +49,16 @@ def test_backup_and_general_answers():
     assert counts["TRIGGERED"] == 7952 and counts["TRIGGERED"] + counts["NOT_TRIGGERED"] == 11831
     bidders = next(c for c in get("/api/overview")["coverage"] if c["state"] == "Assam" and c["field"] == "Bidder count")
     assert round(100 * bidders["present"] / bidders["tenders"]) == 23
+
+
+def test_pitch_figures():
+    """docs/PITCH.md"""
+    import json
+    from pathlib import Path
+    o = get("/api/overview")
+    counts = {r["code"]: r["counts"] for r in get("/api/indicators")}
+    assert o["totals"]["tenders"] == 47460 and len(counts) == 5 and counts["F3"]["TRIGGERED"] == 327
+    assert round(100 * counts["F1"]["CANNOT_COMPUTE"] / 47460) == 81
+    assert get("/api/tenders", state="Assam", quality="CONFLICT", size=1)["total"] == 5592
+    names = json.loads((Path(__file__).parents[1] / "labels" / "accuracy.json").read_text(encoding="utf-8"))["companies"]
+    assert (names["companies"], names["wrong_merges"]) == (36153, 7)
