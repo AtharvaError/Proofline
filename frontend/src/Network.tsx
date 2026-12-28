@@ -27,7 +27,7 @@ function Diagram({ net, fy, chosen, choose }: { net: Net; fy: string; chosen: st
   columns.forEach((c, i) => c.forEach((n, j) => at.set(n.id, { x: i * (COL + GAP), y: (height - c.length * ROW) / 2 + j * ROW + ROW / 2 })))
   const wins = new Set(columns.flat().filter((n) => n.kind === 'firm' || n.kind === 'person').map((n) => n.id))
   return (
-    <Wide className="night p-6">
+    <Wide className="band p-6">
       <div className="relative" style={{ width: columns.length * COL + (columns.length - 1) * GAP, height }}>
         <svg aria-hidden className="mark absolute inset-0 size-full">{net.edges.map((e) => {
           const a = at.get(e.from)!, b = at.get(e.to)!
@@ -35,14 +35,14 @@ function Diagram({ net, fy, chosen, choose }: { net: Net; fy: string; chosen: st
           const x1 = l.x + COL, x2 = r.x, mid = (x1 + x2) / 2, on = key(e) === chosen
           const path = `M${x1},${l.y} C${mid},${l.y} ${mid},${r.y} ${x2},${r.y}`
           return <g key={key(e)} className="cursor-pointer" onClick={() => choose(e)}>
-            <path d={path} fill="none" stroke={on ? '#fff' : e.how === 'won' ? '#7c8bff' : '#8d94c9'} strokeWidth={1.5 + Math.min(e.n, 24) / 5 + (on ? 1.5 : 0)} {...(e.how === 'won' ? { pathLength: 1, strokeDasharray: 1, className: 'a-line' } : { strokeDasharray: '5 4' })} />
-            {e.how === 'won' && <path d={path} fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.1 31.9" className="a-flow" style={{ animationDirection: wins.has(right) ? 'normal' : 'reverse' }} />}
+            <path d={path} fill="none" stroke={on ? '#12303f' : e.how === 'won' ? '#3f8fc0' : '#7d98a8'} strokeWidth={1.5 + Math.min(e.n, 24) / 5 + (on ? 1.5 : 0)} {...(e.how === 'won' ? { pathLength: 1, strokeDasharray: 1, className: 'a-line' } : { strokeDasharray: '5 4' })} />
+            {e.how === 'won' && <path d={path} fill="none" stroke="#12303f" strokeWidth="4" strokeLinecap="round" strokeDasharray="0.1 31.9" className="a-flow" style={{ animationDirection: wins.has(right) ? 'normal' : 'reverse' }} />}
             <path d={path} fill="none" stroke="transparent" strokeWidth="14"><title>{said(e)}</title></path>
-            {e.org && <text x={x2 - 14} y={r.y - 6} textAnchor="end" className="fill-white text-[14px] font-bold" stroke="var(--color-night)" strokeWidth="4" paintOrder="stroke">{e.n}</text>}</g>
+            {e.org && <text x={x2 - 14} y={r.y - 6} textAnchor="end" className="fill-ink text-[14px] font-bold" stroke="var(--color-band)" strokeWidth="4" paintOrder="stroke">{e.n}</text>}</g>
         })}</svg>
         <ul>{columns.flat().map((n) => {
           const p = at.get(n.id)!, Icon = ICON[n.kind], focus = n.id === net.focus.id
-          const look = `a-pop absolute flex items-center gap-2 rounded-xl px-3 text-sm leading-tight ${focus ? 'bg-[#dfe3ff] font-bold !text-night ring-4 ring-white/40' : n.kind === 'person' ? 'border border-white/40 text-white' : 'bg-white !text-night hover:bg-wash'}`
+          const look = `a-pop absolute flex items-center gap-2 rounded-xl px-3 text-sm leading-tight ${focus ? 'bg-blue font-bold !text-white ring-4 ring-white' : n.kind === 'person' ? 'border border-soft/50 text-ink' : 'border border-line bg-white !text-ink hover:border-blue'}`
           const inside = <><Icon size={16} className="shrink-0" aria-hidden /><span className="min-w-0"><span className="sr-only">{KIND[n.kind]}: </span><span className="line-clamp-2">{n.label}</span></span></>
           return <li key={n.id} title={n.label}>{focus || n.kind === 'person' ? <span aria-current={focus || undefined} className={look} style={{ left: p.x, top: p.y - NODE / 2, width: COL, height: NODE }}>{inside}</span>
             : <Link to={centre(n, fy)} className={`${look} no-underline`} style={{ left: p.x, top: p.y - NODE / 2, width: COL, height: NODE }}>{inside}</Link>}</li>

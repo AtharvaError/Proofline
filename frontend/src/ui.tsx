@@ -81,8 +81,8 @@ export function Dialog({ title, sub, onClose, children, small }: { title: string
     <dialog ref={ref} aria-label={title} onClose={onClose} onClick={(e) => e.target === ref.current && ref.current?.close()}
       className={`m-auto rounded-2xl bg-white text-ink ${small ? 'max-h-[92dvh] w-[min(560px,96vw)]' : 'h-[92dvh] w-[min(1080px,96vw)]'}`}>
       <div className="flex h-full flex-col">
-        <header className="night flex items-start justify-between gap-4 px-5 py-3">
-          <div className="min-w-0"><h2 className="font-bold">{title}</h2>{sub && <p className="truncate text-sm text-white/80">{sub}</p>}</div>
+        <header className="band flex items-start justify-between gap-4 px-5 py-3">
+          <div className="min-w-0"><h2 className="font-bold">{title}</h2>{sub && <p className="truncate text-sm text-soft">{sub}</p>}</div>
           <button className="btn w-10 shrink-0 px-0" onClick={() => ref.current?.close()} aria-label="Close"><X size={18} aria-hidden /></button>
         </header>
         <div className="min-h-0 flex-1 overflow-auto">{children}</div>
@@ -107,13 +107,13 @@ export function WindowRuler({ x, big }: { x: Indicator; big?: boolean }) {
   return (
     <figure className="my-3">
       {days <= 31 ? <div role="img" aria-label={label} className="mark relative flex pb-2.5">{Array.from({ length: days }, (_, i) => (
-        <span key={i} className={`min-w-0 flex-1 ${big ? 'p-0.5 sm:p-1' : 'p-px sm:p-0.5'}`}><span className={`block rounded-[4px] ${big ? 'h-14 sm:h-24' : 'h-11'} ${i < x.value! ? `a-pop ${hit ? 'bg-flame' : 'bg-not'}` : 'border-2 border-dashed border-[#9ba1cf]'}`} style={{ animationDelay: `${i * 0.06}s` }} /></span>))}
+        <span key={i} className={`min-w-0 flex-1 ${big ? 'p-0.5 sm:p-1' : 'p-px sm:p-0.5'}`}><span className={`block rounded-[4px] ${big ? 'h-14 sm:h-24' : 'h-11'} ${i < x.value! ? `a-pop ${hit ? 'bg-flame' : 'bg-not'}` : 'border-2 border-dashed border-[#9db4c1]'}`} style={{ animationDelay: `${i * 0.06}s` }} /></span>))}
         {marks.map((m) => <i key={m.name} className="absolute bottom-0 top-[-6px] w-[3px]" style={{ left: `calc(${(100 * m.at) / days}% - 3px)`, background: m.dash ? `repeating-linear-gradient(${m.color} 0 5px, transparent 5px 9px)` : m.color }} />)}</div>
       : <svg viewBox="0 0 600 44" preserveAspectRatio="none" className="block h-11 w-full" role="img" aria-label={label}>
         <rect className="a-growx" x="0" y="10" width={px(x.value)} height="16" fill={hit ? 'var(--color-flame)' : 'var(--color-not)'} />
         <line x1="0" x2="600" y1="34" y2="34" stroke="var(--color-line)" />
         {Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => (
-          <line key={i} x1={px(i * step)} x2={px(i * step)} y1="34" y2={i % (step === 1 ? 7 : 5) ? 38 : 43} stroke="#8a97a8" vectorEffect="non-scaling-stroke" />
+          <line key={i} x1={px(i * step)} x2={px(i * step)} y1="34" y2={i % (step === 1 ? 7 : 5) ? 38 : 43} stroke="#738e9e" vectorEffect="non-scaling-stroke" />
         ))}
         {marks.map((m) => <line key={m.name} x1={px(m.at)} x2={px(m.at)} y1="2" y2="34" stroke={m.color} strokeWidth="2.5" strokeDasharray={m.dash} vectorEffect="non-scaling-stroke" />)}
       </svg>}
@@ -139,7 +139,7 @@ export function PriceRuler({ x }: { x: Indicator }) {
       <svg viewBox="0 0 600 44" preserveAspectRatio="none" className="block h-11 w-full" role="img" aria-label={`Award ${pct(x.value)} of the estimate. Usual range ${pct(low)} to ${pct(high)}.`}>
         <rect x={px(low)} y="4" width={px(high) - px(low)} height="28" fill="var(--color-unknown)" opacity="0.7" />
         <rect className="a-growx" x="0" y="12" width={px(x.value)} height="12" fill={color} />
-        <line x1="0" x2="600" y1="34" y2="34" stroke="#8a97a8" vectorEffect="non-scaling-stroke" />
+        <line x1="0" x2="600" y1="34" y2="34" stroke="#738e9e" vectorEffect="non-scaling-stroke" />
         <line x1={px(1)} x2={px(1)} y1="2" y2="42" stroke="var(--color-ink)" strokeWidth="2" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
         <line x1={px(x.value)} x2={px(x.value)} y1="0" y2="34" stroke={color} strokeWidth="5" vectorEffect="non-scaling-stroke" />
       </svg>

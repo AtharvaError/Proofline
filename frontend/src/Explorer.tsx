@@ -23,7 +23,7 @@ const orgs = (meta: Meta, state: string) => {
 /** The drawing for the first check that triggered, or for counts that disagree. */
 const Tile = ({ t }: { t: Tender }) => {
   const art = t.triggered?.[0] ?? (t.quality === 'CONFLICT' ? 'CONFLICT' : '')
-  return art ? <Art name={art} className="night h-14 w-20 shrink-0 rounded-lg p-1.5" /> : <span className="grid h-14 w-20 shrink-0 place-items-center rounded-lg bg-wash" aria-hidden><i className="mark size-3 rounded-full bg-unknown" /></span>
+  return art ? <Art name={art} className="border border-line bg-white h-14 w-20 shrink-0 rounded-lg p-1.5" /> : <span className="grid h-14 w-20 shrink-0 place-items-center rounded-lg bg-wash" aria-hidden><i className="mark size-3 rounded-full bg-unknown" /></span>
 }
 
 function Row({ t, here, to }: { t: Tender; here: boolean; to: string }) {

@@ -15,8 +15,8 @@ const ORDER = ['TRIGGERED', 'NOT_TRIGGERED', 'CANNOT_COMPUTE']
 export function EvidenceCard({ x, onReplay, onSave }: { x: Indicator; onReplay: () => void; onSave?: () => void }) {
   const done = x.state !== 'CANNOT_COMPUTE'
   return (
-    <article className="panel p-5" aria-label={x.name}><Show>
-      {(x.code === 'F1' || x.code === 'F7') && x.state === 'TRIGGERED' && <Art name={x.code} className="night float-right mb-2 ml-4 h-24 w-40 rounded-xl p-3 max-sm:hidden" />}
+    <article className="panel overflow-clip p-5" aria-label={x.name}><Show>
+      {(x.code === 'F1' || x.code === 'F7') && x.state === 'TRIGGERED' && <Art name={x.code} className="bg-wash float-right mb-2 ml-4 h-24 w-40 rounded-xl p-3 max-sm:hidden" />}
       <header className="flex items-start justify-between gap-3"><h3 className="text-xl font-bold">{x.name}</h3><span className={x.state === 'TRIGGERED' ? 'a-stamp shrink-0' : 'shrink-0'}><StateTag state={x.state} /></span></header>
       <WindowRuler x={done ? x : { ...x, value: null }} />
       <PriceRuler x={x} />
@@ -117,8 +117,8 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
   ]
   return (
     <div>
-      <header className="night px-4 py-6 sm:px-8">
-        <p className="text-sm text-white/80">{t.buyer}, {t.state}</p>
+      <header className="band px-4 py-6 sm:px-8">
+        <p className="text-sm text-soft">{t.buyer}, {t.state}</p>
         <h1 className="mt-1 text-2xl sm:text-3xl">{t.title}</h1>
         <p className="mt-1 text-sm font-semibold">{data.headline}</p>
         <KeyFacts d={data} />

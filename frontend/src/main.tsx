@@ -43,16 +43,16 @@ function Shell() {
   return (
     <div className="flex min-h-dvh flex-col" onPointerDownCapture={(e) => { document.documentElement.style.setProperty('--x', `${e.clientX}px`); document.documentElement.style.setProperty('--y', `${e.clientY}px`) }}>
       <a href="#main" className="btn absolute left-2 top-2 z-40 -translate-y-20 focus:translate-y-0">Skip to content</a>
-      <nav aria-label="Main" className="night z-30 flex items-center gap-x-1 max-lg:flex-wrap lg:sticky lg:top-0 lg:h-16 lg:px-4">
-        <Link to="/" className="flex items-center gap-2 px-3 py-3 font-head text-2xl font-bold !no-underline"><svg viewBox="0 0 28 28" width="26" height="26" aria-hidden className="mark"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" strokeWidth="3" /><path d="M19.5 19.5 L26 26" stroke="#ffb627" strokeWidth="4" strokeLinecap="round" /><circle cx="12" cy="12" r="3.5" fill="#ff5a40" /></svg>TenderLens</Link>
+      <nav aria-label="Main" className="z-30 flex border-b border-line bg-white items-center gap-x-1 max-lg:flex-wrap lg:sticky lg:top-0 lg:h-16 lg:px-4">
+        <Link to="/" className="flex items-center gap-2 px-3 py-3 font-head text-2xl font-bold !no-underline"><svg viewBox="0 0 28 28" width="26" height="26" aria-hidden className="mark"><circle cx="12" cy="12" r="10" fill="none" stroke="#12303f" strokeWidth="3" /><path d="M19.5 19.5 L26 26" stroke="#f0a72e" strokeWidth="4" strokeLinecap="round" /><circle cx="12" cy="12" r="3.5" fill="#e2563c" /></svg>TenderLens</Link>
         <ul className="flex min-w-0 flex-1 overflow-x-auto max-lg:order-last max-lg:basis-full max-lg:px-2 max-lg:pb-2 lg:justify-end">
           {NAV.map(([to, name]) => (
-            <li key={to}><NavLink to={to} end={to === '/'} className={({ isActive }) => `flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-sm !no-underline ${isActive ? '!text-night bg-white font-semibold' : 'hover:bg-white/15'}`}>{name}</NavLink></li>
+            <li key={to}><NavLink to={to} end={to === '/'} className={({ isActive }) => `flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-sm !no-underline ${isActive ? '!text-white bg-blue font-semibold' : '!text-ink hover:bg-wash'}`}>{name}</NavLink></li>
           ))}
         </ul>
-        <button className="ml-auto grid size-10 shrink-0 place-items-center rounded-full hover:bg-white/15 max-lg:mr-2" onClick={() => setMotion(!motion)} aria-label={motion ? 'Pause motion' : 'Play motion'} title={motion ? 'Pause motion' : 'Play motion'}>{motion ? <Pause size={17} aria-hidden /> : <Play size={17} aria-hidden />}</button>
+        <button className="ml-auto grid size-10 shrink-0 place-items-center rounded-full hover:bg-wash max-lg:mr-2" onClick={() => setMotion(!motion)} aria-label={motion ? 'Pause motion' : 'Play motion'} title={motion ? 'Pause motion' : 'Play motion'}>{motion ? <Pause size={17} aria-hidden /> : <Play size={17} aria-hidden />}</button>
       </nav>
-      <main id="main" tabIndex={-1} className="flex min-w-0 flex-1 flex-col bg-night">
+      <main id="main" tabIndex={-1} className="flex min-w-0 flex-1 flex-col bg-band">
         <p role="status" className="sr-only">{said}</p>
         <div key={area} className="enter flex-1 bg-page">
         {!!meta.data?.sample && <p className="bg-amberwash px-4 py-2 text-amber">This is a small test build with {meta.data.sample} records per source. Counts are not for the full data.</p>}
@@ -74,7 +74,7 @@ function Shell() {
         </Routes>
         </div>
       </main>
-      {area !== 'tenders' && <footer className="night px-4 py-6 text-sm text-white/80 print:hidden"><div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-10 gap-y-2 sm:px-2"><p>Real public records from Assam and Himachal Pradesh, 2012 to 2023. Risk indicators are not proof of corruption.</p><p>Not built yet: price comparison. The sources have no quantities or unit prices.</p></div></footer>}
+      {area !== 'tenders' && <footer className="band px-4 py-6 text-sm text-soft print:hidden"><div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-10 gap-y-2 sm:px-2"><p>Real public records from Assam and Himachal Pradesh, 2012 to 2023. Risk indicators are not proof of corruption.</p><p>Not built yet: price comparison. The sources have no quantities or unit prices.</p></div></footer>}
     </div>
   )
 }

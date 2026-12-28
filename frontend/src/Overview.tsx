@@ -14,7 +14,7 @@ function YearChart({ rows }: { rows: Data['window_by_year'] }) {
   return (
     <figure>
       <p className="sr-only">Column chart. The same figures are in the table below it.</p>
-      <div aria-hidden className="mark relative h-56 border-b border-[#8a97a8]">
+      <div aria-hidden className="mark relative h-56 border-b border-[#738e9e]">
         <div className="absolute right-0 border-t-2 border-ink" style={{ bottom: h(21), left: `${(100 * Math.max(0, rows.findIndex((r) => r.fy === '2021-2022'))) / rows.length}%` }}><span className="absolute right-0 bottom-0.5 whitespace-nowrap bg-white/90 px-1 text-sm font-medium">Rule minimum: 21 days</span></div>
         <div className="flex h-full items-end gap-1.5">{rows.map((r, i) => (
           <div key={r.fy} className="relative flex h-full flex-1 items-end justify-center" onMouseEnter={() => setOn(i)} onMouseLeave={() => setOn(null)}>
@@ -40,12 +40,12 @@ function Hero({ data }: { data: Data }) {
   const t = data.totals, r = data.indicators.find((x) => x.code === view)
   const groups = useMemo<Views>(() => ({ ...viewsOf(t.tenders, data.indicators),
     CONFLICT: [{ n: t.with_conflict, name: 'sources disagree', to: '/tenders?quality=CONFLICT', colour: 4 }, { n: t.tenders - t.with_conflict, name: 'no conflict found', to: '', colour: 3 }] }), [data, t])
-  const chip = (id: string, name: string) => <button key={id} aria-pressed={view === id} onClick={() => setView(id)} className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold ${view === id ? 'border-white bg-white text-night' : 'border-white/40 text-white hover:bg-white/15'}`}>{name}</button>
+  const chip = (id: string, name: string) => <button key={id} aria-pressed={view === id} onClick={() => setView(id)} className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold ${view === id ? 'border-blue bg-blue text-white' : 'border-line bg-white hover:border-blue'}`}>{name}</button>
   return (
-    <section className="night relative flex min-h-[calc(100dvh-7.5rem)] lg:min-h-[calc(100dvh-4rem)] flex-col overflow-hidden" aria-label="All tenders">
+    <section className="band relative flex min-h-[calc(100dvh-7.5rem)] lg:min-h-[calc(100dvh-4rem)] flex-col overflow-hidden" aria-label="All tenders">
       <div className="pointer-events-none relative z-10 px-4 pt-6 sm:px-8 lg:pt-8">
         <h1 className="kinetic text-4xl sm:text-6xl xl:text-7xl">{count(t.tenders)} public tenders.</h1>
-        <p role="status" className="mt-1 text-lg text-white/85">{view === 'all' ? `Each sheet stands for ${EACH} of them.` : view === 'CONFLICT' ? 'Two sources, two bid counts. We refuse to guess.' : r!.question}<span className="sr-only">{view !== 'all' && ` ${groups[view].map((g) => `${count(g.n)} ${g.name}`).join(', ')}.`}</span></p>
+        <p role="status" className="mt-1 text-lg text-soft">{view === 'all' ? `Each paper stands for ${EACH} of them.` : view === 'CONFLICT' ? 'Two sources, two bid counts. We refuse to guess.' : r!.question}<span className="sr-only">{view !== 'all' && ` ${groups[view].map((g) => `${count(g.n)} ${g.name}`).join(', ')}.`}</span></p>
         <div className="pointer-events-auto mt-4 flex gap-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1 sm:flex-wrap" role="group" aria-label="Sort the tenders by a check">{chip('all', 'All')}{data.indicators.map((x) => chip(x.code, x.name))}{chip('CONFLICT', 'Bid counts that disagree')}</div>
       </div>
       <Sheets view={view} views={groups} className="min-h-80 flex-1" />
@@ -84,8 +84,8 @@ export default function Overview() {
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[...data.indicators.map((r) => ({ id: r.code, name: r.name, text: r.question, n: r.counts.TRIGGERED, word: 'triggered', to: `/tenders?indicator=${r.code}&indicator_state=TRIGGERED${SORT[r.code] ?? ''}` })),
               { id: 'CONFLICT', name: 'Bid counts that disagree', text: 'Two sources, two numbers. We show both and do not guess.', n: t.with_conflict, word: 'not judged', to: '/tenders?quality=CONFLICT' }].map((c) => (
-              <li key={c.id} className="night overflow-hidden rounded-2xl"><Link to={c.to} className="group flex h-full flex-col !no-underline"><Art name={c.id} className="h-44 bg-white/6 p-5" />
-                <span className="flex flex-1 flex-col p-5"><span className="font-head text-xl font-semibold leading-tight">{c.name}</span><span className="mt-1 text-white/80">{c.text}</span>
+              <li key={c.id} className="panel overflow-hidden rounded-2xl"><Link to={c.to} className="group flex h-full flex-col !text-ink !no-underline"><Art name={c.id} className="h-44 bg-wash p-5" />
+                <span className="flex flex-1 flex-col p-5"><span className="font-head text-xl font-semibold leading-tight">{c.name}</span><span className="mt-1 text-soft">{c.text}</span>
                   <span className="mt-auto pt-3 font-head text-4xl font-bold group-hover:underline">{count(c.n)}<span className="ml-2 text-base font-medium">{c.word}</span></span></span></Link></li>))}
           </ul>
         </section>

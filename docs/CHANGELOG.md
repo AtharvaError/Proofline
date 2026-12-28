@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 (29 December 2026)
+- The dark indigo background is gone. Every page is now light: pale blue, white cards and dark petrol text.
+- One palette, one meaning for each colour: vermilion is triggered, sky blue is not triggered, grey is cannot compute, amber is data that disagrees. There is still no green "pass".
+- Tenders are drawn as real-looking papers, 200 to a paper, that are filed into a tray for each result.
+
 ## 1.2.0 (29 December 2026)
 - The bright turning circle of dots is gone from the Overview and Red Flags. It was hard on the eyes, and in a small window it became one solid shape. Tenders are now paper sheets in softer colours, 100 to a sheet and rounded up for each group. They lie still, and move only when a check is chosen.
 - `/api/dots` and the WebGL drawing are removed, because nothing uses them now.

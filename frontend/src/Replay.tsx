@@ -48,7 +48,7 @@ export default function ReplayDialog({ ocid, code, title, onClose, onRaw }: { oc
           <div className="grid flex-1 md:grid-cols-[17rem_1fr]">
             <ol className="flex overflow-x-auto border-line max-md:border-b md:block md:border-r md:py-3">{r.steps.map((s, i) => (
               <li key={s.key}><button onClick={() => setAt(i)} aria-current={i === at ? 'step' : undefined} className={`flex min-h-11 w-full items-center gap-3 whitespace-nowrap px-4 text-left ${i === at ? 'bg-wash font-semibold' : 'hover:bg-page'}`}>
-                <span className={`grid size-6 shrink-0 place-items-center rounded-full text-sm ${i <= at ? 'bg-blue text-white' : 'border border-[#8a97a8] text-soft'}`}>{i + 1}</span>{s.title}</button></li>
+                <span className={`grid size-6 shrink-0 place-items-center rounded-full text-sm ${i <= at ? 'bg-blue text-white' : 'border border-[#738e9e] text-soft'}`}>{i + 1}</span>{s.title}</button></li>
             ))}</ol>
             <div className="flex min-w-0 flex-col p-5">
               <div key={at} className="step flex-1"><h3 className="mb-3 text-3xl font-bold">{r.steps[at].title}</h3><Step r={r} k={r.steps[at].key} d={r.steps[at].data} onRaw={onRaw} /></div>

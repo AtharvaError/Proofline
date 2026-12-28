@@ -26,16 +26,16 @@ function Story({ rules }: { rules: RuleStats[] }) {
     return () => eye.disconnect()
   }, [])
   return (
-    <div className="night lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div className="sticky top-0 z-10 flex h-[42dvh] flex-col overflow-hidden bg-night max-lg:border-b max-lg:border-white/20 lg:top-16 lg:order-2 lg:h-[calc(100dvh-4rem)]">
-        <p className="relative z-10 px-4 pt-3 font-head text-lg font-semibold sm:px-6 lg:pt-6 lg:text-2xl">{view === 'all' ? `All ${count(views.all[0].n)} tenders, ${EACH} to a sheet` : rules.find((r) => r.code === view)!.name}</p>
+    <div className="bg-page lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="sticky top-0 z-10 flex h-[42dvh] flex-col overflow-hidden bg-band max-lg:border-b max-lg:border-line lg:top-16 lg:order-2 lg:h-[calc(100dvh-4rem)]">
+        <p className="relative z-10 px-4 pt-3 font-head text-lg font-semibold sm:px-6 lg:pt-6 lg:text-2xl">{view === 'all' ? `All ${count(views.all[0].n)} tenders, ${EACH} to a paper` : rules.find((r) => r.code === view)!.name}</p>
         <Sheets view={view} views={views} className="min-h-0 flex-1" />
       </div>
       <div ref={text} className="[&_a]:scroll-mt-[46dvh] [&_summary]:scroll-mt-[46dvh] lg:[&_a]:scroll-mt-20 lg:[&_summary]:scroll-mt-20 px-4 pb-[30dvh] sm:px-6">
-        <header data-view="all" className="flex min-h-[50dvh] flex-col items-start justify-center py-10 lg:min-h-[calc(100dvh-4rem)]"><h1 className="kinetic text-5xl sm:text-7xl">Red flags</h1><p className="mt-3 max-w-prose text-lg text-white/85">Three answers, no overall score, and never proof of corruption. Scroll to sort every tender by each check.</p><Link className="btn mt-5" to="/tenders?any_indicator=true">See all triggered tenders</Link></header>
+        <header data-view="all" className="flex min-h-[50dvh] flex-col items-start justify-center py-10 lg:min-h-[calc(100dvh-4rem)]"><h1 className="kinetic text-5xl sm:text-7xl">Red flags</h1><p className="mt-3 max-w-prose text-lg text-soft">Three answers, no overall score, and never proof of corruption. Scroll to sort every tender by each check.</p><Link className="btn mt-5" to="/tenders?any_indicator=true">See all triggered tenders</Link></header>
         {rules.map((r) => (
         <section key={r.code} data-view={r.code} className="flex min-h-[70dvh] flex-col justify-center py-8 lg:min-h-[95dvh]" aria-labelledby={r.code}><div className="panel overflow-hidden rounded-2xl">
-          <Art name={r.code} className="night h-48 bg-[#262b7a] p-7 lg:h-60" />
+          <Art name={r.code} className="h-48 bg-wash p-7 lg:h-60" />
           <Show className="min-w-0 p-5 sm:p-6">
           <h2 id={r.code} className="text-3xl font-bold">{r.name} <span className="font-normal text-soft">({r.code})</span></h2>
           <p className="mb-3 mt-1 text-lg">{r.question}</p>
