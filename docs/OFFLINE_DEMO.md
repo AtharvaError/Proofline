@@ -11,6 +11,8 @@ On the demo laptop, while it is online:
 5. **Turn Wi-Fi off, restart the laptop and do step 4 again.** This is the real test.
 6. Walk through [CASE_STUDIES.md](CASE_STUDIES.md) once.
 
+**Replacing an older package:** copy the new folder over and start it. It notices that the laptop has an older version and loads the new one. Saved cases stay.
+
 ## On the day
 1. Open Docker Desktop and wait until it says it is running.
 2. Double-click `start-demo.cmd`, or open <http://127.0.0.1:8766> if it is already running.

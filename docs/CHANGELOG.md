@@ -4,6 +4,9 @@
 **Added**
 - Compare up to four tenders from a case side by side, with a warning when they are not like for like.
 
+**Fixed**
+- The demo start script kept an older version if one was already on the laptop. It now loads the version in the package and keeps saved cases.
+
 No indicators changed.
 
 ## 0.6.1-dev, demo package (28 December 2026)
