@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+**Added**
+- GitHub runs the tests that need no data at every push.
+
+**Fixed**
+- The test suite stopped with an error on a computer without data. It now skips the tests it can't run.
+
 ## 0.7.0-dev, Phase 3 step 2 (28 December 2026)
 **Added**
 - Compare up to four tenders from a case side by side, with a warning when they are not like for like.

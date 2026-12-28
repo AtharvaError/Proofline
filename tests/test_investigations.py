@@ -6,9 +6,9 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 
 pytest.importorskip("fastapi")
+from tests.test_api import api, get  # noqa: E402  isort:skip  (first: it skips this file when the data is not built)
 from backend.app import brief, cases  # noqa: E402
 from backend.app.store import one, rows  # noqa: E402
-from tests.test_api import api, get  # noqa: E402
 
 ROAD, PLANT, LIFT = "ocds-f5kvwu-2022_PWD_26636_1", "ocds-f5kvwu-2021_UDD_21694_2", "ocds-kjhdrl-2019_PWD_30260_2"
 

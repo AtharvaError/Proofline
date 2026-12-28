@@ -61,6 +61,8 @@ npm.cmd --prefix frontend test
 
 The data and API tests need the full build. They skip themselves if there is no data.
 
+GitHub runs the tests that need no data at every push: the calculations, the name rules, the website tests and the website build. The others run only on a computer with the data, so run them before merging.
+
 ## Three-minute demo
 
 1. **Overview.** Five checks, with "cannot compute" shown as openly as "triggered".
