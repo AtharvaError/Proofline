@@ -9,3 +9,4 @@ data/
 *.duckdb
 .claude/
 demo-package/
+hindi-review*.xlsx

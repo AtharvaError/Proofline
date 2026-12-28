@@ -16,4 +16,17 @@ Longer texts are translated sentence by sentence, and "Name: value" keeps the va
 
 **Not checked by a person yet.** The Hindi was written by an AI. A fluent reader should go through `hi.json` before the event, and the RTI letter most of all.
 
-**To add or correct a line:** edit `hi.json`, then run `npm.cmd --prefix frontend run build`.
+## Have it checked by a fluent reader
+1. Make the sheet. It writes `hindi-review.xlsx` in the project folder, with every line in English and Hindi, the RTI letter first.
+   ```powershell
+   .\.venv\Scripts\python.exe scripts/hindi_sheet.py
+   ```
+2. Send the file. The first page tells the reader what to do. They type better Hindi in the yellow column.
+3. Bring the corrections back:
+   ```powershell
+   .\.venv\Scripts\python.exe scripts/hindi_sheet.py apply hindi-review.xlsx
+   ```
+   It changes nothing if a correction has lost one of the marks such as `{0#}`, and names the line. Key words and comments are listed for you to decide, because one word can sit in many sentences.
+4. Rebuild the website, run the tests, and make the demo package again.
+
+**To add or correct a single line:** edit `hi.json`, then run `npm.cmd --prefix frontend run build`.
