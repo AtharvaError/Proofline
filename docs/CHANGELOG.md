@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0 (29 December 2026)
+**The processed data must be rebuilt for this version** (`python -m pipeline.run`, about a minute), because the rules file changed.
+- New check F4, "One firm wins most": the winner has more than 40% of what the buyer awarded that year, with at least 10 awards and at least 2 wins. It flags 17 tenders. Provisional, because it depends on the name links.
+- Buyer concentration (HHI) under Suppliers: 12 of 39 Assam buyers are above 1,800, and 14 of 52 with Himachal. It describes buyers and flags no tender.
+- Review tiers. The Tender Explorer now opens with "Tenders to review first". Tier A has two or more independent flags, Tier B has one. The two checks on bidding time count once. The rules are in `config/review.yaml`.
+- English and Hindi. One dictionary, `frontend/src/hi.json`, covers the main screens, every check result, the questions, the word guide and the RTI letter. No translation service is used.
+- A bar shows each bidding time against the rule and against similar tenders. Words with a dotted line explain themselves when pressed.
+- Simpler pages: triggered checks first and the others behind a button, tabs on tenders and Data Quality, a diagram or table switch and one search box on the network, a shorter tender list, and a small badge in place of the provisional notice.
+
 ## 1.3.0 (29 December 2026)
 - The dark indigo background is gone. Every page is now light: pale blue, white cards and dark petrol text.
 - One palette, one meaning for each colour: vermilion is triggered, sky blue is not triggered, grey is cannot compute, amber is data that disagrees. There is still no green "pass".

@@ -20,7 +20,7 @@ Select a box to move it to the centre. Select a line, or "Show records" in the t
 
 ## What we chose not to draw
 - **Firms that bid on the same tenders.** A line between two firms looks like collusion, and shared bidding is normal in a small market.
-- **Shares of a buyer's spending, or concentration.** Those are F4 to F6. They wait until two people have checked the firm names.
+- **Shares of a buyer's spending, or concentration.** Those are on the Suppliers page, under "Buyer concentration".
 - **Value on the lines.** Many awards are unit rates and can't be added up.
 
 ## Why it is provisional

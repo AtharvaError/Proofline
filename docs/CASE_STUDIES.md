@@ -27,7 +27,7 @@ Assam's Public Works Roads Department asked for bids to rebuild damaged parts of
 4. **Press "Replay evidence" on the 21-day card.** Go to step 3, "Cleaning and repairs". The source says `2022-17-08`. There is no month 17, so it can only be 17 August. The repair is written down.
 5. **Go to step 6, "Calculation".** 22 Aug − 17 Aug − 1 = 4 clear days, and 4 is less than 21.
 6. **Open the green bar.** The result was just worked out again from the source record, and it matches.
-7. **Close it and find "Single bid".** It says "Cannot compute". The bid list has 1 bid, the bidder-count field says 5, and the central portal says 1. The tool shows all three and does not choose.
+7. **Close it, press "Show other checks" and find "Single bid".** It says "Can't compute". The bid list has 1 bid, the bidder-count field says 5, and the central portal says 1. The tool shows all three and does not choose.
 8. **Press "See source record".** The dates and the bidder-count field are marked, as they appear in the file.
 
 ### What to say
@@ -63,10 +63,10 @@ L1 means the lowest bidder.
 
 ### Step by step
 1. **Look at "Cancelled or re-tendered".** It is triggered. The note says the lowest rate was too high, and a second source, OCP 131, also lists the tender as "Retender".
-2. **Scroll to "Tenders with the same title".** It links the first and third calls. The source does not connect them. We matched the buyer and title, and the page says so.
+2. **Open the "Related" tab and see "Tenders with the same title".** It links the first and third calls. The source does not connect them. We matched the buyer and title, and the page says so.
 3. **Open the first call.** 56 clear days, and nobody bid.
-4. **Go back and open the third call.** No flag is triggered. It had 22 clear days, one more than the rule's minimum, and the award is inside the usual range of 75% to 115%.
-5. **Look at "Single bid" on the third call.** "Cannot compute" again: the bid list has 1 bid and the field says 3.
+4. **Go back and open the third call.** No flag is triggered. It had 22 clear days, one more than the rule's minimum, and the award is inside the usual range of 75% to 115%. The winner has 40.9% of what the department awarded that year, but from this one contract, so "One firm wins most" does not flag it.
+5. **Look at "Single bid" on the third call, under "Show other checks".** "Can't compute" again: the bid list has 1 bid and the field says 3.
 
 ### Another way to show it
 Save all three calls to one case, open the case and press "Compare tenders". Tick "Show only rows that differ" to see what changed between the calls.
@@ -99,7 +99,7 @@ Himachal Pradesh's PWD wanted a year of repair and maintenance for four KONE lif
 1. **Look at "Single bid".** It is triggered. The source and the central portal both record 1 bid.
 2. **Read the title and the winner.** The lifts are KONE make. The winner is KONE Elevator India Private Limited.
 3. **Look at the other cards.** Bidders had 16 clear days, more than the 14 of the middle similar tender. The award was 98% of the estimate. Neither is unusual.
-4. **Look at "Under 21 clear days to bid".** "Cannot compute, the rule does not apply." It is an Assam rule, and this is Himachal Pradesh.
+4. **Look at "Under 21 clear days to bid".** "Can't compute. This check does not apply here." It is an Assam rule, and this is Himachal Pradesh.
 5. **Replay "Single bid" and go to step 8, "What this does not tell you".** The first limit is that a single bid can be valid.
 
 ### What to say

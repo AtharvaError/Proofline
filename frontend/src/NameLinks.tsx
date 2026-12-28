@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { count, useApi, type Links } from './api'
 import { Failed, Loading, More, Wide } from './ui'
 
@@ -12,13 +12,11 @@ export default function NameLinks() {
   const [rule, setRule] = useState('')
   const [page, setPage] = useState(1)
   const { data, error, refetch } = useApi<Links>(`/api/links?${new URLSearchParams({ q, rule, page: String(page), size: '10' })}`, true)
-  const ready = !!data
-  useEffect(() => { if (ready && location.hash === '#names') document.getElementById('names')?.scrollIntoView() }, [ready])
   if (error) return <Failed error={error} retry={refetch} />
   if (!data) return <Loading what="the name links" />
   const a = data.accuracy
   return (
-    <More fold id="names" title="Different spellings of one name" open={location.hash === '#names'} note="Provisional">
+    <section className="panel p-5" id="names"><h2 className="mb-3">Different spellings of one name</h2>
       <ul className="grid gap-3 sm:grid-cols-2">{([['Firm names', data.firms.names, data.firms.suppliers, 'firms'], ['Buyer names', data.buyers.names, data.buyers.organisations, 'organisations']] as const).map(([name, from, to, unit]) => (
         <li key={name} className="rounded border border-line bg-page p-3"><span className="text-sm text-soft">{name}</span><span className="mt-0.5 flex items-center gap-2 font-head text-2xl font-semibold">{count(from)}<ArrowRight size={18} className="text-soft" aria-label="grouped into" />{count(to)} <span className="text-base font-medium">{unit}</span></span></li>))}</ul>
       <p className="mt-2 text-sm text-soft">Doubtful pairs stay separate. Individual contractors are never joined.</p>
@@ -48,6 +46,6 @@ export default function NameLinks() {
 
       <details className="mt-5"><summary className="text-blue">Show the {data.buyer_links.length} buyer names joined to another buyer</summary>
         <table className="table mt-2 w-full text-sm"><thead><tr><th scope="col">Name in the source</th><th scope="col">Grouped with</th></tr></thead><tbody>{data.buyer_links.map((b) => <tr key={b.state + b.name}><td>{b.name}</td><td>{b.org}</td></tr>)}</tbody></table></details>
-    </More>
+    </section>
   )
 }

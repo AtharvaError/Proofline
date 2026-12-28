@@ -2,7 +2,7 @@
 import hashlib
 import json
 
-from engine.indicators import CONFIG_SHA, PEER_STATS, RULES, evaluate, fingerprint
+from engine.indicators import CONFIG_SHA, PEER_STATS, RULES, evaluate, fingerprint, share_sql
 from pipeline.normalize import add_outside, normalize
 
 from .store import RUN, one, rows
@@ -36,7 +36,9 @@ def verify(ocid, code, saved):
     raw_ok = hashlib.sha256(rec_row["raw"].encode()).hexdigest() == rec_row["sha256"]
     rec = normalize(rec_row["source"], json.loads(rec_row["raw"]))
     peer = None
-    if saved["peer"]:
+    if code == "F4":
+        peer = one(f"select * exclude (ocid) from ({share_sql('win', 'tender')}) where ocid = ?", [ocid])
+    elif saved["peer"]:
         column, figures = PEER_STATS[code]
         g = one(f"select count(*) n, {figures} from tender where peer_group = ? and {column} is not null", [saved["peer"]["key"]])
         peer = {"key": saved["peer"]["key"], **(g if g["n"] else {"n": 0})}

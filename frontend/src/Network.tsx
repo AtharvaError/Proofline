@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router'
 import { count, day, money, useApi, type Meta, type Net, type NetEdge, type NetNode, type Page, type Supplier, type Tender } from './api'
 import { PageHead } from './art'
 import { Provisional } from './Suppliers'
-import { Failed, keepFocus, Loading, More, PageError, useTitle, Wide } from './ui'
+import { Failed, keepFocus, Loading, PageError, Switch, useTitle, Wide } from './ui'
 
 const COL = 250, GAP = 120, ROW = 62, NODE = 50
 const ICON = { buyer: Landmark, firm: Building2, tender: FileText, person: User }
@@ -68,24 +68,26 @@ function Behind({ e, names, fy, close }: { e: NetEdge; names: Map<string, string
   )
 }
 
+/** One box finds firms, buyers and tenders. */
 function Start({ meta }: { meta: Meta | undefined }) {
   const [params, setParams] = useSearchParams()
-  const q = params.get('q') ?? ''
-  const found = useApi<Page<Supplier>>(q ? `/api/suppliers?${new URLSearchParams({ q, won: 'true', size: '10' })}` : null)
-  const [, go] = useSearchParams()
-  const buyers = [...new Map(meta?.buyers.map((b) => [`${b.state}:${b.org}`, b])).values()].sort((a, b) => a.org.localeCompare(b.org))
+  const q = params.get('q') ?? '', words = q.toLowerCase().split(/\s+/).filter(Boolean)
+  const firms = useApi<Page<Supplier>>(q ? `/api/suppliers?${new URLSearchParams({ q, won: 'true', size: '6' })}` : null)
+  const tenders = useApi<Page<Tender>>(q ? `/api/tenders?${new URLSearchParams({ q, size: '6' })}` : null)
+  const buyers = q && meta ? [...new Map(meta.buyers.map((b) => [`${b.state}:${b.org}`, b])).values()].filter((b) => words.every((w) => b.org.toLowerCase().includes(w))).slice(0, 6) : []
+  const error = firms.error ?? tenders.error
+  const groups: [string, { to: string; name: string; note: string }[]][] = [
+    ['Buyers', buyers.map((b) => ({ to: `/network?${new URLSearchParams({ org: b.org, state: b.state })}`, name: b.org, note: b.state }))],
+    ['Firms', (firms.data?.items ?? []).map((s) => ({ to: `/network?firm=${s.supplier_id}`, name: s.name, note: `won ${count(s.wins)}` }))],
+    ['Tenders', (tenders.data?.items ?? []).map((t) => ({ to: `/network?tender=${encodeURIComponent(t.ocid)}`, name: t.title, note: t.tender_id }))],
+  ]
+  const found = groups.filter(([, items]) => items.length), ready = !q || (firms.data && tenders.data && meta)
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-2">
-      <section className="panel min-w-0 p-4 sm:p-5"><h2>Start from a firm</h2>
-        <form role="search" className="mt-3 flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); setParams({ q: String(new FormData(e.currentTarget).get('q')).trim() }) }}>
-          <label className="min-w-0 grow text-sm font-medium">Firm name, any spelling<input name="q" type="search" required maxLength={120} defaultValue={q} key={q} className="field mt-1 font-normal" /></label><button className="btn btn-main"><Search size={16} aria-hidden />Search</button></form>
-        {found.error ? <Failed error={found.error} retry={found.refetch} /> : q && (!found.data ? <Loading what="firms" /> : <><p role="status" className="mt-3 text-sm">{found.data.total === 0 ? 'No firm that won a tender matches. Individual contractors are not shown.' : `${count(found.data.total)} firm${found.data.total === 1 ? '' : 's'} with a win${found.data.total > 10 ? ', first 10 shown' : ''}`}</p>
-          <ul className="mt-1 divide-y divide-rule">{found.data.items.map((s) => <li key={s.supplier_id} className="py-1.5"><Link to={`/network?firm=${s.supplier_id}`}>{s.name}</Link> <span className="text-sm text-soft">won {count(s.wins)}</span></li>)}</ul></>)}</section>
-      <section className="panel min-w-0 p-4 sm:p-5"><h2>Start from a buyer</h2>
-        <form className="mt-3 flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); const b = buyers[+String(new FormData(e.currentTarget).get('buyer'))]; if (b) go({ org: b.org, state: b.state }) }}>
-          <label className="min-w-0 grow text-sm font-medium">Buyer<select name="buyer" className="field mt-1 font-normal">{meta?.states.map((s) => <optgroup key={s} label={s}>{buyers.map((b, i) => b.state === s && <option key={i} value={i}>{b.org}</option>)}</optgroup>)}</select></label><button className="btn btn-main" disabled={!meta}>Show</button></form>
-        <h2 className="mt-6">Start from a tender</h2><p className="mt-1">Open any tender in the <Link to="/tenders">Tender Explorer</Link> and choose “Show in network”.</p></section>
-    </div>
+    <section className="panel p-5 sm:p-7"><form role="search" className="mx-auto flex max-w-3xl items-end gap-2" onSubmit={(e) => { e.preventDefault(); setParams({ q: String(new FormData(e.currentTarget).get('q')).trim() }) }}>
+      <label className="min-w-0 grow font-medium">Find a firm, a buyer or a tender<input name="q" type="search" required maxLength={120} defaultValue={q} key={q} className="field mt-1.5 !min-h-12 !text-base font-normal" /></label><button className="btn btn-main !min-h-12"><Search size={16} aria-hidden />Search</button></form>
+      {error ? <Failed error={error} /> : !ready ? <Loading what="the results" /> : q && <div role="status" className="mt-6">{found.length ? <div className="grid gap-8 lg:grid-cols-3">{found.map(([name, items]) => <div key={name} className="min-w-0"><h2>{name}</h2><ul className="mt-1 divide-y divide-rule">{items.map((x) => <li key={x.to} className="py-2.5"><Link to={x.to} className="line-clamp-2">{x.name}</Link><span className="text-sm text-soft">{x.note}</span></li>)}</ul></div>)}</div>
+        : <p>Nothing matches. Try fewer words. Individual contractors can’t be searched by name.</p>}</div>}
+    </section>
   )
 }
 
@@ -94,7 +96,7 @@ export default function Network() {
   const meta = useApi<Meta>('/api/meta').data
   const query = new URLSearchParams([...params].filter(([k, v]) => ['firm', 'org', 'state', 'tender', 'fy'].includes(k) && v))
   const started = query.has('firm') || query.has('org') || query.has('tender')
-  const fy = query.get('fy') ?? ''
+  const fy = query.get('fy') ?? '', view = params.get('view') === 'table' ? 'table' : 'diagram'
   const { data: net, error, refetch, isPlaceholderData } = useApi<Net>(started ? `/api/network?${query}` : null, true) // the old picture stays until the new one is ready, so focus is not lost
   const [picked, setPicked] = useState<{ query: string; edge: NetEdge } | null>(null)
   const edge = picked?.query === query.toString() ? picked.edge : null // a new centre clears the choice
@@ -105,25 +107,33 @@ export default function Network() {
     if (now) before.current = now
   }, [now])
   useTitle(!started ? 'Relationship Network' : net && `Network: ${net.focus.label.slice(0, 80)}`)
-  const intro = <PageHead title="Relationship Network" art="network" sub="Who bought from whom. Every line opens its tenders. Winning often is not a sign of wrongdoing." />
+  const intro = <PageHead title="Relationship Network" art="network" sub="Who bought from whom. Winning often is not a sign of wrongdoing." />
   if (error) return <PageError title="Network not shown" error={error} retry={refetch}><Link to="/network">Choose another start</Link></PageError>
-  if (!started) return <>{intro}<div className="mx-auto max-w-6xl space-y-5 px-4 py-8 sm:px-6"><Provisional /><Start meta={meta} /></div></>
+  if (!started) return <>{intro}<div className="mx-auto max-w-6xl space-y-5 px-4 py-8 sm:px-6"><Start meta={meta} /></div></>
   if (!net) return <Loading what="the network" />
   const names = new Map(net.columns.flat().map((n) => [n.id, n.label]))
   const isTender = net.focus.kind === 'tender'
   const choose = (e: NetEdge) => { setPicked({ query: query.toString(), edge: e }); setTimeout(() => document.getElementById('behind')?.focus(), 60) }
+  const table = (
+    <Wide className="p-5"><table className="table mt-1 w-full"><thead><tr>{isTender ? <><th scope="col">Name</th><th scope="col">Role</th></> : <><th scope="col">Firm</th><th scope="col">Buyer</th><th scope="col" className="num">Tenders won</th></>}<th scope="col"><span className="sr-only">Records</span></th></tr></thead>
+          <tbody>{net.edges.map((e) => {
+            const who = isTender ? names.get(e.from === net.focus.id ? e.to : e.from)! : names.get(`firm:${e.firm}`)!
+            return <tr key={key(e)}><td>{who}</td>{isTender ? <td>{e.how}</td> : <><td>{e.org}<br /><span className="text-sm text-soft">{e.state}</span></td><td className="num">{count(e.n)}</td></>}
+              <td className="text-right"><button className="btn" aria-label={`Show records: ${who}${e.org ? `, ${e.org}` : ''}`} onClick={() => choose(e)}>Show records</button></td></tr>
+          })}</tbody></table></Wide>
+  )
   const thing = net.focus.kind === 'buyer' ? 'firm' : 'buyer'
   return (
     <>{intro}
     <div className="mx-auto max-w-6xl space-y-5 px-4 py-8 sm:px-6">
-      <Provisional />
       <section className={`panel overflow-hidden ${isPlaceholderData ? 'opacity-60' : ''}`} aria-labelledby="centre">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line p-4">
-          <div className="min-w-0"><p className="text-sm text-soft">{KIND[net.focus.kind]} at the centre</p><h2 id="centre" tabIndex={-1} className="scroll-mt-8">{net.focus.label}</h2><p className="mt-1 flex flex-wrap gap-x-4 text-sm"><Link className="hit" to={pageOf(net.focus)}>{net.focus.kind === 'firm' ? 'Open the firm’s page' : net.focus.kind === 'buyer' ? 'Open its tenders' : 'Open the tender'}</Link><Link className="hit" to="/network">Choose another start</Link></p></div>
-          {!isTender && <label className="text-sm font-medium">Financial year<select className="field mt-1 font-normal" value={fy} onChange={(e) => setParams((p) => { e.target.value ? p.set('fy', e.target.value) : p.delete('fy'); return p }, { replace: true })}><option value="">All</option>{meta?.years.map((y) => <option key={y}>{y}</option>)}</select></label>}
+          <div className="min-w-0"><p className="text-sm text-soft">{KIND[net.focus.kind]} at the centre</p><h2 id="centre" tabIndex={-1} className="scroll-mt-8">{net.focus.label}</h2><Provisional /><p className="mt-1 flex flex-wrap gap-x-4 text-sm"><Link className="hit" to={pageOf(net.focus)}>{net.focus.kind === 'firm' ? 'Open the firm’s page' : net.focus.kind === 'buyer' ? 'Open its tenders' : 'Open the tender'}</Link><Link className="hit" to="/network">Choose another start</Link></p></div>
+          <div className="flex flex-wrap items-end gap-3">{net.edges.length > 0 && <Switch label="View" at={view} go={(v) => setParams((p) => { v === 'table' ? p.set('view', v) : p.delete('view'); return p }, { replace: true })} items={[['diagram', 'Diagram'], ['table', 'Table']]} />}
+          {!isTender && <label className="text-sm font-medium">Financial year<select className="field mt-1 font-normal" value={fy} onChange={(e) => setParams((p) => { e.target.value ? p.set('fy', e.target.value) : p.delete('fy'); return p }, { replace: true })}><option value="">All</option>{meta?.years.map((y) => <option key={y} value={y}>{y}</option>)}</select></label>}</div>
         </div>
         {net.edges.length === 0 ? <p className="p-4">{net.note ?? `No wins by firms are recorded here${fy ? ` for ${fy}` : ''}.`}</p> : <>
-          <Diagram net={net} fy={fy} chosen={edge ? key(edge) : ''} choose={choose} />
+          {view === 'diagram' ? <Diagram net={net} fy={fy} chosen={edge ? key(edge) : ''} choose={choose} /> : table}
           <div className="space-y-1 border-t border-line p-4 text-sm text-soft">
             <p>{isTender ? 'Solid line: won. Dashed line: bid, or asked for bids.' : 'Numbers are tenders won. Moving dots run from the buyer to the winner.'} Select a box to centre it, or a line to see its tenders.</p>
             {!isTender && <p>{net.shown < net.of ? `Showing the ${net.shown} ${thing}s with the most tenders, of ${count(net.of)}.` : `Showing all ${count(net.of)} ${thing}${net.of === 1 ? '' : 's'}.`} The last column shows up to 3 more for each.</p>}
@@ -132,13 +142,6 @@ export default function Network() {
           </div></>}
       </section>
       {edge && <Behind key={key(edge)} e={edge} names={names} fy={fy} close={() => { setPicked(null); keepFocus() }} />}
-      {net.edges.length > 0 && <More fold title="The same links as a table" note={`${net.edges.length} links`}>
-        <Wide><table className="table mt-1 w-full"><thead><tr>{isTender ? <><th scope="col">Name</th><th scope="col">Role</th></> : <><th scope="col">Firm</th><th scope="col">Buyer</th><th scope="col" className="num">Tenders won</th></>}<th scope="col"><span className="sr-only">Records</span></th></tr></thead>
-          <tbody>{net.edges.map((e) => {
-            const who = isTender ? names.get(e.from === net.focus.id ? e.to : e.from)! : names.get(`firm:${e.firm}`)!
-            return <tr key={key(e)}><td>{who}</td>{isTender ? <td>{e.how}</td> : <><td>{e.org}<br /><span className="text-sm text-soft">{e.state}</span></td><td className="num">{count(e.n)}</td></>}
-              <td className="text-right"><button className="btn" aria-label={`Show records: ${who}${e.org ? `, ${e.org}` : ''}`} onClick={() => choose(e)}>Show records</button></td></tr>
-          })}</tbody></table></Wide></More>}
     </div></>
   )
 }

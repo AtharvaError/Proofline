@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useApi, type CaseRow, type Rti } from './api'
 import { PageHead } from './art'
+import { tr } from './lang'
 import { Failed, Loading, More, Out, PageError, useTitle } from './ui'
 
 export default function RtiHome() {
@@ -10,7 +11,7 @@ export default function RtiHome() {
   const { data, error, refetch } = useApi<CaseRow[]>('/api/cases')
   const ready = data?.filter((c) => c.tenders > 0)
   return (
-    <><PageHead title="RTI Briefs" art="rti" sub="Draft requests under the Right to Information Act, 2005 for the tenders in a case. You review them, fill in your details and send them yourself." />
+    <><PageHead title="RTI Briefs" art="rti" sub="Draft requests under the Right to Information Act, 2005, which you check and send yourself." />
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <section className="panel p-4 sm:p-5"><h2>Choose a case</h2>
         {error ? <Failed error={error} retry={refetch} /> : !ready ? <Loading what="your cases" /> : ready.length ? <ul className="mt-2 divide-y divide-rule">{ready.map((c) => <li key={c.id} className="py-2"><Link to={`/rti/${c.id}`}>{c.title}</Link> <span className="text-sm text-soft">{c.tenders} draft{c.tenders === 1 ? '' : 's'}</span></li>)}</ul>
@@ -23,11 +24,14 @@ export default function RtiHome() {
   )
 }
 
+/** The whole letter, line by line, in the chosen language. */
+const both = (letter: string) => letter.split('\n').map((l) => { const m = /^(\d+\. )(.*)$/.exec(l); return m ? m[1] + tr(m[2]) : tr(l) }).join('\n')
+
 function Draft({ d }: { d: Rti['drafts'][number] }) {
   const [off, setOff] = useState<number[]>([])
   const [said, setSaid] = useState('')
   const chosen = d.records.filter((_, i) => !off.includes(i))
-  const text = `${d.before}\n${chosen.map((r, i) => `${i + 1}. ${r.text}`).join('\n')}\n\n${d.after}\n`
+  const text = both(`${d.before}\n${chosen.map((r, i) => `${i + 1}. ${r.text}`).join('\n')}\n\n${d.after}\n`)
   const download = () => {
     const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
     Object.assign(document.createElement('a'), { href: url, download: `RTI ${d.ocid}.txt` }).click()

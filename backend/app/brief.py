@@ -16,7 +16,7 @@ from .store import RUN, one, rows
 RTI = yaml.safe_load((Path(__file__).parents[2] / "config" / "rti.yaml").read_text(encoding="utf-8"))
 PATHS = {"assam": {**ASSAM, "title": "tender[0].title", "tender_id": "tender[0].id", "buyer": "buyer[0].name", "supplier": "awards[].suppliers[0].name"},
          "hp": {**HP, "title": "tender/title", "tender_id": "tender/id", "buyer": "buyer/name", "supplier": "awards/0/suppliers/0/name"}}
-STATISTICS = ("F2b", "F3")  # compared with similar tenders. The others check a rule or a recorded event
+STATISTICS = ("F2b", "F3", "F4")  # compared with similar tenders. The others check a rule or a recorded event
 NOTICE = "Risk indicators are not proof of corruption. A check that is not triggered does not clear a tender."
 
 
@@ -27,6 +27,11 @@ def tender_of(ocid):
 
 def key_of(x):
     return f"{x['code']}:{x['reason'] if x['state'] == 'CANNOT_COMPUTE' else x['state']}"
+
+
+def question_to_ask(x):
+    """A neutral question for the department. It goes on the evidence card and in the brief, never in an RTI request."""
+    return RTI["requests"].get(key_of(x), {}).get("question")
 
 
 def section(ocid, notes):

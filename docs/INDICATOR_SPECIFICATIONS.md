@@ -39,6 +39,34 @@ Each result is `TRIGGERED`, `NOT_TRIGGERED` or `CANNOT_COMPUTE`. The last always
 
 **Not a price check.** F3 compares a price with the buyer's own estimate. It can't say whether either was fair.
 
+## F4 One firm wins most
+| | |
+|---|---|
+| Rule | The winner has more than 40% of the value this buyer awarded in the financial year |
+| Needs | At least 10 usable awards by the buyer that year, and at least 2 by the firm |
+| Source | OCP R050, high market share. The 40%, 10 and 2 are our choices |
+| Triggered | 17 |
+| Not triggered | 8,024 |
+| Cannot compute | 39,419, nearly all because no award is recorded |
+
+**Why two wins.** Without that rule 30 tenders would be flagged, and 13 of them rest on one large contract. One contract is not a pattern. The share is still shown.
+
+**Provisional.** It depends on which spellings are one firm and which offices are one buyer. No person has checked those groups yet, and every F4 card says so.
+
+## Buyer concentration (HHI)
+The squared percentage shares of a buyer's firms, added up, for buyers with at least 10 usable awards and all years together. Above 1,800 is high, 1,000 to 1,800 is moderate. It is not a check and flags no tender.
+
+| | Buyers | High | Moderate | Low |
+|---|---|---|---|---|
+| Assam | 39 | 12 | 8 | 19 |
+| Assam and Himachal Pradesh | 52 | 14 | 12 | 26 |
+
+**The idea submission said 13 of 38.** That was worked out before firm spellings were joined and before unusable values were left out. Use 12 of 39 now.
+
+## Review tiers
+Fixed rules in `config/review.yaml`, with no score. Tier A: two or more independent flags (2,081 tenders). Tier B: one (9,893). No flag: 31,556. No check possible: 3,930.
+F2a and F2b count once. Most of Tier A is a short bidding time together with a cancellation, and both are common, so tenders with rarer flags come first. The first 54 have two rare ones.
+
 ## F7 Cancelled or re-tendered
 | | |
 |---|---|
@@ -68,8 +96,6 @@ F2a and F2b use the same dates, so a tender that triggers both has one unusual f
 ## Not built, and what each waits for
 | Code | Check | Waits for |
 |---|---|---|
-| F4 | One supplier's share of a buyer's awards | Name pairs labelled by two people |
-| F5 | Market concentration (HHI) | The same labels, and a defensible market definition |
 | F6 | Repeat winner | Name pairs labelled by two people |
 | Price | Unit price against similar items | GeM sample with quantity and unit |
 

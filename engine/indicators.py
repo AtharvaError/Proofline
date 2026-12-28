@@ -31,6 +31,24 @@ PEER_STATS = {
 }
 
 
+def win_sql(award, tender, name):
+    """One row per supplier and tender. `counted` is the part of the award value that can be added up: an award far apart from the
+    estimate is probably a unit rate or a slip. `materialized` matters: without it DuckDB pairs every tender with every name in the state."""
+    limit = RULES["F3"]["scale_limit"]
+    return f"""with x as materialized (select a.name_raw, a.value, t.ocid, t.source, t.estimate from {award} a join {tender} t using (ocid))
+        select *, case when estimate is null or value / estimate between {1 / limit} and {limit} then value end counted from (
+        select n.supplier_id, x.ocid, sum(x.value) as value, any_value(x.estimate) estimate from x join {name} n using (name_raw, source) group by all)"""
+
+
+def share_sql(win, tender):
+    """For each tender with a winner: what the buyer awarded that year and how much of it went to this winner. Decimals keep the sums exact."""
+    money = "cast(w.counted as decimal(18, 2))"
+    return f"""with w as materialized (select t.state, t.org, t.fy, w.supplier_id, count({money}) k, sum({money}) v from {win} w join {tender} t using (ocid) where t.fy is not null group by all),
+        g as (select state, org, fy, sum(k)::bigint n, sum(v) total from w group by all)
+        select t.ocid, concat_ws(' | ', t.state, t.org, t.fy) as key, g.n, coalesce(g.total, 0)::double total, w.k::bigint wins, coalesce(w.v, 0)::double won, t.supplier
+        from {tender} t join g using (state, org, fy) join w using (state, org, fy, supplier_id)"""
+
+
 def price_ratio(award, estimate, awards):
     """Award / estimate, or None when there is not exactly one award or the two are not on the same scale."""
     if awards != 1 or not award or not estimate:
@@ -192,6 +210,31 @@ def price_gap(facts, peer=None):
                   calculation=f"{rupees(award)} ÷ {rupees(estimate)} = {ratio:.4f}; {ratio:.4f} {sign} {limit:.4f} is {'true' if hit else 'false'}")
 
 
+def firm_share(facts, peer=None):
+    """F4. `peer` is {key, n, total, wins, won, supplier}, or None. The names come from the provisional name links."""
+    rule, used = RULES["F4"], [facts[k] for k in ("award", "estimate", "published")]
+    award, estimate, listed = facts["award"]["value"], facts["estimate"]["value"], facts["award"]["raw"]
+    if isinstance(listed, list) and len(listed) > 1:
+        return result("F4", UNKNOWN, f"This tender has {len(listed)} awards, so it has no single winner to check.", used, reason=NOT_APPLICABLE)
+    if award is None:
+        unusable = listed not in (None, "")
+        why = f"Award value is {'not usable' if unusable else 'missing'}"
+        return result("F4", UNKNOWN, why + ".", used, reason=INVALID if unusable else MISSING, problems=[why])
+    if estimate and price_ratio(award, estimate, 1) is None:
+        why = f"The award ({rupees(award)}) and the estimate ({rupees(estimate)}) are more than {RULES['F3']['scale_limit']} times apart"
+        return result("F4", UNKNOWN, f"{why}. One of them is probably a unit rate, a percentage or a placeholder and not a total.", used, reason=INVALID, problems=[why])
+    if not peer:
+        return result("F4", UNKNOWN, "The winner or the financial year is missing.", used, reason=MISSING, problems=["Winner or financial year is missing"])
+    if peer["n"] < rule["min_awards"]:
+        return result("F4", UNKNOWN, f"This buyer has only {plural(peer['n'], 'usable award')} that year. At least {rule['min_awards']} are needed for a fair share.", used, reason=FEW_PEERS, peer=peer)
+    share, limit = peer["won"] / peer["total"], rule["threshold"]
+    over, many = share > limit, peer["wins"] >= rule["min_wins"]
+    hit = over and many
+    one_only = " That is one large contract, not a pattern, so it is not flagged." if over and not many else ""
+    return result("F4", HIT if hit else MISS, f"{peer['supplier']} won {rupees(peer['won'])} of the {rupees(peer['total'])} this buyer awarded that year: {share:.1%}, in {peer['wins']} of {peer['n']} awards.{one_only}",
+                  used, value=share, threshold=limit, peer=peer, calculation=f"{rupees(peer['won'])} ÷ {rupees(peer['total'])} = {share:.1%}; {share:.1%} > {limit:.0%} is {'true' if over else 'false'}" + (f"; {peer['wins']} ≥ {rule['min_wins']} awards is {'true' if many else 'false'}" if over else ""))
+
+
 CANCELLED, RETENDERED, EITHER = "cancelled", "re-tendered", "cancelled or re-tendered"
 STAGES = {"Cancelled": CANCELLED, "Retender": RETENDERED}  # OCP 131's words
 
@@ -219,7 +262,7 @@ def cancelled(facts, peer=None):
                   calculation="no change recorded: cancelled or re-tendered is false")
 
 
-ENGINE = {"F1": single_bid, "F2a": rule_window, "F2b": peer_window, "F3": price_gap, "F7": cancelled}
+ENGINE = {"F1": single_bid, "F2a": rule_window, "F2b": peer_window, "F3": price_gap, "F4": firm_share, "F7": cancelled}
 assert list(ENGINE) == list(RULES), "config/indicators.yaml and ENGINE must list the same indicators"
 
 

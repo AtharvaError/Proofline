@@ -3,12 +3,13 @@ import { useEffect } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { CAUTION, count, day, money, SOURCE, useApi, type Page, type Supplier, type SupplierDetail } from './api'
 import { PageHead } from './art'
-import { Failed, Loading, PageError, useTitle, Wide } from './ui'
+import Concentration from './Concentration'
+import { Failed, Loading, PageError, Tabs, useTitle, Wide } from './ui'
 
-/** Shown on every supplier screen until two people have checked the name pairs. */
+/** Next to everything that rests on the name links, until two people have checked the pairs. */
 export const Provisional = () => (
-  <p className="flex gap-2.5 rounded-xl border border-amber/40 bg-amberwash px-3 py-2 text-sm"><Info size={18} className="mt-0.5 shrink-0 text-amber" aria-hidden />
-    <span className="max-w-prose"><b>Provisional.</b> Names are grouped by rules that no person has checked yet. <Link to="/data-quality#names">How names are linked</Link></span></p>
+  <details className="group/p noprint inline-block align-middle font-sans text-sm font-normal"><summary className="ml-2 inline-flex list-none items-center gap-1 rounded-full bg-amberwash px-2.5 font-medium text-amber [&::-webkit-details-marker]:hidden"><Info size={14} aria-hidden />Provisional</summary>
+    <p className="mt-2 max-w-prose rounded-lg bg-amberwash px-3 py-2 text-ink">Names are grouped by rules that no person has checked yet. <Link to="/data-quality?tab=names">How names are linked</Link></p></details>
 )
 /** Length compared with the longest in the same table. */
 const Bar = ({ n, most }: { n: number; most: number }) => <span aria-hidden className="mark ml-auto mt-1 block h-2 w-28 rounded-full bg-rule"><span className="a-growx block h-full rounded-full bg-not" style={{ width: `${(100 * n) / Math.max(1, most)}%` }} /></span>
@@ -26,12 +27,13 @@ export default function Suppliers() {
   const query = new URLSearchParams([...params].filter(([k, v]) => ['q', 'state', 'won', 'spelled', 'sort', 'page'].includes(k) && v))
   const { data, error, refetch, isPlaceholderData } = useApi<Page<Supplier>>(`/api/suppliers?${query}`, true)
   const most = Math.max(1, ...(data?.items.map((s) => s.wins) ?? []))
+  const tab = at('tab') === 'buyers' ? 'buyers' : 'firms'
   const page = +(at('page') || 1), pages = Math.max(1, Math.ceil((data?.total ?? 0) / 25))
   return (
-    <><PageHead title="Suppliers" art="suppliers" sub="Winning often is not a sign of wrongdoing. Individual contractors are not listed." />
+    <><PageHead title="Suppliers" art="suppliers" sub="Winning often is not a sign of wrongdoing." />
     <div className="mx-auto max-w-6xl space-y-5 px-4 py-8 sm:px-6">
-      <Provisional />
-      <section className="panel p-4 sm:p-5" aria-label="Firms">
+      <Tabs label="Suppliers" at={tab} go={(id) => setParams(id === 'firms' ? {} : { tab: id })} tabs={[['firms', 'Firms'], ['buyers', 'Buyer concentration']]}>
+      {tab === 'buyers' ? <><p className="mb-4"><Provisional /></p><Concentration state={at('state')} setState={(v) => set({ state: v })} /></> : <section className="panel p-4 sm:p-6" aria-label="Firms"><p className="mb-4"><Provisional /></p>
         <form role="search" className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); set({ q: String(new FormData(e.currentTarget).get('q')).trim() }) }}>
           <label className="min-w-0 grow text-sm font-medium sm:max-w-sm">Firm name, any spelling<input key={at('q')} name="q" type="search" maxLength={120} defaultValue={at('q')} className="field mt-1 font-normal" /></label>
           <button className="btn btn-main"><Search size={16} aria-hidden />Search</button>
@@ -50,7 +52,7 @@ export default function Suppliers() {
           <p className="mt-3 max-w-prose text-sm text-soft">* Some awards are left out of the total, because the value is missing or is more than 10 times apart from the estimate. Those are often unit rates. Bid lists exist only for Assam, and only for 9,994 tenders.</p>
           <div className="mt-3 flex items-center gap-3 text-sm"><button className="btn" disabled={page <= 1} onClick={() => set({ page: String(page - 1) })}><ChevronLeft size={16} aria-hidden />Previous</button><span role="status">Page {count(page)} of {count(pages)}</span><button className="btn" disabled={page >= pages} onClick={() => set({ page: String(page + 1) })}>Next<ChevronRight size={16} aria-hidden /></button></div>
         </>}
-      </section>
+      </section>}</Tabs>
     </div></>
   )
 }

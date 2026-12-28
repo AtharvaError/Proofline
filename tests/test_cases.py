@@ -57,7 +57,7 @@ def test_pitch_figures():
     from pathlib import Path
     o = get("/api/overview")
     counts = {r["code"]: r["counts"] for r in get("/api/indicators")}
-    assert o["totals"]["tenders"] == 47460 and len(counts) == 5 and counts["F3"]["TRIGGERED"] == 327
+    assert o["totals"]["tenders"] == 47460 and len(counts) == 6 and counts["F3"]["TRIGGERED"] == 327
     assert round(100 * counts["F1"]["CANNOT_COMPUTE"] / 47460) == 81
     assert get("/api/tenders", state="Assam", quality="CONFLICT", size=1)["total"] == 5592
     names = json.loads((Path(__file__).parents[1] / "labels" / "accuracy.json").read_text(encoding="utf-8"))["companies"]

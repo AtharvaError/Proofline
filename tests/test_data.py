@@ -147,7 +147,7 @@ def test_no_date_contradicts_the_day_first_reading():
 def test_only_three_states_and_unknowns_give_a_reason():
     assert {r["state"] for r in rows("select distinct state from indicator")} <= {"TRIGGERED", "NOT_TRIGGERED", "CANNOT_COMPUTE"}
     assert one("select count(*) n from indicator where (state = 'CANNOT_COMPUTE') <> (reason is not null)")["n"] == 0
-    assert one("select count(*) n from (select ocid from indicator group by 1 having count(*) <> 5)")["n"] == 0
+    assert one("select count(*) n from (select ocid from indicator group by 1 having count(*) <> 6)")["n"] == 0
 
 
 def test_name_groups_follow_the_link_trace():
@@ -168,3 +168,69 @@ def test_labels_support_the_merges():
         for r in csv.DictReader(f):
             labels = {r[c].strip().lower() for c in ("draft_ai", "person_1", "person_2")}
             assert "different" not in labels or group[r["name_a"], r["state_a"]] != group[r["name_b"], r["state_b"]], r["pair"]
+
+
+def _wins():
+    """Usable award value for each tender and winner, with plain loops instead of the SQL the app uses."""
+    from collections import defaultdict
+    who = {(r["name_raw"], r["source"]): r["supplier_id"] for r in rows("select name_raw, source, supplier_id from name")}
+    t = {r["ocid"]: r for r in rows("select ocid, source, state, org, fy, estimate, supplier_id, award_count from tender")}
+    got = defaultdict(float)
+    for a in rows("select ocid, name_raw, value from award where value is not null"):
+        if (a["name_raw"], t[a["ocid"]]["source"]) in who:
+            got[a["ocid"], who[a["name_raw"], t[a["ocid"]]["source"]]] += a["value"]
+    return t, {k: v for k, v in got.items() if not t[k[0]]["estimate"] or 0.1 <= v / t[k[0]]["estimate"] <= 10}
+
+
+def test_every_firm_share_matches_a_separate_calculation():
+    from collections import defaultdict
+    t, wins = _wins()
+    total, won, n, times = defaultdict(float), defaultdict(float), defaultdict(int), defaultdict(int)
+    for (ocid, firm), v in wins.items():
+        g = (t[ocid]["state"], t[ocid]["org"], t[ocid]["fy"])
+        total[g] += v
+        won[g, firm] += v
+        times[g, firm] += 1
+        n[g] += 1
+    wrong, hits = [], 0
+    for r in rows("select ocid, state, value from indicator where code = 'F4'"):
+        x = t[r["ocid"]]
+        g = (x["state"], x["org"], x["fy"])
+        ok = x["fy"] and x["award_count"] == 1 and (r["ocid"], x["supplier_id"]) in wins and n[g] >= 10
+        share = won[g, x["supplier_id"]] / total[g] if ok else None
+        want = "CANNOT_COMPUTE" if not ok else "TRIGGERED" if share > 0.4 and times[g, x["supplier_id"]] >= 2 else "NOT_TRIGGERED"
+        hits += want == "TRIGGERED"
+        if r["state"] != want or (ok and abs(r["value"] - share) > 1e-6):
+            wrong.append((r, want, share))
+    assert not wrong and hits == 17, f"{len(wrong)} differ, e.g. {wrong[:3]}"
+
+
+def test_buyer_concentration_matches_a_separate_calculation():
+    from collections import defaultdict
+    from backend.app.main import concentration
+    t, wins = _wins()
+    by = defaultdict(lambda: defaultdict(float))
+    n = defaultdict(int)
+    for (ocid, firm), v in wins.items():
+        g = (t[ocid]["state"], t[ocid]["org"])
+        by[g][firm] += v
+        n[g] += 1
+    want = {g: sum((100 * v / sum(f.values())) ** 2 for v in f.values()) for g, f in by.items() if n[g] >= 10}
+    got = {(b["state"], b["org"]): b for b in concentration()["buyers"]}
+    assert got.keys() == want.keys() and all(abs(got[g]["hhi"] - want[g]) < 0.01 for g in want)
+    assert all(b["band"] == ("HIGH" if b["hhi"] > 1800 else "MODERATE" if b["hhi"] >= 1000 else "LOW") for b in got.values())
+    assam = [b["band"] for b in got.values() if b["state"] == "Assam"]
+    assert (len(assam), assam.count("HIGH"), len(got), sum(b["band"] == "HIGH" for b in got.values())) == (39, 12, 52, 14)  # quoted in docs/PITCH.md
+
+
+def test_review_tiers_follow_the_written_rule():
+    """Two flags on bidding time count once. No tender gets a tier from a check that could not be done."""
+    from collections import defaultdict
+    states = defaultdict(dict)
+    for r in rows("select ocid, code, state from indicator"):
+        states[r["ocid"]][r["code"]] = r["state"]
+    for r in rows("select ocid, tier, flags from review"):
+        s = states[r["ocid"]]
+        flags = len({"time" if c in ("F2a", "F2b") else c for c, x in s.items() if x == "TRIGGERED"})
+        want = "A" if flags >= 2 else "B" if flags else "UNKNOWN" if set(s.values()) == {"CANNOT_COMPUTE"} else "NONE"
+        assert (r["tier"], r["flags"]) == (want, flags), r

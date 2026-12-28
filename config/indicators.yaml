@@ -79,6 +79,27 @@ F3:
     - Only tenders with exactly one award are checked. With several awards, the estimate may cover all of them or only one.
     - If the two values are more than 10 times apart, one is probably a unit rate, a percentage, an amount in lakh or a placeholder. Nothing is computed, so a real gap that large would be missed. The limit of 10 is our choice.
     - Similar means same state, method, value band and financial year. Work type is not matched.
+F4:
+  version: "1.0"
+  name: One firm wins most
+  question: Did the winner take a large share of what this buyer awarded that year?
+  why: When one firm wins most of a buyer's money, other firms may have been shut out. It can also mean few firms do this work.
+  formula: share = value won by this firm from this buyer in the year / value of all awards by this buyer in the year; flagged when share > 40% and the firm won at least 2 awards
+  threshold: 0.4
+  min_awards: 10
+  min_wins: 2
+  unit: of the buyer's award value
+  required_fields: [Award value, Winner, Buyer, Financial year]
+  rule: OCP Red Flags guide (2024), indicator R050, high market share
+  rule_url: https://www.open-contracting.org/wp-content/uploads/2024/12/OCP2024-RedFlagProcurement-1.pdf
+  rule_kind: Statistical comparison, not a legal limit
+  limitations:
+    - Provisional. It depends on which spellings are treated as one firm and which offices as one buyer, and no person has checked those groups yet.
+    - It covers only awards in this data. Most Assam tenders have no recorded award, so the real share can be higher or lower.
+    - Awards more than 10 times apart from the estimate are left out of the sums, because they are probably unit rates.
+    - The 40% mark and the minimum of 10 awards are our choices.
+    - A firm with one award is never flagged, because one large contract is not a pattern. Without this rule 13 more tenders would be flagged.
+    - A large share can be normal for special work that few firms do.
 F7:
   version: "1.0"
   name: Cancelled or re-tendered

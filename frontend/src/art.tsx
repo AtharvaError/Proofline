@@ -22,6 +22,9 @@ const DRAW: Record<string, ReactNode> = {
   // a balance that tips
   F3: <><path d="M100 24 V104 M76 106 H124" stroke={G} strokeWidth="4" strokeLinecap="round" /><g className="a-tip" style={{ transformOrigin: '100px 28px', transform: 'rotate(11deg)' }}><path d="M44 28 H156" stroke={K} strokeWidth="4" strokeLinecap="round" />
     <path d="M44 28 V52 M156 28 V46" stroke={K} strokeWidth="2" /><rect x="30" y="52" width="28" height="16" rx="2" fill={N} /><rect x="136" y="46" width="40" height="36" rx="2" fill={R} /></g></>,
+  // one slice takes most of the pie
+  F4: <><circle cx="100" cy="62" r="30" fill="none" stroke={N} strokeWidth="34" opacity=".45" />
+    <circle cx="100" cy="62" r="30" fill="none" stroke={R} strokeWidth="34" pathLength="100" strokeDasharray="62 100" transform="rotate(-90 100 62)" className="a-arc" /></>,
   // a stamp comes down on a notice
   F7: <><Paper x={66} y={18} w={70} h={92} /><g className="a-stamp" style={{ transformOrigin: '100px 66px', transform: 'rotate(-14deg)' }}><rect x="48" y="50" width="106" height="32" rx="4" fill="none" stroke={R} strokeWidth="4" /><rect x="60" y="62" width="82" height="8" rx="4" fill={R} /></g></>,
   // two slips that disagree

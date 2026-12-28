@@ -3,7 +3,7 @@
 First checked on 28 December 2026, and again on 29 December after the redesign (version 1.0.0), against WCAG 2.2 level AA as a guide.
 
 ## Result
-For version 1.0.0 the automatic checker (axe-core 4.14.1) finds no failures on 18 addresses, including the replay, at 1366 and at 320 pixels wide, with motion off. No page scrolls sideways. Version 1.1.0 was checked the same way on the pages it changed, the Overview and four unusual tenders. The hand tests in the table were made on earlier versions, except the last row. A checker finds only part of all problems, so the list below was tested by hand as well.
+For version 1.4.0 the automatic checker (axe-core 4.14.1) finds no failures on 28 addresses, including every tab and the replay, in English and in Hindi, at 1366 and at 320 pixels wide, with motion off. The hand tests in the table were made on earlier versions, except the last row.
 
 | Tested by hand | Result |
 |---|---|
@@ -18,6 +18,7 @@ For version 1.0.0 the automatic checker (axe-core 4.14.1) finds no failures on 1
 | Pause button stops all movement, and is remembered | Works, new in 1.0.0 |
 
 ## Not tested
+- **Hindi with a screen reader.** The page says it is in Hindi, but tender titles, buyers and rule citations stay in English and are not marked as such.
 - **A real screen reader.** The names, roles and announcements were read from the page, not listened to. NVDA is free on Windows and would be the next step.
 - **Windows high-contrast mode.** The charts are marked to keep their colours, but nobody has looked at it.
 - **Voice control**, and people who use these tools every day.

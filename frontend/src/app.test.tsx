@@ -34,7 +34,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
 test('a conflict shows the reason and both source values', () => {
   render(<EvidenceCard x={base} onReplay={() => {}} />)
-  for (const text of ['Cannot compute', 'Conflicting bidder counts']) expect(screen.getByText(text)).toBeTruthy()
+  for (const text of ['Can’t compute', 'Conflicting bidder counts']) expect(screen.getByText(text)).toBeTruthy()
   expect(screen.getAllByText('1').length).toBeGreaterThan(0)
   expect(screen.getAllByText('4').length).toBeGreaterThan(0)
 })
@@ -94,6 +94,7 @@ test('the network says who did what, and offers no link to an individual', async
     edges: [{ from: 'buyer:A:B', to: 'tender:x', n: 1, how: 'asked for bids', tender: 'x' }, { from: 'tender:x', to: 'firm:S1', n: 1, how: 'won', tender: 'x' }, { from: 'tender:x', to: 'person:S2', n: 1, how: 'bid', tender: 'x' }] }
   vi.stubGlobal('fetch', async (url: string) => new Response(JSON.stringify(url.startsWith('/api/network') ? net : { states: [], years: [], buyers: [], categories: [], indicators: [] }), { headers: { 'content-type': 'application/json' } }))
   render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={['/network?tender=x']}><Network /></MemoryRouter></QueryClientProvider>)
+  await userEvent.click(await screen.findByRole('button', { name: 'Table' }))
   await userEvent.click(await screen.findByRole('button', { name: 'Show records: Synthetic Firm Ltd' }))
   expect(screen.getByText('Synthetic Firm Ltd won: Synthetic tender.')).toBeTruthy()
   await userEvent.click(screen.getByRole('button', { name: 'Show records: Contractor C-2' }))

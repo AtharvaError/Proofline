@@ -39,6 +39,11 @@ requests:
     question: Was the work awarded, to whom and for how much?
     records:
       - Work order or award letter, if one was issued
+  F4:TRIGGERED:
+    question: Which other firms could have done this work, and did they bid?
+    records:
+      - List of all contracts this office awarded in the same financial year, with the winner and value of each
+      - Minutes of the tender committee for this tender
   F7:TRIGGERED:
     question: What led to the cancellation or re-tender?
     records:

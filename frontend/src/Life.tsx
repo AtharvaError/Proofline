@@ -44,8 +44,8 @@ export default function Life({ d }: { d: Detail }) {
   const bids = dated.slice(0, MOST).map((t) => { const s = Math.round(at(t) / 3); const n = slots.get(s) ?? 0; slots.set(s, n + 1); return { t, s, n } })
 
   return (
-    <section className="band px-4 pb-7 sm:px-8" aria-labelledby="life">
-      <div className="flex min-h-10 items-center justify-between gap-3 border-t border-line pt-5"><h2 id="life" className="text-2xl font-bold">Timeline</h2>
+    <section className="panel p-5" aria-labelledby="life">
+      <div className="flex min-h-10 items-center justify-between gap-3"><h2 id="life" className="text-2xl font-bold">Timeline</h2>
         {span > 0 && <span className="flex items-center gap-4"><span ref={clock} aria-hidden className="whitespace-nowrap font-head text-lg font-bold tabular-nums text-ink sm:text-2xl">{day(new Date(from + span - new Date(from).getTimezoneOffset() * 60000).toISOString().slice(0, 19))}</span>
           {motion && <button className="btn" onClick={() => setTurn(turn + 1)}><RotateCcw size={16} aria-hidden />Play again</button>}</span>}</div>
       {span > 0 && <Show key={turn}><div aria-hidden className="mark relative mt-3 h-56 overflow-hidden rounded-xl bg-white">

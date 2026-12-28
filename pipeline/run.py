@@ -22,7 +22,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import yaml
 
-from engine.indicators import CANCELLED, CONFIG_SHA, EITHER, PEER_STATS, RETENDERED, STAGES, evaluate, fingerprint, peer_key
+from engine.indicators import CANCELLED, CONFIG_SHA, EITHER, PEER_STATS, RETENDERED, STAGES, evaluate, fingerprint, peer_key, share_sql, win_sql
 
 from . import normalize as nz
 from .link import SHORT, key, link, link_buyers
@@ -255,14 +255,23 @@ def build_peers(con, folder):
     return out
 
 
-def run_indicators(folder, cppp, stages, peers):
+def buyer_shares(con, folder):
+    """{ocid: figures for F4}: the winner's part of what this buyer awarded in the year."""
+    at = {n: f"'{(folder / f'{n}.parquet').as_posix()}'" for n in ("award", "tender", "name")}
+    con.execute(f"create temp table win as {win_sql(at['award'], at['tender'], at['name'])}")
+    found = con.execute(share_sql("win", at["tender"])).to_arrow_table().to_pylist()
+    return {r.pop("ocid"): r for r in found}
+
+
+def run_indicators(folder, cppp, stages, peers, shares):
     out, counts = Writer(folder, "indicator"), Counter()
     for batch in pq.ParquetFile(folder / "raw_record.parquet").iter_batches(500, columns=["ocid", "source", "raw"]):
         for r in batch.to_pylist():
             rec = nz.normalize(r["source"], json.loads(r["raw"]))
             facts = nz.add_outside(rec.facts, cppp.get(rec.ocid), stages.get(rec.ocid))
             key = group_of(rec.row)
-            for x in evaluate(facts, {code: peers[key].get(code, {"key": key, "n": 0}) for code in PEER_STATS} if key else None):
+            groups = {code: peers[key].get(code, {"key": key, "n": 0}) for code in PEER_STATS} if key else {}
+            for x in evaluate(facts, {**groups, "F4": shares.get(rec.ocid)}):
                 counts[(x["code"], x["state"])] += 1
                 out.add("indicator", [{**x, "ocid": rec.ocid, "fingerprint": fingerprint(x),
                                        **{k: json.dumps(x[k], ensure_ascii=False, default=str) for k in ("inputs", "peer", "problems")}}], 6000)
@@ -306,7 +315,8 @@ def main():
     step("Names", name_table, con, folder)
     step("Re-issued tenders", trace_reissues, con, folder)
     peers = step("Comparison groups", build_peers, con, folder)
-    counts = step("Indicators", run_indicators, folder, cppp, stages, peers)
+    shares = step("Buyer shares", buyer_shares, con, folder)
+    counts = step("Indicators", run_indicators, folder, cppp, stages, peers, shares)
     con.close()
     for name in ("tender_base", "ledger_base", "ledger_ocp"):
         (folder / f"{name}.parquet").unlink()

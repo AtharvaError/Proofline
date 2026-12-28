@@ -6,6 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+import yaml
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -15,12 +16,13 @@ from engine.indicators import RULES
 from pipeline.link import AUTO, ORG, WHY
 
 from . import cases, network
+from .brief import question_to_ask
 from .replay import raw_of, replay, stored
 from .store import RUN, like, one, rows
 
 NOT_PROOF = "Risk indicators are not proof of corruption."
 NO_FLAGS = "No defined risk indicators triggered"
-app = FastAPI(title="TenderLens API", version="1.3.0", description="Evidence-first explorer for Indian public tenders. " + NOT_PROOF)
+app = FastAPI(title="TenderLens API", version="1.4.0", description="Evidence-first explorer for Indian public tenders. " + NOT_PROOF)
 
 # Cases can be changed without a login, so only this computer may ask. This stops a hostile web page from pointing its own name at us.
 HOSTS = [h.strip() for h in os.environ.get("TENDERLENS_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
@@ -30,7 +32,7 @@ app.include_router(network.router)
 
 State = Literal["TRIGGERED", "NOT_TRIGGERED", "CANNOT_COMPUTE"]
 CARD = """t.ocid, t.source, t.tender_id, t.title, t.buyer_id, t.buyer, t.org, t.state, t.category, t.fy, t.estimate, t.award_value, t.published, t.opens, t.clear_days,
-    t.supplier_id, t.supplier, t.pincode, t.place, t.bid_list, t.bid_field, b.triggered, b.not_triggered, b.cannot_compute, b.quality"""
+    t.supplier_id, t.supplier, t.pincode, t.place, t.bid_list, t.bid_field, b.triggered, b.not_triggered, b.cannot_compute, b.quality, v.tier, v.flags"""
 
 
 @app.get("/api/health")
@@ -59,10 +61,31 @@ def overview():
         "totals": one("""select count(*) tenders, count(distinct (state, org)) buyers, min(published) first, max(published) last,
             count(*) filter (where len(coalesce(b.triggered, [])) > 0) with_indicator, count(*) filter (where b.quality = 'CONFLICT') with_conflict from tender t join brief b using (ocid)"""),
         "indicators": indicators(),
+        "tiers": {r["tier"]: r["n"] for r in rows("select tier, count(*) n from review group by 1")},
         "coverage": coverage(),
         "window_by_year": rows("""select fy, median(clear_days) as days, count(*) n from tender where source = 'assam' and clear_days is not null and fy is not null
             group by 1 having count(*) >= 100 order by 1"""),
     }
+
+
+CONCENTRATION = yaml.safe_load((Path(__file__).parents[2] / "config" / "concentration.yaml").read_text(encoding="utf-8"))
+
+
+@app.get("/api/concentration")
+@lru_cache
+def concentration():
+    """HHI for each buyer with enough awards. It describes the buyer and puts no flag on any tender."""
+    c = CONCENTRATION
+    found = rows("""with s as (select t.state, t.org, w.supplier_id, any_value(n.display) as name, count(w.counted) wins, sum(cast(w.counted as decimal(18, 2)))::double won
+            from win w join tender t using (ocid) left join (select distinct supplier_id, display from name) n on n.supplier_id = w.supplier_id group by 1, 2, 3),
+        b as (select state, org, sum(wins)::bigint awards, sum(won) total from s group by all)
+        select state, org, any_value(b.awards) awards, any_value(b.total) total, count(*) filter (where won > 0) firms, sum(pow(100 * won / b.total, 2)) hhi,
+            list({'id': supplier_id, 'name': name, 'wins': wins, 'share': won / b.total} order by won desc, supplier_id)[1:5] top
+        from s join b using (state, org) where b.awards >= ? and b.total > 0 and won is not null group by state, org order by hhi desc, org""", [c["min_awards"]])
+    for b in found:
+        b["band"] = "HIGH" if b["hhi"] > c["high"] else "MODERATE" if b["hhi"] >= c["moderate"] else "LOW"
+    small = one("select count(*) n from (select t.state, t.org from win w join tender t using (ocid) group by all having count(w.counted) < ?)", [c["min_awards"]])["n"]
+    return {"rule": c, "buyers": found, "too_few": small}
 
 
 def coverage():
@@ -84,8 +107,8 @@ def indicators():
 def tenders(q: str = Query("", max_length=200), state: str = Query("", max_length=40), fy: str = Query("", max_length=12), category: str = Query("", max_length=120),
             buyer: str = Query("", max_length=12), org: str = Query("", max_length=200), supplier: str = Query("", max_length=120), supplier_id: str = Query("", max_length=12), pincode: str = Query("", pattern=r"^\d{0,6}$"),
             min_value: float | None = Query(None, ge=0), max_value: float | None = Query(None, ge=0), bidders: int | None = Query(None, ge=1, le=1000),
-            indicator: str = "", indicator_state: State = "TRIGGERED", any_indicator: bool = False, quality: Literal["", "CLEAR", "CONFLICT", "INVALID"] = "",
-            sort: Literal["newest", "oldest", "value", "window", "gap"] = "newest", page: int = Query(1, ge=1, le=10000), size: int = Query(25, ge=1, le=100)):
+            indicator: str = "", indicator_state: State = "TRIGGERED", any_indicator: bool = False, tier: Literal["", "A", "B", "NONE", "UNKNOWN"] = "", quality: Literal["", "CLEAR", "CONFLICT", "INVALID"] = "",
+            sort: Literal["review", "newest", "oldest", "value", "window", "gap"] = "review", page: int = Query(1, ge=1, le=10000), size: int = Query(25, ge=1, le=100)):
     where, args = ["true"], []
     for word in q.split()[:8]:
         # People can be found only by their code: `supplier` never holds a person's name.
@@ -97,7 +120,7 @@ def tenders(q: str = Query("", max_length=200), state: str = Query("", max_lengt
     if pincode:
         where.append("starts_with(t.pincode, ?)")
         args.append(pincode)
-    for test, v in (("t.state = ?", state), ("t.fy = ?", fy), ("t.category = ?", category), ("t.buyer_id = ?", buyer), ("t.org = ?", org), ("t.ocid in (select ocid from win where supplier_id = ?)", supplier_id), ("b.quality = ?", quality),
+    for test, v in (("t.state = ?", state), ("t.fy = ?", fy), ("t.category = ?", category), ("t.buyer_id = ?", buyer), ("t.org = ?", org), ("t.ocid in (select ocid from win where supplier_id = ?)", supplier_id), ("b.quality = ?", quality), ("v.tier = ?", tier),
                     ("t.estimate >= ?", min_value), ("t.estimate <= ?", max_value), ("coalesce(t.bid_list, t.bid_field) = ?", bidders)):
         if v not in ("", None):
             where.append(test)
@@ -109,15 +132,15 @@ def tenders(q: str = Query("", max_length=200), state: str = Query("", max_lengt
             raise HTTPException(422, "Unknown indicator")
         where.append("t.ocid in (select ocid from state_of where code = ? and state = ?)")
         args += [indicator, indicator_state]
-    order = {"newest": "t.published desc nulls last", "oldest": "t.published nulls last", "value": "t.estimate desc nulls last", "window": "t.clear_days nulls last", "gap": "t.price_ratio desc nulls last"}[sort]
-    base = f"from tender t join brief b using (ocid) where {' and '.join(where)}"
+    order = {"review": "v.tier, v.flags desc, v.rare desc, t.estimate desc nulls last", "newest": "t.published desc nulls last", "oldest": "t.published nulls last", "value": "t.estimate desc nulls last", "window": "t.clear_days nulls last", "gap": "t.price_ratio desc nulls last"}[sort]
+    base = f"from tender t join brief b using (ocid) join review v using (ocid) where {' and '.join(where)}"
     found = rows(f"select {CARD}, count(*) over () total {base} order by {order}, t.ocid limit {size} offset {(page - 1) * size}", args)
     total = found[0]["total"] if found else (one(f"select count(*) n {base}", args)["n"] if page > 1 else 0)
     return {"total": total, "page": page, "size": size, "items": [{k: v for k, v in r.items() if k != "total"} for r in found]}
 
 
 def get_tender(ocid):
-    t = one(f"select {CARD}, t.description, t.office, t.contract_type, t.contract_days, t.contract_start, t.method, t.method_raw, t.closes, t.awards from tender t join brief b using (ocid) where t.ocid = ?", [ocid])
+    t = one(f"select {CARD}, t.description, t.office, t.contract_type, t.contract_days, t.contract_start, t.method, t.method_raw, t.closes, t.awards from tender t join brief b using (ocid) join review v using (ocid) where t.ocid = ?", [ocid])
     if not t:
         raise HTTPException(404, "No tender with this ID")
     return t
@@ -206,7 +229,7 @@ def tender(ocid: str):
         timeline.append({"stage": "Tender", "label": f"Change recorded: {change['amendment'] or 'not stated what'}", "at": change["amended"]})
     timeline.append({"stage": "Award", "label": "Contract start given in the award", "at": t["contract_start"]})
     return {
-        "tender": t, "summary": summary(t, found), "timeline": timeline, "indicators": found, "source": source,
+        "tender": t, "summary": summary(t, found), "timeline": timeline, "indicators": [{**x, "ask": question_to_ask(x)} for x in found], "source": source,
         "headline": NOT_PROOF if t["triggered"] else NO_FLAGS,
         "bids": rows("select n.display bidder, b.status, b.submitted from bid b left join name n on n.name_raw = b.name_raw and n.source = ? where b.ocid = ? order by b.submitted nulls last, n.display", [t["source"], ocid]),
         "earlier": rows("select t.ocid, t.tender_id, t.published, t.estimate, r.days from reissue r join tender t using (ocid) where r.next_ocid = ?", [ocid]),

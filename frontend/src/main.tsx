@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { Pause, Play } from 'lucide-react'
+import { BookOpen, Pause, Play } from 'lucide-react'
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router'
@@ -8,6 +8,7 @@ import Explorer from './Explorer'
 import Cases, { CaseBrief, CasePage } from './Cases'
 import CompareTenders from './Compare'
 import './index.css'
+import { setLang, useLang } from './lang'
 import { setMotion, useMotion } from './motion'
 import Network from './Network'
 import Overview from './Overview'
@@ -16,6 +17,7 @@ import RedFlags from './RedFlags'
 import RtiHome, { RtiDrafts } from './Rti'
 import Suppliers, { SupplierPage } from './Suppliers'
 import { keepFocus, useTitle } from './ui'
+import { WordGuide } from './Words'
 
 const NAV = [['/', 'Overview'], ['/tenders', 'Tender Explorer'], ['/red-flags', 'Red Flags'], ['/suppliers', 'Suppliers'], ['/network', 'Relationship Network'], ['/data-quality', 'Data Quality'], ['/cases', 'Investigations'], ['/rti', 'RTI Briefs']] as const
 
@@ -38,7 +40,8 @@ function Shell() {
     if (first.current) { const t = setTimeout(() => { first.current = false }, 1500); return () => clearTimeout(t) }
     keepFocus()
   }, [pathname])
-  const motion = useMotion()
+  const motion = useMotion(), lang = useLang()
+  const [guide, setGuide] = useState(false)
   const area = pathname.split('/')[1]
   return (
     <div className="flex min-h-dvh flex-col" onPointerDownCapture={(e) => { document.documentElement.style.setProperty('--x', `${e.clientX}px`); document.documentElement.style.setProperty('--y', `${e.clientY}px`) }}>
@@ -50,11 +53,13 @@ function Shell() {
             <li key={to}><NavLink to={to} end={to === '/'} className={({ isActive }) => `flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-sm !no-underline ${isActive ? '!text-white bg-blue font-semibold' : '!text-ink hover:bg-wash'}`}>{name}</NavLink></li>
           ))}
         </ul>
-        <button className="ml-auto grid size-10 shrink-0 place-items-center rounded-full hover:bg-wash max-lg:mr-2" onClick={() => setMotion(!motion)} aria-label={motion ? 'Pause motion' : 'Play motion'} title={motion ? 'Pause motion' : 'Play motion'}>{motion ? <Pause size={17} aria-hidden /> : <Play size={17} aria-hidden />}</button>
+        <span className="flex shrink-0 items-center gap-1 max-lg:ml-auto"><button className="grid size-10 place-items-center rounded-full hover:bg-wash" onClick={() => setGuide(true)} aria-label="What the words mean" title="What the words mean"><BookOpen size={18} aria-hidden /></button>
+        <span role="group" aria-label="Language" className="flex rounded-full border border-line p-0.5">{([['en', 'English', 'EN'], ['hi', 'हिन्दी', 'हि']] as const).map(([id, name, short]) => <button key={id} lang={id} aria-label={name} aria-pressed={lang === id} onClick={() => setLang(id)} className={`min-h-8 rounded-full px-2.5 text-sm font-semibold ${lang === id ? 'bg-blue text-white' : 'hover:bg-wash'}`}><span className="xl:hidden">{short}</span><span className="max-xl:hidden">{name}</span></button>)}</span></span>
+        <button className="grid size-10 shrink-0 place-items-center rounded-full hover:bg-wash max-lg:mr-2" onClick={() => setMotion(!motion)} aria-label={motion ? 'Pause motion' : 'Play motion'} title={motion ? 'Pause motion' : 'Play motion'}>{motion ? <Pause size={17} aria-hidden /> : <Play size={17} aria-hidden />}</button>
       </nav>
       <main id="main" tabIndex={-1} className="flex min-w-0 flex-1 flex-col bg-band">
         <p role="status" className="sr-only">{said}</p>
-        <div key={area} className="enter flex-1 bg-page">
+        <div key={`${area} ${lang}`} className="enter flex-1 bg-page">
         {!!meta.data?.sample && <p className="bg-amberwash px-4 py-2 text-amber">This is a small test build with {meta.data.sample} records per source. Counts are not for the full data.</p>}
         <Routes>
           <Route path="/" element={<Overview />} />
@@ -74,6 +79,7 @@ function Shell() {
         </Routes>
         </div>
       </main>
+      {guide && <WordGuide onClose={() => setGuide(false)} />}
       {area !== 'tenders' && <footer className="band px-4 py-6 text-sm text-soft print:hidden"><div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-10 gap-y-2 sm:px-2"><p>Real public records from Assam and Himachal Pradesh, 2012 to 2023. Risk indicators are not proof of corruption.</p><p>Not built yet: price comparison. The sources have no quantities or unit prices.</p></div></footer>}
     </div>
   )

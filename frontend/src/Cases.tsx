@@ -14,7 +14,7 @@ export default function Cases() {
   const { data, error, refetch } = useApi<CaseRow[]>('/api/cases')
   const send = useSend(), go = useNavigate()
   return (
-    <><PageHead title="Investigations" art="cases" sub="Save tenders, add notes, then make a brief or an RTI draft. Cases stay on this computer, and anyone who uses it can read them." />
+    <><PageHead title="Investigations" art="cases" sub="Cases stay on this computer, and anyone who uses it can read them." />
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <form className="panel flex flex-wrap items-end gap-3 p-4" onSubmit={async (e) => { e.preventDefault(); const r = await send.mutateAsync(['POST', '/api/cases', { title: String(new FormData(e.currentTarget).get('title')).trim() }]).catch(() => null); if (r) go(`/cases/${r.id}`) }}>
         <label className="min-w-0 grow text-sm font-medium">New case<input name="title" required maxLength={120} pattern=".*\S.*" placeholder="For example: Short bidding times, 2022" className="field mt-1 font-normal" /></label>

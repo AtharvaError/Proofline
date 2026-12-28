@@ -1,0 +1,13 @@
+# Which tenders to review first. These are fixed, readable rules. There is no score.
+#   Tier A   two or more independent flags
+#   Tier B   one independent flag
+#   NONE     no flag, and at least one check could be done
+#   UNKNOWN  no check could be done
+# A check that meets missing or conflicting data gives CANNOT_COMPUTE, so it can never put a tender in a tier.
+version: "1.0"
+# These measure the same thing, so together they count as one.
+same_evidence:
+  - [F2a, F2b]
+# These trigger on a large part of the tenders they can judge. They count, but within a tier tenders with rarer flags come first,
+# then the larger estimate.
+common: [F2a, F7]

@@ -1,6 +1,7 @@
 import { AlertTriangle, ChevronRight, CircleHelp, ExternalLink, Flag, Minus, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { FIX, STATE, type Coverage, type Indicator, type State } from './api'
+import { FIX, STATE, TIER, type Coverage, type Indicator, type State, type Tier } from './api'
+import { tr } from './lang'
 
 const LOOK: Record<State, [typeof Flag, string]> = {
   TRIGGERED: [Flag, 'bg-redwash text-red border-red/30'],
@@ -21,7 +22,7 @@ export function FixTag({ status }: { status: string }) {
 export function useTitle(title: string | undefined) {
   useEffect(() => {
     if (!title) return
-    document.title = `${title} | TenderLens`
+    document.title = `${tr(title)} | TenderLens`
     window.dispatchEvent(new Event('titlechange'))
   }, [title])
 }
@@ -54,7 +55,7 @@ export function Wide({ children, className = '' }: { children: ReactNode; classN
     if (box.firstElementChild) look.observe(box.firstElementChild)
     return () => look.disconnect()
   }, [])
-  return <div ref={ref} className={`overflow-x-auto ${className}`} {...(scrolls && { tabIndex: 0, role: 'group', 'aria-label': 'Table, scrolls sideways' })}>{children}</div>
+  return <div ref={ref} className={`relative overflow-x-auto ${className}`} {...(scrolls && { tabIndex: 0, role: 'group', 'aria-label': 'Table, scrolls sideways' })}>{children}</div>
 }
 
 /** A page that could not be shown. It still has a heading and a title. */
@@ -91,39 +92,72 @@ export function Dialog({ title, sub, onClose, children, small }: { title: string
   )
 }
 
-/** The bidding window drawn as a ruler, one tick per day, against the limit it is judged by. */
-export function WindowRuler({ x, big }: { x: Indicator; big?: boolean }) {
-  if (x.value == null || x.unit !== 'clear days') return null
-  const marks = [
-    x.threshold != null && { at: x.threshold, name: x.code === 'F2a' ? 'Rule minimum' : 'Shortest 5%', color: 'var(--color-ink)', dash: '' },
-    x.peer?.median != null && { at: x.peer.median, name: 'Middle tender', color: 'var(--color-soft)', dash: '3 3' },
-  ].filter((m) => !!m)
-  const top = Math.max(x.value, ...marks.map((m) => m.at)) * 1.08 + 1
-  const px = (d: number) => (d / top) * 600
-  const step = top > 150 ? 30 : top > 70 ? 7 : 1
-  const hit = x.state === 'TRIGGERED'
-  const label = `${x.value} clear days. ${marks.map((m) => `${m.name}: ${+m.at.toFixed(1)}`).join('. ')}`
-  const days = Math.ceil(Math.max(x.value, ...marks.map((m) => m.at)))
+/** Bidding days as blocks, for the opening story. */
+export function WindowRuler({ x }: { x: Indicator }) {
+  if (x.value == null || x.threshold == null) return null
+  const days = Math.ceil(Math.max(x.value, x.threshold)), hit = x.state === 'TRIGGERED'
   return (
     <figure className="my-3">
-      {days <= 31 ? <div role="img" aria-label={label} className="mark relative flex pb-2.5">{Array.from({ length: days }, (_, i) => (
-        <span key={i} className={`min-w-0 flex-1 ${big ? 'p-0.5 sm:p-1' : 'p-px sm:p-0.5'}`}><span className={`block rounded-[4px] ${big ? 'h-14 sm:h-24' : 'h-11'} ${i < x.value! ? `a-pop ${hit ? 'bg-flame' : 'bg-not'}` : 'border-2 border-dashed border-[#9db4c1]'}`} style={{ animationDelay: `${i * 0.06}s` }} /></span>))}
-        {marks.map((m) => <i key={m.name} className="absolute bottom-0 top-[-6px] w-[3px]" style={{ left: `calc(${(100 * m.at) / days}% - 3px)`, background: m.dash ? `repeating-linear-gradient(${m.color} 0 5px, transparent 5px 9px)` : m.color }} />)}</div>
-      : <svg viewBox="0 0 600 44" preserveAspectRatio="none" className="block h-11 w-full" role="img" aria-label={label}>
-        <rect className="a-growx" x="0" y="10" width={px(x.value)} height="16" fill={hit ? 'var(--color-flame)' : 'var(--color-not)'} />
-        <line x1="0" x2="600" y1="34" y2="34" stroke="var(--color-line)" />
-        {Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => (
-          <line key={i} x1={px(i * step)} x2={px(i * step)} y1="34" y2={i % (step === 1 ? 7 : 5) ? 38 : 43} stroke="#738e9e" vectorEffect="non-scaling-stroke" />
-        ))}
-        {marks.map((m) => <line key={m.name} x1={px(m.at)} x2={px(m.at)} y1="2" y2="34" stroke={m.color} strokeWidth="2.5" strokeDasharray={m.dash} vectorEffect="non-scaling-stroke" />)}
-      </svg>}
-      <figcaption className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-        <span className="flex items-center gap-1.5"><i className="mark h-2.5 w-4" style={{ background: hit ? 'var(--color-flame)' : 'var(--color-not)' }} />This tender: <b>{x.value} days</b></span>
-        {marks.map((m) => <span key={m.name} className="flex items-center gap-1.5"><i className="mark h-3.5 border-l-[2.5px]" style={{ borderColor: m.color, borderStyle: m.dash ? 'dashed' : 'solid' }} />{m.name}: <b>{+m.at.toFixed(1)} days</b></span>)}
-        <span className="text-soft">{days <= 31 ? 'One block per day' : step === 1 ? 'One tick per day' : `One tick per ${step} days`}</span>
-      </figcaption>
+      <div role="img" aria-label={`${x.value} clear days. Rule minimum: ${x.threshold} days`} className="mark flex">{Array.from({ length: days }, (_, i) => (
+        <span key={i} className="min-w-0 flex-1 p-0.5 sm:p-1"><span className={`block h-14 rounded-[4px] sm:h-24 ${i < x.value! ? `a-pop ${hit ? 'bg-flame' : 'bg-not'}` : 'border-2 border-dashed border-[#9db4c1]'}`} style={{ animationDelay: `${i * 0.06}s` }} /></span>))}</div>
+      <figcaption className="mt-1 text-sm text-soft">One block for each day</figcaption>
     </figure>
   )
+}
+
+/** One value against the marks it is judged by. `all` are the other checks of the tender, so both limits on bidding time show together. */
+export function ThresholdBar({ x, all = [] }: { x: Indicator; all?: Indicator[] }) {
+  if (x.value == null || x.state === 'CANNOT_COMPUTE') return null
+  const time = x.unit === 'clear days', limit = (code: string) => (x.code === code ? x : all.find((i) => i.code === code))?.threshold
+  const marks = time ? [{ at: limit('F2a'), name: 'Assam Rule 24(A)(iii): {} days', top: true }, { at: limit('F2b'), name: 'Shortest 5% of similar tenders: {} days', top: false }]
+    : x.code === 'F4' ? [{ at: x.threshold, name: 'Mark: {}%', top: true }] : []
+  const shown = marks.filter((m): m is typeof m & { at: number } => m.at != null)
+  if (!shown.length) return null
+  const max = time ? Math.max(x.value, ...shown.map((m) => m.at)) * 1.12 : 1
+  const at = (v: number) => (100 * v) / max, says = (v: number) => (time ? String(+v.toFixed(1)) : (100 * v).toFixed(v === x.value ? 1 : 0))
+  const hit = x.state === 'TRIGGERED', own = time ? `${says(x.value)} clear days` : `${says(x.value)}% of the buyer’s awards`
+  const label = (m: (typeof shown)[number]) => <span key={m.name} className="absolute whitespace-nowrap text-sm font-medium" style={{ left: `${at(m.at)}%`, transform: `translateX(-${at(m.at)}%)` }}>{m.name.replace('{}', says(m.at))}</span>
+  return (
+    <figure className="my-4" aria-label="Value and limits">
+      <div className="relative h-6">{shown.filter((m) => m.top).map(label)}</div>
+      <div aria-hidden className="mark relative h-5 rounded-full bg-rule"><span className={`a-growx block h-full rounded-full ${hit ? 'bg-flame' : 'bg-not'}`} style={{ width: `${at(x.value)}%` }} />
+        {shown.map((m) => <i key={m.name} className={`absolute -bottom-1 -top-1 w-1 -translate-x-1/2 rounded ${m.top ? 'bg-ink' : 'bg-marigold'}`} style={{ left: `${at(m.at)}%` }} />)}</div>
+      <div className="relative mt-1 h-6">{shown.filter((m) => !m.top).map(label)}</div>
+      <figcaption className={`font-head text-2xl font-bold leading-none ${hit ? 'text-red' : 'text-blue'}`}>{own}</figcaption>
+    </figure>
+  )
+}
+
+/** Tabs that follow the usual keyboard pattern: one stop, then the arrow keys. */
+export function Tabs({ label, tabs, at, go, children }: { label: string; tabs: (readonly [id: string, name: string, n?: number])[]; at: string; go: (id: string) => void; children: ReactNode }) {
+  const row = useRef<HTMLDivElement>(null)
+  const key = (e: React.KeyboardEvent) => {
+    const i = tabs.findIndex(([id]) => id === at), n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]
+    if (n === undefined) return
+    e.preventDefault()
+    const to = (n + tabs.length) % tabs.length
+    go(tabs[to][0])
+    ;(row.current!.children[to] as HTMLElement).focus()
+  }
+  return (
+    <div>
+      <div ref={row} role="tablist" aria-label={label} onKeyDown={key} className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line">{tabs.map(([id, name, n]) => (
+        <button key={id} role="tab" id={`tab-${id}`} aria-selected={id === at} aria-controls="tabpanel" tabIndex={id === at ? 0 : -1} onClick={() => go(id)}
+          className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap border-b-[3px] px-3 text-[15px] font-semibold sm:px-4 ${id === at ? 'border-blue text-blue' : 'border-transparent text-soft hover:text-ink'}`}>{name}{n != null && <span className="rounded-full bg-wash px-1.5 text-sm">{n}</span>}</button>))}</div>
+      <div key={at} id="tabpanel" role="tabpanel" aria-labelledby={`tab-${at}`} tabIndex={0} className="step pt-6">{children}</div>
+    </div>
+  )
+}
+
+/** A choice between two or more views of the same thing. */
+export const Switch = <T extends string>({ label, at, go, items }: { label: string; at: T; go: (v: T) => void; items: (readonly [T, string])[] }) => (
+  <div role="group" aria-label={label} className="flex w-fit rounded-full border border-line bg-white p-0.5">{items.map(([id, name]) => (
+    <button key={id} aria-pressed={at === id} onClick={() => go(id)} className={`min-h-9 rounded-full px-3.5 text-sm font-semibold ${at === id ? 'bg-blue text-white' : 'text-ink hover:bg-wash'}`}>{name}</button>))}</div>
+)
+
+export function TierTag({ tier }: { tier: Tier }) {
+  const look = { A: 'bg-red text-white', B: 'bg-marigold text-ink', NONE: 'bg-wash text-soft', UNKNOWN: 'bg-rule text-soft' }[tier]
+  return <span title={TIER[tier]} className={`mark relative grid size-9 shrink-0 place-items-center rounded-lg font-head text-xl font-bold leading-none ${look}`}><span aria-hidden>{{ A: 'A', B: 'B', NONE: '–', UNKNOWN: '?' }[tier]}</span><span className="sr-only">{TIER[tier]}</span></span>
 }
 
 /** The award as a share of the estimate, against the usual range for similar tenders. */

@@ -154,3 +154,25 @@ def test_changes_are_logged_and_raw_is_untouched():
 
 def test_fingerprint_changes_with_any_input():
     assert fingerprint(run("F1")) == fingerprint(run("F1")) != fingerprint(run("F1", bids=3, field=3))
+
+
+SHARE = {"key": "Assam | Synthetic Department | 2021-2022", "n": 10, "total": 1e7, "wins": 4, "won": 4e6, "supplier": "Synthetic Firm 0 Ltd"}
+
+
+@pytest.mark.parametrize("change, state, reason", [
+    ({}, "NOT_TRIGGERED", None),                 # exactly 40% is not more than 40%
+    ({"won": 4_000_001}, "TRIGGERED", None),
+    ({"won": 9e6, "wins": 1}, "NOT_TRIGGERED", None),  # one large contract is not a pattern
+    ({"won": 9e6, "wins": 2}, "TRIGGERED", None),
+    ({"n": 9, "won": 9e6}, "CANNOT_COMPUTE", "FEW_PEERS"),
+])
+def test_firm_share_edges(change, state, reason):
+    r = run("F4", peer={**SHARE, **change}, awards=[3e6])
+    assert (r["state"], r["reason"]) == (state, reason)
+
+
+def test_firm_share_refuses_what_it_cannot_use():
+    assert run("F4", peer=SHARE)["reason"] == "MISSING"                          # no award
+    assert run("F4", peer=None, awards=[3e6])["reason"] == "MISSING"             # no winner or year
+    assert run("F4", peer=SHARE, awards=[29.7])["reason"] == "INVALID"           # a unit rate
+    assert run("F4", peer=SHARE, awards=[1e6, 2e6])["reason"] == "NOT_APPLICABLE"

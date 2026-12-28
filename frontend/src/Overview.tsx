@@ -1,11 +1,12 @@
 import { RotateCcw } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { count, day, money, useApi, type Detail, type Overview as Data } from './api'
+import { count, day, money, useApi, type Concentration, type Detail, type Overview as Data, type Page, type Tender } from './api'
 import { Art } from './art'
+import { Ring } from './Concentration'
 import Sheets, { EACH, SORT, viewsOf, type Views } from './Sheets'
 import { Show } from './motion'
-import { CoverageTable, Loading, PageError, useTitle, WindowRuler } from './ui'
+import { Loading, PageError, TierTag, useTitle, WindowRuler } from './ui'
 
 function YearChart({ rows }: { rows: Data['window_by_year'] }) {
   const [on, setOn] = useState<number | null>(null)
@@ -53,6 +54,23 @@ function Hero({ data }: { data: Data }) {
   )
 }
 
+/** The first five of the review queue, exactly as the Tender Explorer lists them. */
+function Queue({ tiers }: { tiers: Data['tiers'] }) {
+  const { data } = useApi<Page<Tender>>('/api/tenders?size=5')
+  return (
+    <section aria-labelledby="queue"><div className="flex flex-wrap items-end justify-between gap-3"><h2 id="queue" className="text-3xl font-bold">Tenders to review first</h2><Link className="btn btn-main" to="/tenders">Open the review queue</Link></div>
+      <p className="mt-1 text-soft">Sorted by plain rules, not by a score.</p>
+      <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">{(['A', 'B', 'NONE', 'UNKNOWN'] as const).map((k) => <li key={k}><Link to={`/tenders?tier=${k}`} className="panel flex h-full items-center gap-3 p-4 !text-ink !no-underline hover:bg-wash"><TierTag tier={k} /><span className="min-w-0"><b className="block font-head text-2xl leading-none">{count(tiers[k])}</b><span className="text-sm text-soft">{{ A: 'Two or more flags', B: 'One flag', NONE: 'No defined flags', UNKNOWN: 'Can’t compute' }[k]}</span></span></Link></li>)}</ul>
+      <ul className="panel mt-4 divide-y divide-rule overflow-hidden">{data?.items.map((t) => <li key={t.ocid}><Link to={`/tenders/${encodeURIComponent(t.ocid)}`} className="flex items-center gap-4 px-5 py-4 !text-ink !no-underline hover:bg-wash"><TierTag tier={t.tier} /><span className="min-w-0 flex-1"><span className="line-clamp-1 font-semibold">{t.title}</span><span className="block truncate text-sm text-soft">{t.buyer}</span></span><span className="hidden shrink-0 tabular-nums sm:block">{money(t.estimate)}</span></Link></li>)}</ul>
+    </section>
+  )
+}
+
+function Money() {
+  const { data } = useApi<Concentration>('/api/concentration')
+  return <section className="min-w-0" aria-labelledby="money"><h2 id="money" className="mb-4 text-3xl font-bold">Does the money go to a few firms?</h2><div className="panel p-5">{data && <><Ring data={data} state="Assam" /><p className="mt-4 text-sm text-soft">{`Assam buyers with at least ${data.rule.min_awards} usable awards.`} <Link to="/suppliers?tab=buyers">See each buyer</Link></p></>}</div></section>
+}
+
 /** One real tender, drawn, with the way into its evidence. */
 function Feature() {
   const { data } = useApi<Detail>(`/api/tenders/${FEATURE}`)
@@ -62,7 +80,7 @@ function Feature() {
   return (
     <section aria-labelledby="feature">
       <h2 id="feature" className="text-4xl font-extrabold tracking-tight sm:text-6xl" style={{ fontStretch: '112%' }}><span className="text-red">{x.value} days</span> to bid.<br />The rule asks for {x.threshold}.</h2>
-      <Show className="mt-6"><WindowRuler x={x} big /></Show>
+      <Show className="mt-6"><WindowRuler x={x} /></Show>
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3"><Link className="btn btn-main" to={`${at}?replay=F2a`}><RotateCcw size={16} aria-hidden />Replay the evidence</Link><Link className="btn" to={at}>Open this tender</Link><p className="text-soft">Road repair, {data.tender.org}. {money(data.tender.estimate)}</p></div>
     </section>
   )
@@ -79,6 +97,7 @@ export default function Overview() {
       <Hero data={data} />
       <div className="mx-auto max-w-6xl space-y-16 px-4 py-14 sm:px-6">
         <Feature />
+        <Queue tiers={data.tiers} />
         <section aria-labelledby="checks">
           <h2 id="checks" className="text-3xl font-bold">What each check looks for</h2>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -91,8 +110,7 @@ export default function Overview() {
         </section>
         <div className="grid gap-10 lg:grid-cols-2">
           <section className="min-w-0" aria-labelledby="years"><h2 id="years" className="mb-4 text-3xl font-bold">Time given to bid in Assam</h2><div className="panel p-5"><Show><YearChart rows={data.window_by_year} /></Show></div></section>
-          <section className="min-w-0" aria-labelledby="gaps"><h2 id="gaps" className="mb-4 text-3xl font-bold">How complete the records are</h2>
-            <div className="panel p-5"><Show><CoverageTable rows={data.coverage} /></Show><p className="mt-3"><Link to="/data-quality">See what we repaired</Link></p></div></section>
+          <Money />
         </div>
         <p className="text-sm text-soft">{count(t.buyers)} buyers in Assam and Himachal Pradesh, {day(t.first)} to {day(t.last)}. Risk indicators are not proof of corruption.</p>
       </div>

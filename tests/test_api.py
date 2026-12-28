@@ -18,7 +18,7 @@ def get(path, code=200, **params):
     return r.json()
 
 
-@pytest.mark.parametrize("path", ["/api/health", "/api/meta", "/api/overview", "/api/indicators", "/api/quality", "/api/quality/ledger"])
+@pytest.mark.parametrize("path", ["/api/health", "/api/meta", "/api/overview", "/api/indicators", "/api/concentration", "/api/quality", "/api/quality/ledger"])
 def test_pages_load(path):
     assert get(path)
 
@@ -43,7 +43,7 @@ def test_bad_requests():
     get("/api/tenders", 422, indicator_state="CLEAN")
 
 
-@pytest.mark.parametrize("code", ["F1", "F2a", "F2b", "F3", "F7"])
+@pytest.mark.parametrize("code", ["F1", "F2a", "F2b", "F3", "F4", "F7"])
 @pytest.mark.parametrize("state", ["TRIGGERED", "NOT_TRIGGERED", "CANNOT_COMPUTE"])
 def test_replay_reproduces_stored_results(code, state):
     for r in rows("select ocid from indicator where code = ? and state = ? order by hash(ocid) limit 15", [code, state]):

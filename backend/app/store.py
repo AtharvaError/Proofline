@@ -4,8 +4,9 @@ import os
 from pathlib import Path
 
 import duckdb
+import yaml
 
-from engine.indicators import RULES
+from engine.indicators import win_sql
 
 DATA = Path(os.environ.get("TENDERLENS_DATA", Path(__file__).parents[2] / "data" / "processed"))
 TABLES = ("tender", "bid", "award", "ledger", "raw_record", "indicator", "peer", "cppp", "name", "link", "buyer", "ocp131", "reissue")
@@ -23,14 +24,16 @@ DB.execute("""create table brief as select i.ocid, list(i.code order by i.code) 
     count(*) filter (where i.state = 'NOT_TRIGGERED') not_triggered, count(*) filter (where i.state = 'CANNOT_COMPUTE') cannot_compute,
     coalesce(any_value(l.quality), 'CLEAR') quality from indicator i left join (
         select ocid, case when bool_or(status = 'CONFLICT') then 'CONFLICT' when bool_or(status = 'INVALID') then 'INVALID' end quality from ledger group by 1) l using (ocid) group by 1""")
+# Review tiers, from config/review.yaml. Two flags that measure the same thing are given one name here, so they count once.
+REVIEW = yaml.safe_load((Path(__file__).parents[2] / "config" / "review.yaml").read_text(encoding="utf-8"))
+_same = {code: group[0] for group in REVIEW["same_evidence"] for code in group}
+_name = "case code " + " ".join(f"when '{c}' then '{first}'" for c, first in _same.items()) + " else code end"
+_common = ", ".join(f"'{c}'" for c in REVIEW["common"])
+DB.execute(f"""create table review as select *, case when flags >= 2 then 'A' when flags = 1 then 'B' when computed > 0 then 'NONE' else 'UNKNOWN' end tier from (
+    select ocid, count(distinct {_name}) filter (where state = 'TRIGGERED') flags, count(distinct {_name}) filter (where state = 'TRIGGERED' and code not in ({_common})) rare,
+    count(*) filter (where state <> 'CANNOT_COMPUTE') computed from indicator group by 1)""")
 DB.execute("create table state_of as select ocid, code, state, reason from indicator")
-# One row per supplier and tender. `counted` is the part of the award value that can be added up: an award more than
-# 10 times apart from the estimate is probably a unit rate or a slip, so it is left out of totals and shown as such.
-# `materialized` matters: without it DuckDB pairs every tender with every name in the state, which takes a minute.
-_limit = RULES["F3"]["scale_limit"]
-DB.execute(f"""create table win as with x as materialized (select a.name_raw, a.value, t.ocid, t.source, t.estimate from award a join tender t using (ocid))
-    select *, case when estimate is null or value / estimate between {1 / _limit} and {_limit} then value end counted from (
-    select n.supplier_id, x.ocid, sum(x.value) as value, any_value(x.estimate) estimate from x join name n using (name_raw, source) group by all)""")
+DB.execute(f"create table win as {win_sql('award', 'tender', 'name')}")
 DB.execute("""create table supplier as with x as materialized (select distinct b.name_raw, t.ocid, t.source from bid b join tender t using (ocid)),
     won as (select supplier_id, count(*) wins, sum(counted) as value, count(*) - count(counted) uncounted from win group by 1),
     offered as (select n.supplier_id, count(distinct x.ocid) bids from x join name n using (name_raw, source) group by 1),

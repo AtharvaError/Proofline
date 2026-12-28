@@ -1,0 +1,8 @@
+# Buyer concentration (HHI). It describes a buyer, not a tender, so it is not one of the checks and never puts a flag on a tender.
+version: "1.0"
+formula: HHI = sum of (each firm's percentage of the buyer's award value) squared
+min_awards: 10
+moderate: 1000
+high: 1800
+rule: OCP Red Flags guide (2024), indicator R051, market concentration
+rule_url: https://www.open-contracting.org/wp-content/uploads/2024/12/OCP2024-RedFlagProcurement-1.pdf

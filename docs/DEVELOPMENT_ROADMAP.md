@@ -16,7 +16,9 @@ Ingestion, date repair, ledger, search and filters, F1, F2a, F2b, evidence cards
 | F3, award against estimate | Built |
 | F7, cancelled or re-tendered | Built |
 | Suppliers page | Built, provisional |
-| F4, F5 and F6: supplier share, concentration, repeat winners | Waiting for the labels |
+| F4, supplier share, and buyer concentration (HHI) | Built, provisional |
+| Review tiers | Built |
+| F6, repeat winners | Waiting for the labels. It would mostly repeat F4 |
 | Price comparison and its page | Waiting for a sample with quantities and units |
 
 **Exit check, not passed yet:** measured linking quality is published, and each new indicator has a separate recalculation test. The recalculation tests exist. The linking quality rests on draft AI labels.
