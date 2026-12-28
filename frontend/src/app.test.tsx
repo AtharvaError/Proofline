@@ -2,10 +2,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
-import { day, money, type Indicator, type Net, type Replay, type Rti } from './api'
+import { day, money, type Detail, type Indicator, type Net, type Replay, type Rti } from './api'
 import { DateSwap } from './art'
 import CompareTenders from './Compare'
 import { setMotion } from './motion'
+import Life from './Life'
 import Network from './Network'
 import ReplayDialog from './Replay'
 import { RtiDrafts } from './Rti'
@@ -122,4 +123,22 @@ test('motion starts off when the system asks for less of it, and the button is r
 test('a swapped date is also said in words', () => {
   render(<DateSwap raw="2022-17-08T12:00" />)
   expect(screen.getByText('2022-17-08 becomes 2022-08-17')).toBeTruthy()
+})
+
+test('the timeline keeps the recorded order, names what is missing and does not settle a bid count', () => {
+  const d = { // SYNTHETIC: a change dated before publication, as some real records have
+    timeline: [{ stage: 'Tender', label: 'Published', at: '2023-05-01T10:00:00' }, { stage: 'Tender', label: 'Bidding closes', at: '2023-05-10T14:00:00' }, { stage: 'Tender', label: 'Change recorded: cancelled', at: '2023-04-10T18:11:00' }, { stage: 'Award', label: 'Contract start given in the award', at: null }],
+    bids: [{ bidder: 'A', status: null, submitted: '2023-05-09T10:00:00' }, { bidder: 'B', status: null, submitted: null }], indicators: [base],
+  } as unknown as Detail
+  render(<Life d={d} />)
+  expect(screen.getAllByRole('listitem').map((x) => x.textContent)).toEqual(['1Change recorded: cancelled10 Apr 2023, 18:11', '2Published1 May 2023, 10:00', '3Bidding closes10 May 2023, 14:00'])
+  expect(screen.getByText('Not recorded: contract start given in the award.')).toBeTruthy()
+  expect(screen.getByText(/The envelope is the one bid.*so we do not judge the count/)).toBeTruthy()
+  expect(document.querySelectorAll('.a-fall').length).toBe(1)
+})
+
+test('a tender with no dates still shows its timeline section', () => {
+  render(<Life d={{ timeline: [{ stage: 'Tender', label: 'Published', at: null }], bids: [], indicators: [] } as unknown as Detail} />)
+  expect(screen.getByText('Not recorded: published.')).toBeTruthy()
+  expect(screen.queryByRole('button')).toBeNull()
 })

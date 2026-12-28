@@ -94,9 +94,12 @@
   .a-date-a { animation: date-a 1100ms cubic-bezier(0.6, 0, 0.2, 1) 500ms both; }
   .a-date-b { animation: date-b 1100ms cubic-bezier(0.6, 0, 0.2, 1) 500ms both; }
   .a-flow { animation: flow 1.6s linear infinite; }
+  .a-run { animation: run 4.5s linear both; }
+  .a-window { animation: growx 1s linear both; transform-origin: left; }
+  .a-fall { animation: fall 620ms cubic-bezier(0.4, 1.4, 0.6, 1) both; }
   .a-clash { animation: clash 500ms ease-in-out 350ms both; }
 }
-:root[data-motion='off'] .a-flow { display: none; }
+:root[data-motion='off'] .a-flow, :root[data-motion='off'] .a-run { display: none; }
 @keyframes lens { from { clip-path: circle(0 at var(--x, 50%) var(--y, 0)); } to { clip-path: circle(150vmax at var(--x, 50%) var(--y, 0)); } }
 @keyframes step { from { opacity: 0; transform: translateX(14px); } }
 @keyframes stretch { from { font-stretch: 75%; opacity: 0; } }
@@ -116,6 +119,8 @@
 @keyframes swap-b { from { transform: none; } 50% { transform: translate(-22px, 26px); } }
 @keyframes date-a { from { transform: none; } 50% { transform: translate(1em, -0.9em); } }
 @keyframes date-b { from { transform: none; } 50% { transform: translate(-1em, 0.9em); } }
+@keyframes run { from { transform: translateX(-100%); } }
+@keyframes fall { from { transform: translateY(-190px) rotate(-25deg); opacity: 0; } }
 @keyframes flow { to { stroke-dashoffset: -32; } }
 @keyframes clash { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
 @media print {

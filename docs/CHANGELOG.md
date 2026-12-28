@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (29 December 2026)
+Bigger movement on two pages. No check, rule or number changed.
+- Red Flags: all 47,460 dots stay on screen while you scroll, and sort themselves again for each check.
+- Tender page: the timeline plays the tender's recorded dates in order and to scale. A light crosses it, the bidding time fills, and each bid in the source's bid list drops in on the date it was sent. "Play again" repeats it.
+- The timeline names dates that are missing, draws at most 60 bids and says so, and does not settle bid counts that disagree. Some records have a change dated before publication. They are shown in the recorded order.
+
 ## 1.0.0 (29 December 2026)
 A new design for the whole website. No check, rule, number or source changed.
 - The Overview opens with all 47,460 tenders as moving dots. Choose a check and they sort into triggered, not triggered and cannot compute. Each dot is a real tender and opens it. The dots are drawn on the computer's own graphics chip with no new library.

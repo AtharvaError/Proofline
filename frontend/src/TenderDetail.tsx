@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { CAUTION, day, money, REASON, show, useApi, type Detail, type Indicator, type Page, type Raw, type Tender } from './api'
 import { Art } from './art'
+import Life from './Life'
 import { Show } from './motion'
 import ReplayDialog from './Replay'
 import SaveDialog from './SaveDialog'
@@ -16,7 +17,7 @@ export function EvidenceCard({ x, onReplay, onSave }: { x: Indicator; onReplay: 
   return (
     <article className="panel p-5" aria-label={x.name}><Show>
       {(x.code === 'F1' || x.code === 'F7') && x.state === 'TRIGGERED' && <Art name={x.code} className="night float-right mb-2 ml-4 h-24 w-40 rounded-xl p-3 max-sm:hidden" />}
-      <header className="flex items-start justify-between gap-3"><h3 className="text-xl font-bold">{x.name}</h3><StateTag state={x.state} /></header>
+      <header className="flex items-start justify-between gap-3"><h3 className="text-xl font-bold">{x.name}</h3><span className={x.state === 'TRIGGERED' ? 'a-stamp shrink-0' : 'shrink-0'}><StateTag state={x.state} /></span></header>
       <WindowRuler x={done ? x : { ...x, value: null }} />
       <PriceRuler x={x} />
       <BidCounts x={x} />
@@ -129,16 +130,10 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
           <button className="btn" onClick={copy}><Link2 size={16} aria-hidden />Copy link</button><span role="status" className="text-sm">{copied}</span>
         </div>
       </header>
+      <Life d={data} />
       <div className="space-y-8 p-4 sm:p-8">
 
       <section><h2 className="mb-3">Evidence</h2><div className="space-y-4">{[...data.indicators].sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state)).map((x) => <EvidenceCard key={x.code} x={x} onReplay={() => setReplay(x.code)} onSave={() => setSaving({ code: x.code, name: x.name })} />)}</div></section>
-
-      <section><h2>Timeline</h2>
-        <Show><ol className="relative mt-4 grid gap-y-3 sm:auto-cols-fr sm:grid-flow-col"><li aria-hidden role="presentation" className="a-growx absolute left-0 top-0 h-1 w-full rounded bg-not max-sm:hidden" />{data.timeline.map((e, n) => (
-          <li key={e.label} className="relative border-line pl-5 pr-2 max-sm:border-l-2 sm:pl-0 sm:pt-5"><i style={{ animationDelay: `${n * 0.14}s` }} className={`a-pop absolute size-4 rounded-full border-2 max-sm:-left-[9px] max-sm:top-1 sm:-top-1.5 sm:left-0 ${e.at ? 'border-blue bg-blue' : 'border-[#8a97a8] bg-page'}`} />
-            <span className="block text-sm font-medium leading-snug">{e.label}</span><span className={`text-sm ${e.at ? '' : 'text-soft'}`}>{day(e.at, true)}</span></li>
-        ))}</ol></Show>
-      </section>
 
       {(data.earlier.length > 0 || data.later.length > 0) && <Calls d={data} />}
 
