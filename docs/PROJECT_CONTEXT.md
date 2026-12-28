@@ -35,7 +35,7 @@ Overview → choose a result count → review queue → open a tender → read t
 | A network drawing looks like proof of a scheme | It shows counts of tenders and nothing else. Firms that bid on the same tenders are not linked to each other. Every line opens its records |
 | An award gap is read as overpricing | F3 compares with the buyer's own estimate and says so. Leases and auctions can't be told apart |
 | Price benchmarking is impossible with this data | Needs a GeM sample with quantities and units (see section 14) |
-| Himachal file has no stated licence | Used for analysis, not redistributed. Ask CivicDataLab |
+| The Himachal publisher's page states no licence | The OCP Data Registry lists it as CC BY 4.0. Ask CivicDataLab to confirm |
 
 ## 11. Priorities
 Correct data first, then explainable checks, then replay, then breadth. More indicators are worth less than fewer that hold up to a judge's questions.

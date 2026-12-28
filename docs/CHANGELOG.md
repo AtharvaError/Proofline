@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1 (29 December 2026)
+- Data links go to the official tender websites and to the open data pages, not to code repositories.
+- The Himachal data has a licence after all: the OCP Data Registry lists it as CC BY 4.0.
+- Every result is the same as before.
+
 ## 1.5.0 (29 December 2026)
 - Hindi now covers every page: the limits and rules under each check, all tabs, the printable brief, the comparison, name matching, repair reasons, messages, and the portal's own fixed words such as categories, bid status and reasons for a change.
 - Two tests keep it complete. One reads the source code of every page and fails if a text has no Hindi. The other covers the server's sentences, and checks that no tender title, buyer, firm or place is ever altered.

@@ -133,3 +133,12 @@ def test_reissued_tenders_point_at_each_other():
     r = one("select ocid, next_ocid from reissue limit 1")
     assert [x["ocid"] for x in get(f"/api/tenders/{r['ocid']}")["later"]] == [r["next_ocid"]]
     assert [x["ocid"] for x in get(f"/api/tenders/{r['next_ocid']}")["earlier"]] == [r["ocid"]]
+
+
+def test_data_links_go_to_the_data_and_not_to_a_code_repository():
+    links = [s[k] for s in get("/api/quality")["sources"] for k in ("site", "link")]
+    for ocid in ("ocds-f5kvwu-2022_PWD_26636_1", one("select ocid from tender where source = 'hp' limit 1")["ocid"]):
+        d = get(f"/api/tenders/{ocid}/indicators/F2b/replay")["steps"][0]["data"]
+        links += [d["site"], d["link"], get(f"/api/tenders/{ocid}")["source"]["site"]]
+        assert d["site"].startswith(("https://assamtenders.gov.in", "https://hptenders.gov.in"))
+    assert all(x.startswith("https://") and "github" not in x for x in links)

@@ -8,8 +8,18 @@ TenderLens uses only real public data. The only synthetic records are the small 
 | File | `assam_current_json.zip` | `hp.xlsx` | `cppp/cppp_awards_resolved.csv` |
 | Size | 23.1 MB | 1.6 MB | 161.1 MB |
 | Tenders used | 43,669 | 3,791 | 1,327 matched |
-| Licence | ODbL 1.0 | **Not stated** | CC BY 4.0 |
-| Link | [repository](https://github.com/CivicDataLab/assam-tenders-data) | [repository](https://github.com/CivicDataLab/himachal-pradesh-health-procurement-OCDS) | [dataset](https://huggingface.co/datasets/shreyamm/cppp-contract-winners) |
+| Licence | ODbL 1.0 | CC BY 4.0, as listed by the OCP Data Registry | CC BY 4.0 |
+| Official website | [assamtenders.gov.in](https://assamtenders.gov.in/nicgep/app) | [hptenders.gov.in](https://hptenders.gov.in/nicgep/app) | [eprocure.gov.in/cppp](https://eprocure.gov.in/cppp/) |
+| Open data page | [data.gov.in](https://www.data.gov.in/catalog/assam-public-procurement-data) | [OCP Data Registry](https://data.open-contracting.org/en/publication/77) | [dataset](https://huggingface.co/datasets/shreyamm/cppp-contract-winners) |
+| Exact file we used | [CivicDataLab](https://github.com/CivicDataLab/assam-tenders-data) | [CivicDataLab](https://github.com/CivicDataLab/himachal-pradesh-health-procurement-OCDS) | Same as above |
+
+The website links to the official websites and the open data pages, never to a code repository. The exact file is named here so that anyone can repeat our work.
+
+**These are not the same file.** The Assam page on data.gov.in has yearly files for 2016-17 to 2021-22. We used CivicDataLab's fuller file, which goes to May 2023 and holds the bid lists. The Himachal registry page lists 3,791 tenders and 4,211 awards, the same numbers as our file.
+
+**Licence of the Himachal file.** The publisher's own page states none. The OCP Data Registry lists it as CC BY 4.0. Checked on 29 December 2026.
+
+CivicDataLab also has an [Assam website](https://assam.open-contracting.in/). Its tender list gave a server error on 29 December 2026, so we don't link to it from the app.
 
 Download addresses and SHA-256 fingerprints are in `config/sources.yaml`. `scripts/fetch_data.py` checks them.
 

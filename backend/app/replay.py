@@ -63,7 +63,7 @@ def replay(ocid, code):
         "ocid": ocid, "indicator": saved,
         "steps": [
             {"key": "record", "title": "Original record", "data": {"ocid": ocid, "source": source["title"], "file": source["file"], "position": rec["position"] + 1,
-                                                                   "record_sha256": rec["sha256"], "file_sha256": source["sha256"], "link": source["link"], "licence": source["licence"]}},
+                                                                   "record_sha256": rec["sha256"], "file_sha256": source["sha256"], "link": source["link"], "site": source["site"], "site_name": source["site_name"], "licence": source["licence"]}},
             {"key": "fields", "title": "Fields used", "data": [{k: i[k] for k in ("label", "path", "raw", "source")} for i in saved["inputs"]]},
             {"key": "repairs", "title": "Cleaning and repairs", "data": repairs},
             {"key": "values", "title": "Clean values", "data": [{k: i[k] for k in ("label", "raw", "value")} for i in saved["inputs"]]},

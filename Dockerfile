@@ -1,5 +1,5 @@
 # The demo in one image: the app, the built website and the processed data. It needs no network when it runs.
-# Build the data first (python -m pipeline.run). Do not publish the image: the Himachal Pradesh file has no stated licence.
+# Build the data first (python -m pipeline.run). Do not publish the image: the data files hold the real names of individual contractors.
 FROM node:24-slim AS web
 WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./

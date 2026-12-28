@@ -1,23 +1,33 @@
 # Every raw file: what it is, where it came from and its licence. Paths are inside data/raw.
+#   site       the official website where the tenders were published. Shown first
+#   link       the page where the data can be downloaded by anyone. Never a code repository
+#   download   the exact file we used, checked by its SHA-256. Used by scripts/fetch_data.py, not shown as a link
 assam:
   file: assam_current_json.zip
   sha256: c1f8de1058b0203d521d13423fe346d4011bfc824a27ac0f623c76c7de3a7019
   title: Assam tenders, OCDS format (CivicDataLab)
   licence: ODbL 1.0
-  link: https://github.com/CivicDataLab/assam-tenders-data
+  site: https://assamtenders.gov.in/nicgep/app
+  site_name: Assam Government tender website
+  link: https://www.data.gov.in/catalog/assam-public-procurement-data
+  note: The open data page has the years 2016-17 to 2021-22. We used CivicDataLab's fuller file of the same tenders, which goes to May 2023
   download: https://raw.githubusercontent.com/CivicDataLab/assam-tenders-data/HEAD/data/ProcessedData/ocds-mapped-data/current/ocds_mapped_data.json.zip
 hp:
   file: hp.xlsx
   sha256: 0744e24693c73eb84ff9071a8cef6ba5120b77c19cbc442a2c89b56d8460edcf
   title: Himachal Pradesh health procurement, OCDS format (CivicDataLab)
-  licence: Not stated. Used for analysis, not redistributed
-  link: https://github.com/CivicDataLab/himachal-pradesh-health-procurement-OCDS
+  licence: CC BY 4.0, as listed by the OCP Data Registry
+  site: https://hptenders.gov.in/nicgep/app
+  site_name: Himachal Pradesh Government tender website
+  link: https://data.open-contracting.org/en/publication/77
   download: https://raw.githubusercontent.com/CivicDataLab/himachal-pradesh-health-procurement-OCDS/HEAD/HP%20Health%20Procurements(FY%202017-18%20to%202020-21%20July).xlsx
 cppp:
   file: cppp/cppp_awards_resolved.csv
   sha256: f43bf8e6af4843798fe0b8aaf901e234ba46663f5663e1eead4df930c8699930
   title: CPPP contract winners (Netalink open data)
   licence: CC BY 4.0
+  site: https://eprocure.gov.in/cppp/
+  site_name: Central Public Procurement Portal
   link: https://huggingface.co/datasets/shreyamm/cppp-contract-winners
   download: https://huggingface.co/datasets/shreyamm/cppp-contract-winners/resolve/main/data/cppp_awards_resolved.csv
 ocp131:
@@ -25,5 +35,7 @@ ocp131:
   sha256: ecf3ee1e37689d1df542a5bfddc86d8017201e18511e1cace31e779f37b87b0e
   title: Assam tenders, OCP Data Registry publication 131
   licence: Government Open Data License - India
+  site: https://assamtenders.gov.in/nicgep/app
+  site_name: Assam Government tender website
   link: https://data.open-contracting.org/en/publication/131
   download: https://data.open-contracting.org/en/publication/131/download?name=full.jsonl.gz

@@ -20,7 +20,7 @@ export type Tender = {
   triggered: string[] | null; not_triggered: number; cannot_compute: number; quality: 'CLEAR' | 'CONFLICT' | 'INVALID'; tier: Tier; flags: number
 }
 export type FullTender = Tender & { description: string; office: string | null; contract_type: string | null; contract_days: number | null; method_raw: string | null; awards: number }
-export type Source = { key: string; file: string; sha256: string; title: string; licence: string; link: string; download: string; bytes: number }
+export type Source = { key: string; file: string; sha256: string; title: string; licence: string; site: string; site_name: string; link: string; note?: string; download: string; bytes: number }
 export type LedgerRow = { ocid?: string; field: string; original: string | null; normalized: string | null; transformation: string; status: string; reason: string; version?: string }
 export type Coverage = { state: string; tenders: number; field: string; present: number }
 export type Reissue = { ocid: string; tender_id: string; published: string | null; estimate: number | null; days: number }

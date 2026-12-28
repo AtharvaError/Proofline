@@ -77,7 +77,7 @@ export default function Quality() {
       {tab === 'names' && <NameLinks />}
       {tab === 'sources' && <div className="space-y-6"><section className="panel p-5"><h2>How complete each source is</h2><CoverageTable rows={data.coverage} /></section>
         <section className="panel p-5"><h2>Source files</h2>
-          <ul className="space-y-4 pt-2">{data.sources.map((s) => <li key={s.key}><Out href={s.link}>{s.title}</Out><br />{`Licence: ${s.licence}. ${(s.bytes / 1e6).toFixed(1)} MB.`}<br /><span className="break-all text-sm text-soft">{s.file}, SHA-256 {s.sha256}</span></li>)}</ul>
+          <ul className="space-y-4 pt-2">{data.sources.map((s) => <li key={s.key}><h3>{s.title}</h3><p className="mt-0.5 flex flex-wrap gap-x-5"><Out href={s.site}>{s.site_name}</Out><Out href={s.link}>Open data page</Out></p>{`Licence: ${s.licence}. ${(s.bytes / 1e6).toFixed(1)} MB.`}{s.note && <span className="block">{s.note}</span>}<br /><span className="break-all text-sm text-soft">{s.file}, SHA-256 {s.sha256}</span></li>)}</ul>
           <p className="mt-4 text-sm text-soft">Processed on {day(data.run.processed_at)} with cleaning rules version {data.run.normaliser_version}.</p></section></div>}
       </Tabs>
     </div>

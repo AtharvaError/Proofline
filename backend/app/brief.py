@@ -70,8 +70,8 @@ def section(ocid, notes):
                       + [{"text": f"{g['original']} was read as {g['normalized']}. {g['reason']}", "source": f"Data-quality ledger: {g['field']}"} for g in guessed],
         "questions": [{"text": a["question"], "source": f"Follows from check {a['code']}", "code": a["code"]} for a in asked],
         "notes": notes,
-        "sources": [{"text": f"{src['title']}. Licence: {src['licence']}. Record {raw['position'] + 1}, SHA-256 {raw['sha256']}", "source": src["link"]}]
-                   + [{"text": f"{s['title']}. Licence: {s['licence']}", "source": s["link"]} for s in RUN["sources"] if s["key"] in outside],
+        "sources": [{"text": f"{src['title']}. Licence: {src['licence']}. Record {raw['position'] + 1}, SHA-256 {raw['sha256']}", "source": src["site"]}]
+                   + [{"text": f"{s['title']}. Licence: {s['licence']}", "source": s["site"]} for s in RUN["sources"] if s["key"] in outside],
     }
 
 

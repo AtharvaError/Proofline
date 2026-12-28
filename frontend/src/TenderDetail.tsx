@@ -10,7 +10,6 @@ import { Provisional } from './Suppliers'
 import { BidCounts, Dialog, Failed, FixTag, Loading, More, Out, PriceRuler, StateTag, Tabs, ThresholdBar, TierTag, useTitle, Wide } from './ui'
 import { Plain } from './Words'
 
-const PORTAL: Record<string, string> = { assam: 'https://assamtenders.gov.in', hp: 'https://hptenders.gov.in' }
 const ORDER = ['TRIGGERED', 'NOT_TRIGGERED', 'CANNOT_COMPUTE']
 
 export function EvidenceCard({ x, all, onReplay, onSave }: { x: Indicator; all?: Indicator[]; onReplay: () => void; onSave?: () => void }) {
@@ -77,7 +76,7 @@ function RawDialog({ ocid, inputs, onClose }: { ocid: string; inputs: Indicator[
       {error ? <Failed error={error} /> : !data ? <Loading what="the source record" /> : <div className="p-5">
         <p className="max-w-3xl">{`This is record ${data.position.toLocaleString('en-IN')} in ${data.source.file}, before any cleaning. Lines used by the indicators are marked.`}{data.people_coded > 0 && ` Names of ${data.people_coded} individual ${data.people_coded === 1 ? 'contractor is' : 'contractors are'} replaced by a code.`} Contact details are withheld.</p>
         <p className="mt-2 break-all text-sm text-soft">SHA-256 of the full stored record: {data.sha256}</p>
-        <p className="mt-2"><Out href={data.source.link}>Open the published dataset</Out></p>
+        <p className="mt-2"><Out href={data.source.site}>Open the official tender website</Out><span className="mx-3" aria-hidden>|</span><Out href={data.source.link}>Open the open data page</Out></p>
         <pre className="mt-4 overflow-x-auto rounded border border-line bg-page p-3 text-[13px] leading-relaxed" role="region" aria-label="Source record text" tabIndex={0}>{JSON.stringify(data.record, null, 2).split('\n').map((line, i) => keys.some(([k, v]) => line.includes(k) && line.includes(v)) ? <mark key={i} className="block bg-[#ffe9a8] font-semibold">{line}</mark> : line + '\n')}</pre>
       </div>}
     </Dialog>
@@ -169,7 +168,8 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
         {data.buyer_link.rule && data.buyer_link.rule !== 'SOURCE_LEVEL' && <p className="mt-3 max-w-prose">{`Buyer grouped with ${data.buyer_link.org}.`} {data.buyer_link.why[data.buyer_link.rule]}.</p>}
         {t.description && t.description !== t.title && <p className="mt-3 max-w-prose">{t.description}</p>}
         <h3 className="mt-6">Check it at the source</h3>
-        <p className="mt-1 max-w-prose">This record comes from <Out href={data.source.link}>{data.source.title}</Out> {`(licence: ${data.source.licence}). You can also search for tender ID ${t.tender_id} on the`} <Out href={PORTAL[t.source]}>official state portal</Out>, though older tenders may no longer be listed.</p>
+        <p className="mt-1 max-w-prose">This tender was published on the <Out href={data.source.site}>{data.source.site_name}</Out>{`. Search there for tender ID ${t.tender_id}. Older tenders may no longer be listed.`}</p>
+        <p className="mt-2 max-w-prose"><Out href={data.source.link}>Open data page</Out>{`. Data: ${data.source.title}. Licence: ${data.source.licence}.`}</p>
       </section>}
       </Tabs>
       </div>

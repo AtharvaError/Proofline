@@ -3,7 +3,7 @@
     python scripts/hindi_sheet.py                      writes hindi-review.xlsx in the project folder
     python scripts/hindi_sheet.py apply FILE.xlsx      puts the corrections into frontend/src/hi.json
 
-`apply` changes nothing unless every correction is safe: the English line must exist and the {gaps} must be the same.
+`apply` changes nothing unless every correction keeps the {gaps} of its line. Lines the app no longer has are left out and listed.
 """
 import json
 import re
@@ -197,7 +197,7 @@ def apply(path):
             if not hi:
                 continue
             if en not in words:
-                wrong.append(f"{ws.title}: this English line is not in the app: {en}")
+                notes.append(f"{ws.title}: the app no longer has this line, so the correction was left out: {en}")
             elif sorted(GAP.findall(hi)) != sorted(GAP.findall(words[en])):
                 wrong.append(f"{ws.title}: the marks differ. Needed {' '.join(GAP.findall(words[en])) or 'none'}, found {' '.join(GAP.findall(hi)) or 'none'}: {hi}")
             elif hi != words[en]:

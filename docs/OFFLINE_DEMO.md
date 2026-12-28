@@ -53,7 +53,7 @@ Do this after any change to the code or data. It needs Docker, and internet for 
 .\scripts\package-demo.cmd
 ```
 
-**Do not put the image or the package online.** It contains the Himachal Pradesh data, whose licence is not stated, and the real names of individual contractors inside the data files. Carry it by USB stick or a private drive.
+**Do not put the image or the package online.** The data files inside hold the real names of individual contractors. Carry it by USB stick or a private drive.
 
 ## How it is locked down
 The demo answers only on the laptop itself, not on the network. It runs as an ordinary user with a read-only file system, no extra rights and at most 1 GB of memory. Only the saved-cases volume can be written.
