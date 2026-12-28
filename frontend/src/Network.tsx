@@ -5,7 +5,6 @@ import { count, day, money, useApi, type Meta, type Net, type NetEdge, type NetN
 import { Provisional } from './Suppliers'
 import { Failed, keepFocus, Loading, PageError, useTitle, Wide } from './ui'
 
-const COL = 250, GAP = 120, ROW = 62, NODE = 50
 const ICON = { buyer: Landmark, firm: Building2, tender: FileText, person: User }
 const KIND = { buyer: 'Buyer', firm: 'Firm', tender: 'Tender', person: 'Individual contractor' }
 
@@ -20,29 +19,45 @@ const key = (e: NetEdge) => `${e.from}|${e.to}`
 const said = (e: NetEdge) => (e.how === 'won' ? (e.org ? `won ${count(e.n)} tender${e.n === 1 ? '' : 's'}` : 'won') : e.how)
 
 function Diagram({ net, fy, chosen, choose }: { net: Net; fy: string; chosen: string; choose: (e: NetEdge) => void }) {
-  const columns = net.columns.filter((c) => c.length)
-  const height = Math.max(...columns.map((c) => c.length)) * ROW
-  const at = new Map<string, { x: number; y: number }>()
-  columns.forEach((c, i) => c.forEach((n, j) => at.set(n.id, { x: i * (COL + GAP), y: (height - c.length * ROW) / 2 + j * ROW + ROW / 2 })))
+  const columns = net.columns.filter(c => c.length)
+  const height = Math.max(480, ...columns.map(c => c.length * 64 + 48))
+  const width = Math.max(800, 180 + (columns.length - 1) * 300)
+  const at = new Map<string, { x: number; y: number; w: number }>()
+  columns.forEach((c, i) => c.forEach((n, j) => {
+    const w = n.id === net.focus.id ? 140 : 218
+    at.set(n.id, { x: i === 0 ? 20 : 180 + (i - 1) * 300 + 44, y: (height - c.length * 64) / 2 + j * 64 + 32, w })
+  }))
   return (
-    <Wide className="p-4">
-      <div className="relative" style={{ width: columns.length * COL + (columns.length - 1) * GAP, height }}>
-        <svg aria-hidden className="mark absolute inset-0 size-full">{net.edges.map((e) => {
-          const a = at.get(e.from)!, b = at.get(e.to)!
-          const [l, r] = a.x < b.x ? [a, b] : [b, a]
-          const x1 = l.x + COL, x2 = r.x, mid = (x1 + x2) / 2, on = key(e) === chosen
-          const path = `M${x1},${l.y} C${mid},${l.y} ${mid},${r.y} ${x2},${r.y}`
-          return <g key={key(e)} className="cursor-pointer" onClick={() => choose(e)}>
-            <path d={path} fill="none" stroke={on ? 'var(--color-ink)' : e.how === 'won' ? '#2f6ea5' : '#6b7a8f'} strokeWidth={1.5 + Math.min(e.n, 24) / 5 + (on ? 1.5 : 0)} strokeDasharray={e.how === 'won' ? undefined : '5 4'} />
-            <path d={path} fill="none" stroke="transparent" strokeWidth="14"><title>{said(e)}</title></path>
-            {e.org && <text x={x2 - 14} y={r.y - 6} textAnchor="end" className="fill-ink text-[13px] font-semibold" stroke="white" strokeWidth="4" paintOrder="stroke">{e.n}</text>}</g>
-        })}</svg>
-        <ul>{columns.flat().map((n) => {
+    <Wide className="network-viewport">
+      <div className="network-canvas" style={{ width, height }}>
+        <svg aria-hidden className="absolute inset-0 size-full">
+          <defs>
+            <linearGradient id="link-light"><stop stopColor="#77766d" stopOpacity=".45"/><stop offset=".55" stopColor="#a53500"/><stop offset="1" stopColor="#a53500" stopOpacity=".75"/></linearGradient>
+            <filter id="line-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          {net.edges.map(e => {
+            const a = at.get(e.from), b = at.get(e.to)
+            if (!a || !b) return null
+            const [l, r] = a.x < b.x ? [a, b] : [b, a]
+            const x1 = l.x + l.w, x2 = r.x, mid = (x1 + x2) / 2
+            const path = `M${x1},${l.y} C${mid},${l.y} ${mid},${r.y} ${x2},${r.y}`
+            const on = key(e) === chosen
+            return <g key={key(e)} className="cursor-pointer" onClick={() => choose(e)}>
+              <path d={path} fill="none" stroke="#a53500" strokeWidth={on ? 5 : 3} opacity=".32" />
+              <path d={path} fill="none" stroke="url(#link-light)" strokeWidth={on ? 2.7 : 1.4} strokeDasharray={e.how === 'won' ? undefined : '5 4'}/>
+              <circle cx={x2 - 5} cy={r.y} r="3" fill="#a53500"/>
+              <path d={path} fill="none" stroke="transparent" strokeWidth="16"><title>{said(e)}</title></path>
+            </g>
+          })}
+        </svg>
+        <ul>{columns.flat().map(n => {
           const p = at.get(n.id)!, Icon = ICON[n.kind], focus = n.id === net.focus.id
-          const look = `absolute flex items-center gap-2 rounded border px-2.5 text-sm leading-tight ${focus ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink hover:border-blue'}`
-          const inside = <><Icon size={16} className="shrink-0" aria-hidden /><span className="min-w-0"><span className="sr-only">{KIND[n.kind]}: </span><span className="line-clamp-2">{n.label}</span></span></>
-          return <li key={n.id} title={n.label}>{focus || n.kind === 'person' ? <span aria-current={focus || undefined} className={look} style={{ left: p.x, top: p.y - NODE / 2, width: COL, height: NODE }}>{inside}</span>
-            : <Link to={centre(n, fy)} className={`${look} no-underline`} style={{ left: p.x, top: p.y - NODE / 2, width: COL, height: NODE }}>{inside}</Link>}</li>
+          const style = { left: p.x, top: p.y, width: p.w }
+          const inside = <><span className="network-node-icon"><Icon size={16} aria-hidden /></span><span className="min-w-0"><small>{KIND[n.kind]}</small><span className="line-clamp-2">{n.label}</span></span></>
+          return <li key={n.id} title={n.label}>{focus ?
+            <span id="network-focus" aria-current className="network-focus" style={style}><span className="network-orb"><Icon size={25} aria-hidden /></span><span>{n.label}</span><small>Current focus</small></span>
+            : n.kind === 'person' ? <span className="network-node" style={style}>{inside}</span>
+            : <Link to={centre(n, fy)} className="network-node" style={style}>{inside}</Link>}</li>
         })}</ul>
       </div>
     </Wide>
@@ -139,3 +154,5 @@ export default function Network() {
     </div>
   )
 }
+
+

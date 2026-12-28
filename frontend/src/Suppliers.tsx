@@ -1,3 +1,4 @@
+import { Building2 as HeadingIcon } from 'lucide-react'
 import { ChevronLeft, ChevronRight, Info, Search, Waypoints } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
@@ -25,7 +26,7 @@ export default function Suppliers() {
   const page = +(at('page') || 1), pages = Math.max(1, Math.ceil((data?.total ?? 0) / 25))
   return (
     <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
-      <header className="max-w-3xl"><h1>Suppliers</h1><p className="mt-2 text-soft">Firms that bid for or won the tenders in this data. Individual contractors are not listed, to protect their privacy. Winning often is not a sign of wrongdoing.</p></header>
+      <header className="page-heading"><span className="heading-icon" aria-hidden><HeadingIcon size={22} /></span><div><h1>Suppliers</h1><p className="mt-2 text-soft">Firms that bid for or won the tenders in this data. Individual contractors are not listed, to protect their privacy. Winning often is not a sign of wrongdoing.</p></div></header>
       <Provisional />
       <section className="panel p-4 sm:p-5" aria-label="Firms">
         <form role="search" className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); set({ q: String(new FormData(e.currentTarget).get('q')).trim() }) }}>
@@ -61,7 +62,7 @@ export function SupplierPage() {
   if (!data) return <Loading what="the firm" />
   const s = data.supplier
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
+    <div className="page-wrap">
       <header>{back}<h1 className="mt-2">{s.name}</h1>
         {s.wins > 0 && <p className="mt-2"><Link className="btn" to={`/network?firm=${id}`}><Waypoints size={16} aria-hidden />Show in network</Link></p>}
         <p className="mt-2 max-w-prose">{s.wins ? <>Won {count(s.wins)} tender{s.wins === 1 ? '' : 's'} from {data.buyers.length} buyer{data.buyers.length === 1 ? '' : 's'} in this data.</> : 'No wins are recorded in this data.'}{s.bids > 0 && ` Appears in ${count(s.bids)} Assam bid list${s.bids === 1 ? '' : 's'}.`}{s.value != null && ` The awards that can be added up come to ${money(s.value)}.`}</p>

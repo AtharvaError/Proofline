@@ -1,3 +1,4 @@
+import { FolderOpen as HeadingIcon } from 'lucide-react'
 import { CheckCircle2, ChevronLeft, Columns3, FileText, Printer, Trash2, TriangleAlert } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -13,8 +14,8 @@ export default function Cases() {
   const { data, error, refetch } = useApi<CaseRow[]>('/api/cases')
   const send = useSend(), go = useNavigate()
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header className="max-w-3xl"><h1>Investigations</h1><p className="mt-2 text-soft">Collect tenders and evidence in a case, add notes, then make a brief or an RTI draft. Cases are stored only on this computer. There is no login, so anyone who uses this computer can read them.</p></header>
+    <div className="page-wrap">
+      <header className="page-heading"><span className="heading-icon" aria-hidden><HeadingIcon size={22} /></span><div><h1>Investigations</h1><p className="mt-2 text-soft">Collect tenders and evidence in a case, add notes, then make a brief or an RTI draft. Cases are stored only on this computer. There is no login, so anyone who uses this computer can read them.</p></div></header>
       <form className="panel flex flex-wrap items-end gap-3 p-4" onSubmit={async (e) => { e.preventDefault(); const r = await send.mutateAsync(['POST', '/api/cases', { title: String(new FormData(e.currentTarget).get('title')).trim() }]).catch(() => null); if (r) go(`/cases/${r.id}`) }}>
         <label className="min-w-0 grow text-sm font-medium">New case<input name="title" required maxLength={120} pattern=".*\S.*" placeholder="For example: Short bidding times, 2022" className="field mt-1 font-normal" /></label>
         <button className="btn btn-main" disabled={send.isPending}>Create case</button>
@@ -54,7 +55,7 @@ export function CasePage() {
   if (!c) return <Loading what="the case" />
   const remove = (item: number, what: string) => window.confirm(`Remove ${what} from this case? Its notes are deleted too.`) && send.mutate(['DELETE', `${path}/items/${item}`], { onSuccess: () => setTimeout(keepFocus, 300) })
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
+    <div className="page-wrap">
       <header>{back}<h1 className="mt-2">{c.title}</h1>
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <label className="text-sm font-medium">Status<select className="field mt-1 font-normal" value={c.status} onChange={(e) => send.mutate(['PATCH', path, { status: e.target.value as CaseStatus }])}>{Object.entries(CASE_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>

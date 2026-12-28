@@ -1,3 +1,4 @@
+import { FileText as HeadingIcon } from 'lucide-react'
 import { ChevronLeft, Copy, Download } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
@@ -9,8 +10,8 @@ export default function RtiHome() {
   const { data, error, refetch } = useApi<CaseRow[]>('/api/cases')
   const ready = data?.filter((c) => c.tenders > 0)
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header><h1>RTI Briefs</h1><p className="mt-2 max-w-prose text-soft">Draft requests under the Right to Information Act, 2005 for the tenders in a case. You review them, fill in your details and send them yourself.</p></header>
+    <div className="page-wrap">
+      <header className="page-heading"><span className="heading-icon" aria-hidden><HeadingIcon size={22} /></span><div><h1>RTI Briefs</h1><p className="mt-2 max-w-prose text-soft">Draft requests under the Right to Information Act, 2005 for the tenders in a case. You review them, fill in your details and send them yourself.</p></div></header>
       <section className="panel p-4 sm:p-5"><h2>How the drafts are written</h2><ul className="mt-2 max-w-prose list-disc space-y-1.5 pl-5">
         <li>They ask for copies of records. An information officer does not have to answer “why” questions.</li>
         <li>They do not mention our flags. The Act does not ask you to give a reason, and a request is not the place for claims.</li>
@@ -53,7 +54,7 @@ export function RtiDrafts() {
   if (error) return <PageError title="Drafts not shown" error={error} retry={refetch} />
   if (!data) return <Loading what="the drafts" />
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
+    <div className="page-wrap">
       <header><Link to={`/cases/${data.id}`} className="hit gap-1"><ChevronLeft size={16} aria-hidden />Back to the case</Link><h1 className="mt-2">RTI drafts: {data.title}</h1>
         <p className="mt-2 max-w-prose text-soft">These are drafts, not legal advice. Read each one before sending it. <Out href={data.guide}>Official guide to the Act</Out></p></header>
       {data.drafts.length ? data.drafts.map((d) => <Draft key={d.ocid} d={d} />) : <p>This case has no tenders in the current data.</p>}
