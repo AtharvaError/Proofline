@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1-dev, demo package (28 December 2026)
+**Added**
+- A Docker image with the app, website and processed data, and scripts to package and start it offline.
+- `requirements-app.txt`: only what the running app needs. `requirements.txt` now builds on it.
+
+No features or results changed.
+
 ## 0.6.0-dev, Phase 3 step 1 (28 December 2026)
 **Added**
 - Investigations: save tenders and evidence to a case, with notes, a status and a change log that shows tampering.

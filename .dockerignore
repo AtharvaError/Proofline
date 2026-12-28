@@ -1,0 +1,16 @@
+# Everything stays out unless it is listed here, so saved cases and raw files can never slip into an image.
+*
+!backend
+!engine
+!pipeline
+!config
+!labels/accuracy.json
+!data/processed
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src
+!requirements-app.txt
+**/__pycache__

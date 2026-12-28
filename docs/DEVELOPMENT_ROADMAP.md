@@ -25,7 +25,10 @@ The full plan for this phase:
 Relationship network with a source record behind each link, saved cases with notes and a hash-chained log, tender comparison, cited reports, RTI drafts that separate facts, statistics, gaps and questions.
 **Exit check:** every line in a generated report links to a field or a stored result.
 
-## Phase 4: hackathon readiness
+## Phase 4: hackathon readiness. Started
+**Built:** the case studies, and a Docker package that runs offline. See [OFFLINE_DEMO.md](OFFLINE_DEMO.md).
+
+The full plan for this phase:
 Docker, a packed offline demo, faster detail queries, case studies (**written**), full accessibility review, demo rehearsal, Hindi labels if time allows.
 **Exit check:** a clean laptop runs the demo offline from the README.
 
@@ -33,5 +36,4 @@ Docker, a packed offline demo, faster detail queries, case studies (**written**)
 - Name-linking accuracy rests on draft AI labels until two people have labelled the sheet.
 - Most small firms and all individuals can't be told apart beyond their name.
 - The full test suite takes about a minute in one go, because API tests read from Parquet.
-- No Docker file yet.
 - Accessibility was built in (labels, focus, contrast, reduced motion) but has not had a full audit.

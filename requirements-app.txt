@@ -1,0 +1,6 @@
+# What the running app needs. requirements.txt adds the data pipeline and the tests.
+duckdb==2.0.1
+fastapi==0.168.4
+PyYAML==6.0.5
+rapidfuzz==4.0.1
+uvicorn==0.58.0

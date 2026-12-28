@@ -46,6 +46,10 @@ Then open <http://127.0.0.1:8766>. The download is about 188 MB and the data bui
 - After rebuilding the data, restart the server. It keeps a small summary in memory.
 - For frontend work, keep the server running and use `npm.cmd --prefix frontend run dev`.
 
+## Carry the demo to another laptop
+
+To make one folder that runs offline with Docker, see [the offline demo guide](docs/OFFLINE_DEMO.md).
+
 ## Test
 
 ```powershell
