@@ -1,3 +1,4 @@
+import { ArrowRight, Building2, CircleAlert, ClipboardList, FileSearch, Layers3 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { count, day, STATE, useApi, type Overview as Data, type RuleStats, type State } from './api'
@@ -52,22 +53,40 @@ export default function Overview() {
   if (!data) return <Loading what="the overview" />
   const t = data.totals
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header className="max-w-3xl">
-        <h1>{count(t.tenders)} public tenders and {data.indicators.length} checks you can rerun yourself</h1>
-        <p className="mt-2 text-soft">{count(t.buyers)} government buyers in Assam and Himachal Pradesh, published from {day(t.first)} to {day(t.last)}. {count(t.with_indicator)} tenders triggered at least one indicator. In {count(t.with_conflict)}, the sources give different bidder counts, so we do not judge the number of bids.</p>
+    <div className="page-wrap">
+      <header className="overview-hero">
+        <div className="hero-content">
+          <div className="eyebrow"><Layers3 size={15} aria-hidden /> Procurement overview</div>
+          <h1>Public tender intelligence</h1>
+          <p>Explore public procurement records from Assam and Himachal Pradesh, with transparent checks linked to their sources.</p>
+          <Link to="/tenders" className="hero-action">Explore tenders <ArrowRight size={17} aria-hidden /></Link>
+        </div>
       </header>
 
+      <section aria-label="Overview metrics" className="metric-grid">
+        {[
+          { label: 'Public tenders', value: t.tenders, icon: ClipboardList },
+          { label: 'Government buyers', value: t.buyers, icon: Building2 },
+          { label: 'With an indicator', value: t.with_indicator, icon: FileSearch },
+          { label: 'Bid-count conflicts', value: t.with_conflict, icon: CircleAlert },
+        ].map(({ label, value, icon: Icon }) => <div className="panel metric-card" key={label}>
+          <span className="metric-icon"><Icon size={21} strokeWidth={1.8} aria-hidden /></span>
+          <div><p className="metric-label">{label}</p><p className="metric-value">{count(value)}</p></div>
+        </div>)}
+      </section>
+      <p className="text-sm text-soft">Records published from {day(t.first)} to {day(t.last)}. Indicators are prompts for review and are not proof of corruption.</p>
+
       <section className="panel p-4 sm:p-5" aria-labelledby="checks">
+        <p className="section-kicker">Indicator analysis</p>
         <h2 id="checks">What each check found</h2>
         <p className="mb-4 text-soft">Select a number to see those tenders.</p>
-        <div className="space-y-5">{data.indicators.map((r) => <div key={r.code}><h3 className="mb-1.5">{r.name} <span className="font-normal text-soft">({r.code})</span></h3><StateBar r={r} /></div>)}</div>
+        <div className="space-y-5">{data.indicators.map((r) => <div className="check-row" key={r.code}><h3 className="mb-1.5">{r.name} <span className="font-normal text-soft">({r.code})</span></h3><StateBar r={r} /></div>)}</div>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="panel min-w-0 p-4 sm:p-5" aria-labelledby="years"><h2 id="years" className="mb-4">Time given to bid in Assam</h2><YearChart rows={data.window_by_year} /></section>
+        <section className="panel min-w-0 p-4 sm:p-5" aria-labelledby="years"><p className="section-kicker">Bidding patterns</p><h2 id="years" className="mb-4">Time given to bid in Assam</h2><YearChart rows={data.window_by_year} /></section>
         <section className="panel min-w-0 p-4 sm:p-5" aria-labelledby="gaps">
-          <h2 id="gaps">What the source data holds</h2>
+          <p className="section-kicker">Source coverage</p><h2 id="gaps">What the source data holds</h2>
           <p className="mb-2 text-soft">Share of tenders with each field. A gap here is why a check often can’t be computed.</p>
           <CoverageTable rows={data.coverage} />
           <p className="mt-3"><Link to="/data-quality">See every repair and conflict</Link></p>
@@ -75,7 +94,7 @@ export default function Overview() {
       </div>
 
       <section className="panel p-4 sm:p-5" aria-labelledby="start">
-        <h2 id="start">Where to start</h2>
+        <p className="section-kicker">Quick access</p><h2 id="start">Where to start</h2>
         <ul className="mt-2 space-y-2">
           <li><Link to="/tenders?indicator=F2a&indicator_state=TRIGGERED&sort=window">Assam tenders with the shortest bidding time under the 21-day rule</Link></li>
           <li><Link to="/tenders?indicator=F1&indicator_state=TRIGGERED">Tenders where the record shows one bid</Link></li>
@@ -87,3 +106,4 @@ export default function Overview() {
     </div>
   )
 }
+

@@ -65,7 +65,7 @@ export default function Explorer() {
   const back = `/tenders?${query}`
 
   return (
-    <div className="lg:grid lg:h-dvh lg:grid-cols-[minmax(340px,2fr)_minmax(0,3fr)]">
+    <div className="lg:grid lg:h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(340px,2fr)_minmax(0,3fr)]">
       <section aria-label="Find tenders" className={`flex min-h-0 flex-col border-r border-line bg-white ${ocid ? 'max-lg:hidden' : ''}`}>
         <h1 className="sr-only">Tender Explorer</h1>
         <form role="search" className="border-b border-line p-3" onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget); set(Object.fromEntries(['q', 'supplier', 'pincode', 'min_value', 'max_value', 'bidders'].filter((k) => data.has(k)).map((k) => [k, String(data.get(k)).trim()]))) }}>
@@ -117,3 +117,4 @@ export default function Explorer() {
     </div>
   )
 }
+

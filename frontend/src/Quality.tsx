@@ -1,3 +1,4 @@
+import { Database as HeadingIcon } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router'
 import { count, day, FIX, show, useApi, type LedgerRow, type Page, type Quality as Data } from './api'
 import NameLinks from './NameLinks'
@@ -38,8 +39,8 @@ export default function Quality() {
   if (!data) return <Loading what="data quality" />
   const b = data.bid_counts, d = data.date_orders
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header className="max-w-3xl"><h1>What was wrong with the data, and what we did</h1><p className="mt-2 text-soft">The source files are never changed. Each fix is written down with the original value, the new value and the reason.</p></header>
+    <div className="page-wrap">
+      <header className="page-heading"><span className="heading-icon" aria-hidden><HeadingIcon size={22} /></span><div><h1>What was wrong with the data, and what we did</h1><p className="mt-2 text-soft">The source files are never changed. Each fix is written down with the original value, the new value and the reason.</p></div></header>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="panel p-4 sm:p-5"><h2>Bidder counts that disagree</h2>

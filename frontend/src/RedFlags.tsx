@@ -1,3 +1,4 @@
+import { Flag as HeadingIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { count, REASON, useApi, type RuleStats } from './api'
 import { StateBar } from './Overview'
@@ -9,10 +10,10 @@ export default function RedFlags() {
   if (error) return <PageError title="Red Flags" error={error} retry={refetch} />
   if (!data) return <Loading what="the indicators" />
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-      <header className="max-w-3xl"><h1>Red flags and how they work</h1>
+    <div className="page-wrap">
+      <header className="page-heading"><span className="heading-icon" aria-hidden><HeadingIcon size={22} /></span><div><h1>Red flags and how they work</h1>
         <p className="mt-2 text-soft">Each check gives one of three answers: triggered, not triggered or cannot compute. There is no overall risk score. Risk indicators are not proof of corruption.</p>
-        <p className="mt-3"><Link className="btn" to="/tenders?any_indicator=true">See all tenders with a triggered indicator</Link></p></header>
+        <p className="mt-3"><Link className="btn" to="/tenders?any_indicator=true">See all tenders with a triggered indicator</Link></p></div></header>
       {data.map((r) => (
         <section key={r.code} className="panel p-4 sm:p-5" aria-labelledby={r.code}>
           <h2 id={r.code}>{r.name} <span className="font-normal text-soft">({r.code}, version {r.version})</span></h2>

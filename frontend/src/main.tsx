@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { Building2, Database, FileText, Flag, FolderOpen, LayoutList, Table2, Waypoints } from 'lucide-react'
+import { Activity, Building2, Database, FileText, Flag, FolderOpen, LayoutDashboard, ListFilter, Menu, PanelsTopLeft, Network as NetworkIcon, X } from 'lucide-react'
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router'
@@ -16,64 +16,89 @@ import RtiHome, { RtiDrafts } from './Rti'
 import Suppliers, { SupplierPage } from './Suppliers'
 import { keepFocus, useTitle } from './ui'
 
-const NAV = [['/', 'Overview', Table2], ['/tenders', 'Tender Explorer', LayoutList], ['/red-flags', 'Red Flags', Flag], ['/suppliers', 'Suppliers', Building2], ['/network', 'Relationship Network', Waypoints], ['/data-quality', 'Data Quality', Database], ['/cases', 'Investigations', FolderOpen], ['/rti', 'RTI Briefs', FileText]] as const
+const NAV = [
+  { label: 'Explore', items: [['/', 'Overview', LayoutDashboard], ['/tenders', 'Tender Explorer', ListFilter], ['/red-flags', 'Red Flags', Flag], ['/suppliers', 'Suppliers', Building2], ['/network', 'Relationship Network', NetworkIcon]] },
+  { label: 'Workspace', items: [['/data-quality', 'Data Quality', Database], ['/cases', 'Investigations', FolderOpen], ['/rti', 'RTI Briefs', FileText]] },
+] as const
 
 function NotFound() {
   useTitle('Page not found')
-  return <div className="p-6"><h1>Page not found</h1><p className="mt-2">Go to the <Link to="/tenders">Tender Explorer</Link> to search for a tender.</p></div>
+  return <div className="page-wrap"><h1>Page not found</h1><p className="mt-2">Go to the <Link to="/tenders">Tender Explorer</Link> to search for a tender.</p></div>
 }
 
 function Shell() {
   const { pathname } = useLocation()
   const meta = useApi<Meta>('/api/meta')
   const [said, setSaid] = useState('')
+  const [menuOpen, setMenuOpen] = useState(false)
   const first = useRef(true)
+  const current = NAV.flatMap(g => [...g.items]).find(([to]) => to === '/' ? pathname === '/' : pathname.startsWith(to))?.[1] ?? 'Workspace'
   useEffect(() => {
     const say = () => { if (!first.current) setSaid(document.title.replace(' | TenderLens', '')) }
     window.addEventListener('titlechange', say)
     return () => window.removeEventListener('titlechange', say)
   }, [])
-  useEffect(() => { // the first page is announced by the browser itself
+  useEffect(() => {
+    setMenuOpen(false)
     if (first.current) { const t = setTimeout(() => { first.current = false }, 1500); return () => clearTimeout(t) }
     keepFocus()
   }, [pathname])
   return (
-    <div className="lg:flex">
-      <a href="#main" className="btn absolute left-2 top-2 z-20 -translate-y-20 focus:translate-y-0">Skip to content</a>
-      <nav aria-label="Main" className="bg-ink text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-56 lg:shrink-0 lg:flex-col lg:overflow-y-auto">
-        <Link to="/" className="block px-4 pb-1 pt-3 font-head text-2xl font-semibold text-white no-underline lg:pt-5">TenderLens</Link>
-        <p className="hidden px-4 pb-4 text-sm text-white/75 lg:block">Every result can be rechecked from its source</p>
-        <ul className="flex overflow-x-auto px-2 pb-2 lg:block">
-          {NAV.map(([to, name, Icon]) => (
-            <li key={to}><NavLink to={to} end={to === '/'} className={({ isActive }) => `flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded px-3 text-white no-underline focus-visible:outline-white ${isActive ? 'bg-white/18 font-semibold' : 'hover:bg-white/10'}`}><Icon size={17} aria-hidden />{name}</NavLink></li>
-          ))}
-        </ul>
-        <div className="hidden px-5 pt-5 text-sm text-white/70 lg:block">
-          <p className="mb-1.5 border-t border-white/20 pt-4">Not built yet</p>
-          <p>Price Intelligence. The sources have no quantities or unit prices to compare.</p>
+    <div className="app-shell">
+      <a href="#main" className="skip-link">Skip to content</a>
+      {menuOpen && <button className="menu-scrim lg:hidden" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
+      <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+        <div className="brand-row">
+          <Link to="/" className="brand" aria-label="TenderLens home">
+            <span className="brand-mark" aria-hidden><svg viewBox="0 0 36 36" fill="none"><path d="M18 5 30 12v12l-12 7-12-7V12L18 5Z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round"/><path d="m6 12 12 7 12-7M18 19v12M12 8.5l12 7" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round"/></svg></span>
+            <span><strong>TenderLens</strong><small>PUBLIC INTELLIGENCE</small></span>
+          </Link>
+          <button className="close-nav lg:hidden" aria-label="Close navigation" onClick={() => setMenuOpen(false)}><X size={20}/></button>
         </div>
-        <p className="mt-auto hidden p-5 text-sm text-white/75 lg:block">Real public records from Assam and Himachal Pradesh, 2012 to 2023. Risk indicators are not proof of corruption.</p>
-      </nav>
-      <main id="main" tabIndex={-1} className="min-w-0 flex-1">
-        <p role="status" className="sr-only">{said}</p>
-        {!!meta.data?.sample && <p className="bg-amberwash px-4 py-2 text-amber">This is a small test build with {meta.data.sample} records per source. Counts are not for the full data.</p>}
-        <Routes>
-          <Route path="/" element={<Overview />} />
-          <Route path="/tenders/:ocid?" element={<Explorer />} />
-          <Route path="/red-flags" element={<RedFlags />} />
-          <Route path="/suppliers" element={<Suppliers />} />
-          <Route path="/suppliers/:id" element={<SupplierPage />} />
-          <Route path="/network" element={<Network />} />
-          <Route path="/data-quality" element={<Quality />} />
-          <Route path="/cases" element={<Cases />} />
-          <Route path="/cases/:id" element={<CasePage />} />
-          <Route path="/cases/:id/brief" element={<CaseBrief />} />
-          <Route path="/cases/:id/compare" element={<CompareTenders />} />
-          <Route path="/rti" element={<RtiHome />} />
-          <Route path="/rti/:id" element={<RtiDrafts />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
+        <nav aria-label="Main" className="side-nav">
+          {NAV.map(group => <div className="nav-group" key={group.label}>
+            <p>{group.label}</p>
+            <ul>{group.items.map(([to, name, Icon]) => <li key={to}>
+              <NavLink to={to} end={to === '/'} className={({ isActive }) => `nav-item ${isActive ? 'nav-active' : ''}`}><span className="nav-icon"><Icon size={19} strokeWidth={1.8} aria-hidden /></span><span>{name}</span></NavLink>
+            </li>)}</ul>
+          </div>)}
+        </nav>
+        <div className="sidebar-foot">
+          <span className="side-foot-icon"><Activity size={18} aria-hidden /></span>
+          <div><strong>Source transparency</strong><p>Results can be rechecked against public records.</p></div>
+        </div>
+      </aside>
+      <div className="workspace">
+        <header className="topbar noprint">
+          <div className="flex min-w-0 items-center gap-3">
+            <button className="menu-button lg:hidden" aria-label="Open navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}><Menu size={21}/></button>
+            <PanelsTopLeft size={19} className="hidden text-soft lg:block" aria-hidden />
+            <span className="top-divider hidden lg:block" />
+            <span className="top-context">Workspace</span><span className="text-soft" aria-hidden>/</span><strong className="truncate">{current}</strong>
+          </div>
+          <span className="top-badge"><span /> Public records</span>
+        </header>
+        <main id="main" tabIndex={-1} className="main-content">
+          <p role="status" className="sr-only">{said}</p>
+          {!!meta.data?.sample && <p className="sample-banner">This is a small test build with {meta.data.sample} records per source. Counts are not for the full data.</p>}
+          <Routes>
+            <Route path="/" element={<Overview />} />
+            <Route path="/tenders/:ocid?" element={<Explorer />} />
+            <Route path="/red-flags" element={<RedFlags />} />
+            <Route path="/suppliers" element={<Suppliers />} />
+            <Route path="/suppliers/:id" element={<SupplierPage />} />
+            <Route path="/network" element={<Network />} />
+            <Route path="/data-quality" element={<Quality />} />
+            <Route path="/cases" element={<Cases />} />
+            <Route path="/cases/:id" element={<CasePage />} />
+            <Route path="/cases/:id/brief" element={<CaseBrief />} />
+            <Route path="/cases/:id/compare" element={<CompareTenders />} />
+            <Route path="/rti" element={<RtiHome />} />
+            <Route path="/rti/:id" element={<RtiDrafts />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+      </div>
     </div>
   )
 }
@@ -82,3 +107,5 @@ const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinit
 createRoot(document.getElementById('root')!).render(
   <StrictMode><QueryClientProvider client={client}><BrowserRouter><Shell /></BrowserRouter></QueryClientProvider></StrictMode>,
 )
+
+
