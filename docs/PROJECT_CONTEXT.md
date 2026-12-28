@@ -32,6 +32,7 @@ Overview → choose a result count → review queue → open a tender → read t
 | Bidder counts conflict | Nothing is computed. Both values are shown |
 | Names of individual contractors leak | Replaced by codes before the API. A test checks this. Names inside free-text titles are not detected |
 | A firm with many wins is read as suspicious | No ranking by risk, no share of a buyer's spending and no flags on the Suppliers page. It says that winning often is not a sign of wrongdoing |
+| A network drawing looks like proof of a scheme | It shows counts of tenders and nothing else. Firms that bid on the same tenders are not linked to each other. Every line opens its records |
 | An award gap is read as overpricing | F3 compares with the buyer's own estimate and says so. Leases and auctions can't be told apart |
 | Price benchmarking is impossible with this data | Needs a GeM sample with quantities and units (see section 14) |
 | Himachal file has no stated licence | Used for analysis, not redistributed. Ask CivicDataLab |

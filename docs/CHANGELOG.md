@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+**Relationship network**
+- Start from a firm, buyer or tender and see what it is linked to, two steps out. Every line opens the tenders behind it, and a table lists the same links. Marked provisional.
+- No shares, scores or new flags. Individual contractors are left out, or shown by code on a tender.
+
 **Accessibility**
 - Every page has its own title, which is read out when the page changes. Focus is no longer lost after opening a page, saving a note or removing evidence.
 - Wide tables scroll by keyboard. Pages fit a 320-pixel screen, which equals 400% zoom.

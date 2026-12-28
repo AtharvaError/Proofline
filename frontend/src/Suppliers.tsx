@@ -1,11 +1,11 @@
-import { ChevronLeft, ChevronRight, Info, Search } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Info, Search, Waypoints } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { CAUTION, count, day, money, SOURCE, useApi, type Page, type Supplier, type SupplierDetail } from './api'
 import { Failed, Loading, PageError, useTitle, Wide } from './ui'
 
 /** Shown on every supplier screen until two people have checked the name pairs. */
-const Provisional = () => (
+export const Provisional = () => (
   <p className="flex gap-2.5 rounded-md border border-amber/40 bg-amberwash p-3"><Info size={18} className="mt-0.5 shrink-0 text-amber" aria-hidden />
     <span className="max-w-prose"><b>Provisional.</b> We group spellings by rules that no person has checked yet. Two firms can share a name, and one firm can still be listed twice. <Link to="/data-quality#names">How names are linked</Link></span></p>
 )
@@ -63,6 +63,7 @@ export function SupplierPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
       <header>{back}<h1 className="mt-2">{s.name}</h1>
+        {s.wins > 0 && <p className="mt-2"><Link className="btn" to={`/network?firm=${id}`}><Waypoints size={16} aria-hidden />Show in the network</Link></p>}
         <p className="mt-2 max-w-prose">{s.wins ? <>Won {count(s.wins)} tender{s.wins === 1 ? '' : 's'} from {data.buyers.length} buyer{data.buyers.length === 1 ? '' : 's'} in this data.</> : 'No wins are recorded in this data.'}{s.bids > 0 && ` Appears in ${count(s.bids)} Assam bid list${s.bids === 1 ? '' : 's'}.`}{s.value != null && ` The awards that can be added up come to ${money(s.value)}.`}</p>
         {s.uncounted > 0 && <p className="mt-1 max-w-prose text-soft">{count(s.uncounted)} award{s.uncounted === 1 ? ' is' : 's are'} left out of the total, because the value is missing or more than 10 times apart from the estimate.</p>}
         {s.caution && <p className="mt-2 max-w-prose font-medium text-amber">{CAUTION[s.caution]}</p>}

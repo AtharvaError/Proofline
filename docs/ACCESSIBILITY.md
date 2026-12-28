@@ -3,7 +3,7 @@
 Checked on 28 December 2026, against WCAG 2.2 level AA as a guide.
 
 ## Result
-The automatic checker (axe-core 4.14.1, with its target-size rule on) finds no failures on 14 pages, at 1440 and at 320 pixels wide, or in the replay, source record, save and filter panels at 1440. A checker finds only part of all problems, so the list below was tested by hand as well.
+The automatic checker (axe-core 4.14.1, with its target-size rule on) finds no failures on 14 pages and the relationship network added later, at 1440 and at 320 pixels wide, or in the replay, source record, save and filter panels at 1440. A checker finds only part of all problems, so the list below was tested by hand as well.
 
 | Tested by hand | Result |
 |---|---|
@@ -24,6 +24,7 @@ The automatic checker (axe-core 4.14.1, with its target-size rule on) finds no f
 
 ## Choices to know about
 - The bidding-time chart is hidden from screen readers. The table below it has the same figures.
+- The network drawing's lines are hidden from screen readers. The table below it lists the same links, with the same buttons.
 - The comparison table is wide by nature and scrolls sideways on a small screen.
 - The Tender Explorer has two main headings: the page and the tender.
 

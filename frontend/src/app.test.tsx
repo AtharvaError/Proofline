@@ -2,8 +2,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
-import { day, money, type Indicator, type Replay, type Rti } from './api'
+import { day, money, type Indicator, type Net, type Replay, type Rti } from './api'
 import CompareTenders from './Compare'
+import Network from './Network'
 import ReplayDialog from './Replay'
 import { RtiDrafts } from './Rti'
 import { SupplierPage } from './Suppliers'
@@ -75,6 +76,19 @@ test('a page that cannot be shown still has a heading and its own title', async 
   render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={['/suppliers/x']}><Routes><Route path="/suppliers/:id" element={<SupplierPage />} /></Routes></MemoryRouter></QueryClientProvider>)
   expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('Firm not shown')
   expect(document.title).toBe('Firm not shown | TenderLens')
+})
+
+test('the network says who did what, and offers no link to an individual', async () => {
+  const tender = { id: 'tender:x', kind: 'tender' as const, label: 'Synthetic tender', tender: 'x' }
+  const net: Net = { focus: tender, shown: 2, of: 2, note: null, columns: [[{ id: 'buyer:A:B', kind: 'buyer', label: 'Synthetic Department', org: 'B', state: 'A' }], [tender], [{ id: 'firm:S1', kind: 'firm', label: 'Synthetic Firm Ltd', firm: 'S1' }, { id: 'person:S2', kind: 'person', label: 'Contractor C-2' }]],
+    edges: [{ from: 'buyer:A:B', to: 'tender:x', n: 1, how: 'asked for bids', tender: 'x' }, { from: 'tender:x', to: 'firm:S1', n: 1, how: 'won', tender: 'x' }, { from: 'tender:x', to: 'person:S2', n: 1, how: 'bid', tender: 'x' }] }
+  vi.stubGlobal('fetch', async (url: string) => new Response(JSON.stringify(url.startsWith('/api/network') ? net : { states: [], years: [], buyers: [], categories: [], indicators: [] }), { headers: { 'content-type': 'application/json' } }))
+  render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={['/network?tender=x']}><Network /></MemoryRouter></QueryClientProvider>)
+  await userEvent.click(await screen.findByRole('button', { name: 'Show records: Synthetic Firm Ltd' }))
+  expect(screen.getByText('Synthetic Firm Ltd won: Synthetic tender.')).toBeTruthy()
+  await userEvent.click(screen.getByRole('button', { name: 'Show records: Contractor C-2' }))
+  expect(screen.getByText('Contractor C-2 bid for: Synthetic tender.')).toBeTruthy()
+  expect(screen.queryByRole('link', { name: /Contractor C-2/ })).toBeNull()
 })
 
 test('amounts and dates are shown the Indian way, without shifting the time', () => {

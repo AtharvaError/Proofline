@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { Building2, Database, FileText, Flag, FolderOpen, LayoutList, Table2 } from 'lucide-react'
+import { Building2, Database, FileText, Flag, FolderOpen, LayoutList, Table2, Waypoints } from 'lucide-react'
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router'
@@ -8,6 +8,7 @@ import Explorer from './Explorer'
 import Cases, { CaseBrief, CasePage } from './Cases'
 import CompareTenders from './Compare'
 import './index.css'
+import Network from './Network'
 import Overview from './Overview'
 import Quality from './Quality'
 import RedFlags from './RedFlags'
@@ -15,8 +16,8 @@ import RtiHome, { RtiDrafts } from './Rti'
 import Suppliers, { SupplierPage } from './Suppliers'
 import { keepFocus, useTitle } from './ui'
 
-const NAV = [['/', 'Overview', Table2], ['/tenders', 'Tender Explorer', LayoutList], ['/red-flags', 'Red Flags', Flag], ['/suppliers', 'Suppliers', Building2], ['/data-quality', 'Data Quality', Database], ['/cases', 'Investigations', FolderOpen], ['/rti', 'RTI Briefs', FileText]] as const
-const LATER = [['Price Intelligence', 2], ['Relationship Network', 3]] as const
+const NAV = [['/', 'Overview', Table2], ['/tenders', 'Tender Explorer', LayoutList], ['/red-flags', 'Red Flags', Flag], ['/suppliers', 'Suppliers', Building2], ['/network', 'Relationship Network', Waypoints], ['/data-quality', 'Data Quality', Database], ['/cases', 'Investigations', FolderOpen], ['/rti', 'RTI Briefs', FileText]] as const
+const LATER = [['Price Intelligence', 2]] as const
 
 function NotFound() {
   useTitle('Page not found')
@@ -63,6 +64,7 @@ function Shell() {
           <Route path="/red-flags" element={<RedFlags />} />
           <Route path="/suppliers" element={<Suppliers />} />
           <Route path="/suppliers/:id" element={<SupplierPage />} />
+          <Route path="/network" element={<Network />} />
           <Route path="/data-quality" element={<Quality />} />
           <Route path="/cases" element={<Cases />} />
           <Route path="/cases/:id" element={<CasePage />} />

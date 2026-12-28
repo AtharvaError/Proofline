@@ -15,6 +15,7 @@ JSON under `/api`. Only `/api/cases` can be written. Interactive docs are at `/d
 | `GET /api/quality` | Changes by type, bidder-count comparison, sources |
 | `GET /api/suppliers` | A page of firms. Filters: `q` (any spelling), `state` (`assam` or `hp`), `won`, `spelled`. Sort: `wins`, `value`, `bids` or `name` |
 | `GET /api/suppliers/{supplier_id}` | One firm: spellings, why they are joined, similar names kept separate, wins by buyer, up to 100 wins. 404 for individuals |
+| `GET /api/network` | Linked buyers, firms and tenders around one start: `firm`, or `org` with `state`, or `tender`. Optional `fy` |
 | `GET /api/links` | Firm-name links, rules, buyer links and accuracy. Filters: `rule`, `merged`, `q` |
 | `GET /api/quality/ledger` | Ledger page. Filters: `status`, `field`, `change`, `ocid` |
 

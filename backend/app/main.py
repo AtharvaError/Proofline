@@ -14,7 +14,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from engine.indicators import RULES
 from pipeline.link import AUTO, ORG, WHY
 
-from . import cases
+from . import cases, network
 from .replay import raw_of, replay, stored
 from .store import RUN, like, one, rows
 
@@ -26,6 +26,7 @@ app = FastAPI(title="TenderLens API", version="0.1.0", description="Evidence-fir
 HOSTS = [h.strip() for h in os.environ.get("TENDERLENS_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=HOSTS)
 app.include_router(cases.router)
+app.include_router(network.router)
 
 State = Literal["TRIGGERED", "NOT_TRIGGERED", "CANNOT_COMPUTE"]
 CARD = """t.ocid, t.source, t.tender_id, t.title, t.buyer_id, t.buyer, t.org, t.state, t.category, t.fy, t.estimate, t.award_value, t.published, t.opens, t.clear_days,

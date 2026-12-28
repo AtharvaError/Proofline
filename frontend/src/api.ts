@@ -90,6 +90,9 @@ export type Rti = {
   id: number; title: string; guide: string
   drafts: { ocid: string; title: string; state: string; fee: string; how: string; source: string; before: string; after: string; records: { text: string; because: null | { code: string; name: string; reason: string } }[] }[]
 }
+export type NetNode = { id: string; kind: 'firm' | 'buyer' | 'tender' | 'person'; label: string; sub?: string; firm?: string; org?: string; state?: string; tender?: string }
+export type NetEdge = { from: string; to: string; n: number; how: 'won' | 'bid' | 'asked for bids'; firm?: string; org?: string; state?: string; tender?: string }
+export type Net = { focus: NetNode; columns: NetNode[][]; edges: NetEdge[]; shown: number; of: number; note: string | null }
 export type Raw = { record: unknown; people_coded: number; sha256: string; position: number; source: Source }
 
 export async function get<T>(path: string): Promise<T> {

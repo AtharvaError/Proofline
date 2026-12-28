@@ -6,7 +6,7 @@ Team Natkhats, Incursion 2027, track Glass Wall, problem GW-1 (Public Procuremen
 
 > Risk indicators are not proof of corruption. A tender with no triggered indicator is shown as "No defined risk indicators triggered", never as clean.
 
-**Status: Phase 1 is done. Phase 2 is in progress: name linking, the award-against-estimate check, the Suppliers page and the cancelled-tender check are built. Phase 3 has started with saved cases and RTI drafts.** See [the roadmap](docs/DEVELOPMENT_ROADMAP.md).
+**Status: Phase 1 is done. Phase 2 is in progress: name linking, the award-against-estimate check, the Suppliers page and the cancelled-tender check are built. Phase 3 is built: saved cases, RTI drafts, comparison and a provisional relationship network.** See [the roadmap](docs/DEVELOPMENT_ROADMAP.md).
 
 ## Set up (Windows PowerShell)
 
@@ -91,4 +91,4 @@ Saved cases are kept in `data/cases.sqlite` on your computer. They are not in Gi
 
 ## Documents
 
-[Project context](docs/PROJECT_CONTEXT.md) · [Architecture](docs/ARCHITECTURE.md) · [Repository analysis](docs/REPOSITORY_ANALYSIS.md) · [Data sources](docs/DATA_SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Indicators](docs/INDICATOR_SPECIFICATIONS.md) · [Name linking](docs/NAME_LINKING.md) · [API](docs/API_DESIGN.md) · [Case studies](docs/CASE_STUDIES.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md) · [Changelog](docs/CHANGELOG.md)
+[Project context](docs/PROJECT_CONTEXT.md) · [Architecture](docs/ARCHITECTURE.md) · [Repository analysis](docs/REPOSITORY_ANALYSIS.md) · [Data sources](docs/DATA_SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Indicators](docs/INDICATOR_SPECIFICATIONS.md) · [Name linking](docs/NAME_LINKING.md) · [API](docs/API_DESIGN.md) · [Case studies](docs/CASE_STUDIES.md) · [Network](docs/NETWORK.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md) · [Changelog](docs/CHANGELOG.md)
