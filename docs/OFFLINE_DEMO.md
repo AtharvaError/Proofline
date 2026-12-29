@@ -9,7 +9,7 @@ On the demo laptop, while it is online:
 3. Copy the `demo-package` folder onto the laptop's own drive. Don't run it from the USB stick.
 4. Double-click `start-demo.cmd`. The first start loads the demo and can take a few minutes. Your browser opens when it is ready.
 5. **Turn Wi-Fi off, restart the laptop and do step 4 again.** This is the real test.
-6. Walk through [CASE_STUDIES.md](CASE_STUDIES.md) once.
+6. Complete the [17 Offices investigation walkthrough](INVESTIGATION_UPGRADE.md), including synthetic uploads, confirmed BOQ matches, RTI correction/reversal and export. Also walk through [CASE_STUDIES.md](CASE_STUDIES.md).
 
 **Replacing an older package:** copy the new folder over and start it. It notices that the laptop has an older version and loads the new one. Saved cases stay.
 
@@ -34,7 +34,7 @@ Run these in the `demo-package` folder.
 ```powershell
 docker compose stop
 ```
-stops the demo and keeps saved cases.
+stops the demo and keeps saved cases and uploaded documents in the persistent `/cases` volume.
 
 ```powershell
 docker compose cp app:/cases/cases.sqlite .\cases-backup.sqlite

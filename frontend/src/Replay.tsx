@@ -2,6 +2,7 @@ import { CheckCircle2, ChevronLeft, ChevronRight, XCircle } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { count, REASON, show, useApi, type Indicator, type Input, type LedgerRow, type Replay } from './api'
 import { DateSwap } from './art'
+import Sensitivity from './Sensitivity'
 import { Dialog, Failed, FixTag, Loading, Out, PriceRuler, StateTag, ThresholdBar, Wide } from './ui'
 
 const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
@@ -36,6 +37,8 @@ function Step({ r, all, k, d, onRaw }: { r: Replay; all?: Indicator[]; k: string
 export default function ReplayDialog({ ocid, all, code, title, onClose, onRaw }: { ocid: string; all?: Indicator[]; code: string; title: string; onClose: () => void; onRaw: () => void }) {
   const { data: r, error } = useApi<Replay>(`/api/tenders/${encodeURIComponent(ocid)}/indicators/${code}/replay`)
   const [at, setAt] = useState(0)
+  const [scenario, setScenario] = useState(false)
+  if (scenario) return <Sensitivity ocid={ocid} code={code} onClose={() => setScenario(false)} />
   return (
     <Dialog title={r ? `Evidence replay: ${r.indicator.name}` : 'Evidence replay'} sub={title} onClose={onClose}>
       {error ? <Failed error={error} /> : !r ? <Loading what="the replay" /> : (
@@ -45,6 +48,7 @@ export default function ReplayDialog({ ocid, all, code, title, onClose, onRaw }:
             <ul className="mt-2 space-y-1">{r.verification.checks.map((c) => <li key={c.name} className="flex items-center gap-2">{c.ok ? <CheckCircle2 size={16} className="text-teal" aria-label="Passed" /> : <XCircle size={16} className="text-red" aria-label="Failed" />}{c.name}</li>)}</ul>
             <p className="mt-2 break-all text-sm text-soft">{`Stored result: ${r.indicator.fingerprint}`}<br />{`Recalculated: ${r.verification.recalculated.fingerprint}`}</p>
           </details>
+          <button className="btn m-4 self-start" onClick={() => setScenario(true)}>What would change this finding?</button>
           <div className="grid flex-1 md:grid-cols-[17rem_1fr]">
             <ol className="flex overflow-x-auto border-line max-md:border-b md:block md:border-r md:py-3">{r.steps.map((s, i) => (
               <li key={s.key}><button onClick={() => setAt(i)} aria-current={i === at ? 'step' : undefined} className={`flex min-h-11 w-full items-center gap-3 whitespace-nowrap px-4 text-left ${i === at ? 'bg-wash font-semibold' : 'hover:bg-page'}`}>

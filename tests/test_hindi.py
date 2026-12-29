@@ -9,6 +9,7 @@ from backend.app.brief import RTI, draft
 from engine.indicators import RULES
 
 WORDS = json.loads((Path(__file__).parents[1] / "frontend" / "src" / "hi.json").read_text(encoding="utf-8"))
+WORDS.update(json.loads((Path(__file__).parents[1] / "frontend" / "src" / "hi-investigations.json").read_text(encoding="utf-8")))
 GAPS = [re.compile("^" + re.sub(r"\\\{\d\\\}", "(.+?)", re.sub(r"\\\{\d\\#\\\}", r"([₹]?[\\d,.]+%?)", re.escape(k))) + "$", re.S) for k in WORDS if re.search(r"\{\d#?\}", k)]
 
 

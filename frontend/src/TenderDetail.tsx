@@ -6,13 +6,15 @@ import Life from './Life'
 import { Show } from './motion'
 import ReplayDialog from './Replay'
 import SaveDialog from './SaveDialog'
+import Sensitivity from './Sensitivity'
+import { RelatedFindings } from './Discover'
 import { Provisional } from './Suppliers'
 import { BidCounts, Dialog, Failed, FixTag, Loading, More, Out, PriceRuler, StateTag, Tabs, ThresholdBar, TierTag, useTitle, Wide } from './ui'
 import { Plain } from './Words'
 
 const ORDER = ['TRIGGERED', 'NOT_TRIGGERED', 'CANNOT_COMPUTE']
 
-export function EvidenceCard({ x, all, onReplay, onSave }: { x: Indicator; all?: Indicator[]; onReplay: () => void; onSave?: () => void }) {
+export function EvidenceCard({ x, all, onReplay, onSave, onScenario }: { x: Indicator; all?: Indicator[]; onReplay: () => void; onSave?: () => void; onScenario?: () => void }) {
   const done = x.state !== 'CANNOT_COMPUTE'
   return (
     <article className="panel overflow-clip p-5 sm:p-6" aria-label={x.name}><Show>
@@ -25,7 +27,7 @@ export function EvidenceCard({ x, all, onReplay, onSave }: { x: Indicator; all?:
       {done && <p className="sum mt-3 w-fit"><span className="text-soft">Calculation: </span>{x.calculation}</p>}
       {x.ask && <div className="mt-4 rounded-xl bg-amberwash px-4 py-3"><h4 className="font-head font-bold text-amber">Question to ask</h4><p className="mt-0.5">{x.ask}</p></div>}
       <div className="noprint mt-4 flex flex-wrap items-center gap-2"><button className="btn btn-main" onClick={onReplay} aria-label={`Replay evidence for ${x.name}`}><RotateCcw size={16} aria-hidden />Replay evidence</button>
-        {onSave && <button className="btn" onClick={onSave} aria-label={`Save evidence for ${x.name}`}><FolderPlus size={16} aria-hidden />Save evidence</button>}</div>
+        {onSave && <button className="btn" onClick={onSave} aria-label={`Save evidence for ${x.name}`}><FolderPlus size={16} aria-hidden />Save evidence</button>}{onScenario && <button className="btn" onClick={onScenario}>What would change this finding?</button>}</div>
       <div className="mt-4"><More title="Show technical details">
         <Wide><table className="table w-full text-sm">
           <caption className="sr-only">Values used</caption>
@@ -47,7 +49,7 @@ function KeyFacts({ d }: { d: Detail }) {
     ['Days to bid', t.clear_days ?? 'Not known'],
     ['Bids', counts.length ? counts.join(' or ') : 'Not recorded', counts.length > 1],
     ['Estimate', money(t.estimate)], ['Award', money(t.award_value)],
-    ['Winner', d.winner?.kind === 'firm' ? <Link to={`/suppliers/${d.winner.id}`}>{t.supplier}</Link> : t.supplier ?? 'Not recorded'],
+    [t.awards > 1 ? 'Largest award winner' : 'Winner', d.winner?.kind === 'firm' ? <Link to={`/suppliers/${d.winner.id}`}>{t.supplier}</Link> : t.supplier ?? 'Not recorded'],
   ]
   return <dl className="mt-4 flex flex-wrap overflow-hidden rounded-xl bg-white text-ink">{cells.map(([k, v, warn]) => (
     <div key={k} className={`min-w-28 flex-1 border-b border-r border-rule px-3 py-2 ${warn ? 'bg-amberwash' : ''} ${k === 'Winner' ? 'basis-48' : ''}`}><dt className="text-sm text-soft">{k}{warn && ' (conflict)'}</dt><dd className={`font-head font-bold leading-tight ${k === 'Winner' || /^No/.test(String(v)) ? 'text-lg' : 'text-2xl'}`}>{v}</dd></div>))}</dl>
@@ -101,6 +103,7 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
   const { ocid: chosen } = useParams() // none when the first result is shown beside the list
   useTitle(chosen && data ? `${data.tender.title.slice(0, 80)}, ${data.tender.tender_id}` : undefined)
   const [raw, setRaw] = useState(false)
+  const [scenario, setScenario] = useState('')
   const [others, setOthers] = useState(false)
   const [copied, setCopied] = useState('')
   const [saving, setSaving] = useState<{ code: string; name: string } | null>(null)
@@ -110,10 +113,10 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
   const setReplay = (code: string) => setParams((p) => { code ? p.set('replay', code) : p.delete('replay'); return p }, { replace: true })
   const replay = data.indicators.find((x) => x.code === params.get('replay'))
   const copy = () => navigator.clipboard.writeText(`${location.origin}/tenders/${encodeURIComponent(ocid)}`).then(() => setCopied('Link copied'), () => setCopied('Copy failed. Use the address bar'))
-  const tab = ['timeline', 'bids', 'repairs', 'related', 'details'].find((x) => x === params.get('tab')) ?? 'evidence'
+  const tab = ['timeline', 'bids', 'repairs', 'related', 'details'].find((x) => x === params.get('tab')) ?? (params.get('evidence') === 'bid' ? 'bids' : 'evidence')
   const sorted = [...data.indicators].sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state))
   const first = sorted.filter((x) => x.state === 'TRIGGERED'), rest = sorted.filter((x) => x.state !== 'TRIGGERED')
-  const card = (x: Indicator) => <EvidenceCard key={x.code} x={x} all={data.indicators} onReplay={() => setReplay(x.code)} onSave={() => setSaving({ code: x.code, name: x.name })} />
+  const card = (x: Indicator) => <EvidenceCard key={x.code} x={x} all={data.indicators} onReplay={() => setReplay(x.code)} onSave={() => setSaving({ code: x.code, name: x.name })} onScenario={() => setScenario(x.code)} />
   const facts: [string, string][] = [
     ['Tender ID', t.tender_id],
     ['Method', t.method_raw ?? 'Not recorded'], ['Category', t.category ?? 'Not recorded'], ['Contract type', t.contract_type ?? 'Not recorded'],
@@ -135,6 +138,8 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
         </div>
       </header>
       <div className="px-4 pb-10 pt-5 sm:px-8">
+      {data.date_problems?.length ? <p className="panel bg-amberwash p-4 mb-4">Closing dates need verification: {data.date_problems.join("; ")}. The scheduled window needs documentary verification.</p> : null}
+      <div className="mb-5"><RelatedFindings ocid={ocid} /></div>
       <Tabs label="Parts of this tender" at={tab} go={(id) => setParams((p) => { id === 'evidence' ? p.delete('tab') : p.set('tab', id); return p }, { replace: true })}
         tabs={[['evidence', 'Evidence'], ['timeline', 'Timeline'], ['bids', 'Bids', data.bids.length], ['repairs', 'Repairs', data.ledger.length], ['related', 'Related'], ['details', 'Details']]}>
       {tab === 'evidence' && <div className="space-y-5">
@@ -173,6 +178,7 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
       </section>}
       </Tabs>
       </div>
+      {scenario && <Sensitivity ocid={ocid} code={scenario} onClose={() => setScenario("")} />}
       {saving && <SaveDialog ocid={ocid} code={saving.code} what={saving.name ? `“${saving.name}” for ${t.title}` : t.title} onClose={() => setSaving(null)} />}
       {raw && <RawDialog ocid={ocid} inputs={data.indicators.flatMap((x) => x.inputs)} onClose={() => setRaw(false)} />}
       {replay && <ReplayDialog ocid={ocid} all={data.indicators} code={replay.code} title={t.title} onClose={() => setReplay('')} onRaw={() => { setReplay(''); setRaw(true) }} />}

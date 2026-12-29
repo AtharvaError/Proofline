@@ -3,13 +3,14 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useApi, type CaseRow, type Rti } from './api'
 import { PageHead } from './art'
+import InvestigationWorkspace from './InvestigationWorkspace'
 import { tr } from './lang'
 import { Failed, Loading, More, Out, PageError, useTitle } from './ui'
 
 export default function RtiHome() {
   useTitle('RTI Briefs')
   const { data, error, refetch } = useApi<CaseRow[]>('/api/cases')
-  const ready = data?.filter((c) => c.tenders > 0)
+  const ready = data
   return (
     <><PageHead title="RTI Briefs" art="rti" sub="Draft requests under the Right to Information Act, 2005, which you check and send yourself." />
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
@@ -60,6 +61,7 @@ export function RtiDrafts() {
   return (
     <><PageHead title={`RTI drafts: ${data.title}`} art="rti" back={<Link to={`/cases/${data.id}`} className="hit gap-1"><ChevronLeft size={16} aria-hidden />Back to the case</Link>} sub={<p>These are drafts, not legal advice. Read each one before sending it. <Out href={data.guide}>Official guide to the Act</Out></p>} />
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      <InvestigationWorkspace caseId={id ?? ""} mode="rti" />
       {data.drafts.length ? data.drafts.map((d) => <Draft key={d.ocid} d={d} />) : <p>This case has no tenders in the current data.</p>}
     </div></>
   )

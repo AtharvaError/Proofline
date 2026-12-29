@@ -1,0 +1,7 @@
+SYNTHETIC DEMONSTRATION RESPONSE — NOT A GOVERNMENT DOCUMENT
+This invented response illustrates reviewer confirmation for 2021_DAASC_23257_2.
+It supplies no genuine evidence about the procurement process.
+bid_list=2
+bid_field=2
+bid_cppp=2
+Remaining questions: obtain the certified bidder register and evaluation records.

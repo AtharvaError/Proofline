@@ -99,7 +99,7 @@ def test_two_writers_do_not_break_the_log():
 
 
 def test_other_web_pages_cannot_write():
-    assert api.post("/api/cases", content='{"title": "x"}', headers={"content-type": "text/plain", "origin": "https://evil.example"}).status_code == 422
+    assert api.post("/api/cases", content='{"title": "x"}', headers={"content-type": "text/plain", "origin": "https://evil.example"}).status_code == 403
     assert "access-control-allow-origin" not in api.options("/api/cases", headers={"origin": "https://evil.example", "access-control-request-method": "POST"}).headers
     assert api.get("/api/cases", headers={"host": "evil.example"}).status_code == 400
     assert get("/api/cases") == []

@@ -10,6 +10,7 @@ from engine.indicators import win_sql
 
 DATA = Path(os.environ.get("TENDERLENS_DATA", Path(__file__).parents[2] / "data" / "processed"))
 TABLES = ("tender", "bid", "award", "ledger", "raw_record", "indicator", "peer", "cppp", "name", "link", "buyer", "ocp131", "reissue")
+DERIVED = ('project_family','family_membership','evaluation_comparison','reissue_timing')
 
 if not (DATA / "run.json").exists():
     raise SystemExit(f"No processed data in {DATA}. Build it first: python -m pipeline.run")
@@ -18,6 +19,9 @@ DB = duckdb.connect()
 DB.execute("set memory_limit='500MB'; set threads=4")
 for t in TABLES:
     DB.execute(f"create view {t} as select * from '{(DATA / f'{t}.parquet').as_posix()}'")
+for t in DERIVED:
+    if (DATA / f'{t}.parquet').exists():
+        DB.execute(f"create view {t} as select * from '{(DATA / f'{t}.parquet').as_posix()}'")
 RUN = json.loads((DATA / "run.json").read_text(encoding="utf-8"))
 # Small enough to keep in memory, and joined on nearly every request.
 DB.execute("""create table brief as select i.ocid, list(i.code order by i.code) filter (where i.state = 'TRIGGERED') triggered,

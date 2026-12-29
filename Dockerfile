@@ -18,6 +18,7 @@ COPY labels ./labels
 COPY engine ./engine
 COPY pipeline ./pipeline
 COPY backend ./backend
+COPY docs/demo ./docs/demo
 COPY data/processed ./data/processed
 COPY --from=web /web/dist ./frontend/dist
 USER app
