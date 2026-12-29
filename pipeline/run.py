@@ -317,6 +317,8 @@ def main():
     peers = step("Comparison groups", build_peers, con, folder)
     shares = step("Buyer shares", buyer_shares, con, folder)
     counts = step("Indicators", run_indicators, folder, cppp, stages, peers, shares)
+    from .investigations import build as build_investigations
+    step("Investigation discoveries", build_investigations, con, folder, stamp)
     con.close()
     for name in ("tender_base", "ledger_base", "ledger_ocp"):
         (folder / f"{name}.parquet").unlink()

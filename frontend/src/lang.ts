@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
-import words from './hi.json'
+import baseWords from './hi.json'
+import investigationWords from './hi-investigations.json'
+const words = { ...baseWords, ...investigationWords }
 
 /* English is written in the pages. Hindi comes from one dictionary, hi.json, with no translation service.
    A key may hold gaps: {0} is any text and {0#} is a number. Text caught by a gap is looked up too.

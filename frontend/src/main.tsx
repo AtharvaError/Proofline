@@ -18,8 +18,9 @@ import RtiHome, { RtiDrafts } from './Rti'
 import Suppliers, { SupplierPage } from './Suppliers'
 import { keepFocus, useTitle } from './ui'
 import { WordGuide } from './Words'
+import Discover from './Discover'
 
-const NAV = [['/', 'Overview'], ['/tenders', 'Tender Explorer'], ['/red-flags', 'Red Flags'], ['/suppliers', 'Suppliers'], ['/network', 'Relationship Network'], ['/data-quality', 'Data Quality'], ['/cases', 'Investigations'], ['/rti', 'RTI Briefs']] as const
+const NAV = [['/', 'Overview'], ['/discover', 'Discover'], ['/tenders', 'Tender Explorer'], ['/red-flags', 'Red Flags'], ['/suppliers', 'Suppliers'], ['/network', 'Relationship Network'], ['/data-quality', 'Data Quality'], ['/cases', 'Investigations'], ['/rti', 'RTI Briefs']] as const
 
 function NotFound() {
   useTitle('Page not found')
@@ -63,6 +64,7 @@ function Shell() {
         {!!meta.data?.sample && <p className="bg-amberwash px-4 py-2 text-amber">This is a small test build with {meta.data.sample} records per source. Counts are not for the full data.</p>}
         <Routes>
           <Route path="/" element={<Overview />} />
+          <Route path="/discover" element={<Discover />} />
           <Route path="/tenders/:ocid?" element={<Explorer />} />
           <Route path="/red-flags" element={<RedFlags />} />
           <Route path="/suppliers" element={<Suppliers />} />
@@ -80,7 +82,7 @@ function Shell() {
         </div>
       </main>
       {guide && <WordGuide onClose={() => setGuide(false)} />}
-      {area !== 'tenders' && <footer className="band px-4 py-6 text-sm text-soft print:hidden"><div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-10 gap-y-2 sm:px-2"><p>Real public records from Assam and Himachal Pradesh, 2012 to 2023. Risk indicators are not proof of corruption.</p><p>Not built yet: price comparison. The sources have no quantities or unit prices.</p></div></footer>}
+      {area !== 'tenders' && <footer className="band px-4 py-6 text-sm text-soft print:hidden"><div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-10 gap-y-2 sm:px-2"><p>Real public records from Assam and Himachal Pradesh, 2012 to 2023. Risk indicators are not proof of corruption.</p><p>BOQ comparisons require confirmed uploaded quantities and unit prices.</p></div></footer>}
     </div>
   )
 }

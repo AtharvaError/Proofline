@@ -13,4 +13,8 @@
 !frontend/vite.config.ts
 !frontend/src
 !requirements-app.txt
+!docs
+docs/*
+!docs/demo
+!docs/demo/**
 **/__pycache__

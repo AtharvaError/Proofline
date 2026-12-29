@@ -1,13 +1,13 @@
 import { ChevronLeft, ChevronRight, Search, SlidersHorizontal } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { count, day, money, STATE, useApi, type Meta, type Page, type State, type SupplierDetail, type Tender } from './api'
 import { tr } from './lang'
 import TenderDetail from './TenderDetail'
 import { Failed, Loading, More, StateTag, TierTag, useTitle } from './ui'
 
 const FILTERS = ['q', 'state', 'fy', 'category', 'org', 'buyer', 'supplier', 'supplier_id', 'pincode', 'min_value', 'max_value', 'bidders', 'indicator', 'indicator_state', 'any_indicator', 'quality', 'tier', 'sort', 'page']
-const SHORT: Record<string, string> = { F1: 'Single bid', F2a: 'Under 21 days', F2b: 'Short for its group', F3: 'Far from estimate', F4: 'One firm wins most', F7: 'Cancelled or re-tendered' }
+const SHORT: Record<string, string> = { F1: 'Single bid', F2a: 'Under 21 days', F2b: 'Short for its group', F3: 'Far from estimate', F4: 'High share of award value', F7: 'Cancelled or re-tendered' }
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return <label className="block text-sm"><span className="mb-1 block font-medium">{label}</span>{children}</label>
@@ -37,19 +37,20 @@ function Row({ t, here, to }: { t: Tender; here: boolean; to: string }) {
 const TIERS: [string, string][] = [['', 'All'], ['A', 'Tier A'], ['B', 'Tier B'], ['NONE', 'No flags'], ['UNKNOWN', 'Can’t compute']]
 
 export default function Explorer() {
-  const { ocid } = useParams()
+  const { ocid } = useParams(), navigate = useNavigate()
   useTitle(ocid ? undefined : 'Tender Explorer')
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
   const [open, setOpen] = useState(false)
   const meta = useApi<Meta>('/api/meta').data
   const query = new URLSearchParams([...params].filter(([k, v]) => FILTERS.includes(k) && v))
   const list = useApi<Page<Tender>>(`/api/tenders?${query}`, true)
   const at = (k: string) => params.get(k) ?? ''
-  const set = (changes: Record<string, string>) => setParams((old) => {
-    const next = new URLSearchParams(old)
+  const set = (changes: Record<string, string>) => {
+    const next = new URLSearchParams(params)
     for (const [k, v] of Object.entries({ page: '', ...changes })) v ? next.set(k, v) : next.delete(k)
-    return next
-  })
+    next.delete('replay')
+    navigate(`/tenders?${next}`)
+  }
   const pick = (k: string) => ({ className: 'field', value: at(k), onChange: (e: { target: { value: string } }) => set({ [k]: e.target.value }) })
   /** Text boxes apply on Enter or on leaving the box, so a half-typed word is never searched. */
   const text = (k: string, extra = {}) => ({ key: `${k}=${at(k)}`, className: 'field', defaultValue: at(k), onBlur: (e: React.FocusEvent<HTMLInputElement>) => { const v = e.target.value.trim(); if (v !== at(k) && e.target.validity.valid) set({ [k]: v }) }, ...extra })

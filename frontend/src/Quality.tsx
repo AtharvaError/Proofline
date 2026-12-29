@@ -3,6 +3,7 @@ import { count, day, FIX, show, useApi, type LedgerRow, type Page, type Quality 
 import { DateSwap, PageHead } from './art'
 import { Show } from './motion'
 import NameLinks from './NameLinks'
+import { DateQuality } from './Discover'
 import { CoverageTable, Failed, FixTag, Loading, More, Out, PageError, Tabs, useTitle, Wide } from './ui'
 
 const MEANING: Record<string, string> = {
@@ -52,6 +53,7 @@ export default function Quality() {
     <><PageHead title="What we repaired" art="repair" sub="Every fix keeps the original value and a reason." />
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
 
+      <DateQuality />
       <Tabs label="Data quality" at={tab} go={(id) => setParams(id === 'summary' ? {} : { tab: id }, { replace: true })} tabs={[['summary', 'Summary'], ['log', 'Repair log'], ['names', 'Name matching'], ['sources', 'Sources']]}>
       {tab === 'summary' && <div className="space-y-10"><div className="grid gap-6 lg:grid-cols-2">
         <section className="panel p-4 sm:p-5" aria-labelledby="dates"><h2 id="dates">Dates written back to front</h2>

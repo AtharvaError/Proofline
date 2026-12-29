@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { CASE_STATUS, count, day, money, useApi, useSend, type Brief, type BriefLine, type CaseDetail, type CaseRow, type CaseStatus } from './api'
 import { PageHead } from './art'
+import InvestigationWorkspace from './InvestigationWorkspace'
 import { tr } from './lang'
 import { Failed, keepFocus, Loading, Out, PageError, StateTag, useTitle } from './ui'
 
@@ -70,6 +71,8 @@ export function CasePage() {
       {send.error && <Failed error={send.error} />}
       <section className="panel p-4"><Note label="Case note" value={c.note} save={(note) => send.mutateAsync(['PATCH', path, { note }])} rows={4} /></section>
 
+      <div className="flex flex-wrap gap-3"><Link className="btn" to={`/cases/${c.id}/brief`}>Open the brief</Link><Link className="btn" to={`/cases/${c.id}/compare`}>BOQ comparison</Link><Link className="btn" to={`/rti/${c.id}`}>RTI responses</Link></div>
+      <InvestigationWorkspace caseId={c.id} />
       {c.tenders.length === 0 && <section className="panel p-5"><p className="font-medium">This case has no tenders yet.</p><p className="mt-1">Open one in the <Link to="/tenders">Tender Explorer</Link> and choose “Save to a case”.</p></section>}
       {c.tenders.map(({ ocid, tender: t, item, evidence }) => (
         <section key={ocid} className="panel p-4 sm:p-5" aria-label={t ? `${t.title}, ${t.tender_id}` : ocid}>
@@ -116,6 +119,7 @@ export function CaseBrief() {
         {PARTS.map(([k, name]) => <section key={k}><h3>{name}</h3>{t[k].length ? <ul className="mt-1 list-disc space-y-1.5 pl-5">{t[k].map((l, i) => <Line key={i} l={l} ocid={t.ocid} />)}</ul> : <p className="text-soft">None.</p>}</section>)}
         {t.notes.length > 0 && <section><h3>Notes by the case author</h3><p className="text-sm text-soft">Written by a person and not checked by TenderLens.</p><ul className="mt-1 list-disc space-y-1.5 pl-5">{t.notes.map((n, i) => <li key={i} className="whitespace-pre-wrap">{n.about}: {n.text}</li>)}</ul></section>}
       </article>)}
+      <InvestigationWorkspace caseId={b.id} mode="brief" />
       {b.tenders.length === 0 && <p>This case has no tenders in the current data, so there is nothing to report.</p>}
     </div>
   )

@@ -7,15 +7,15 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from engine.indicators import RULES
 from pipeline.link import AUTO, ORG, WHY
 
-from . import cases, network
+from . import cases, network, discovery, investigations
 from .brief import question_to_ask
 from .replay import raw_of, replay, stored
 from .store import RUN, like, one, rows
@@ -27,8 +27,48 @@ app = FastAPI(title="TenderLens API", version="1.5.1", description="Evidence-fir
 # Cases can be changed without a login, so only this computer may ask. This stops a hostile web page from pointing its own name at us.
 HOSTS = [h.strip() for h in os.environ.get("TENDERLENS_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=HOSTS)
+
+
+@app.middleware('http')
+async def local_writes(request: Request, call_next):
+    if request.method in ('POST','PATCH','PUT','DELETE'):
+        origin=request.headers.get('origin')
+        expected=request.url.scheme+'://'+request.headers.get('host','')
+        if (origin and origin!=expected) or request.headers.get('sec-fetch-site')=='cross-site':
+            return JSONResponse({'detail':'Case changes require the local application origin'},status_code=403)
+    return await call_next(request)
+
+
 app.include_router(cases.router)
 app.include_router(network.router)
+app.include_router(discovery.router)
+app.include_router(investigations.router)
+
+
+@app.post('/api/scenarios/preview')
+def preview_scenario(body: investigations.Scenario):
+    return investigations.recalculate(body.ocid, body.code, body.changes, body.peer_changes)
+
+
+@app.get('/api/scenarios/peers')
+def scenario_peers(code: str, ocid: str):
+    t=one('select state,method from tender where ocid=?',[ocid])
+    if not t or code not in ('F2b','F3'):
+        return []
+    return rows('select * from peer where code=? and starts_with(key,?) order by key',[code,t['state']+' | '+str(t['method'])+' | '])
+
+
+@app.post('/api/scenarios/preview')
+def preview_scenario(body: investigations.Scenario):
+    return investigations.recalculate(body.ocid, body.code, body.changes, body.peer_changes)
+
+
+@app.get('/api/scenarios/peers')
+def scenario_peers(code: str, ocid: str):
+    t=one('select state,method from tender where ocid=?',[ocid])
+    if not t or code not in ('F2b','F3'):
+        return []
+    return rows('select * from peer where code=? and starts_with(key,?) order by key',[code,t['state']+' | '+str(t['method'])+' | '])
 
 State = Literal["TRIGGERED", "NOT_TRIGGERED", "CANNOT_COMPUTE"]
 CARD = """t.ocid, t.source, t.tender_id, t.title, t.buyer_id, t.buyer, t.org, t.state, t.category, t.fy, t.estimate, t.award_value, t.published, t.opens, t.clear_days,
@@ -110,21 +150,27 @@ def tenders(q: str = Query("", max_length=200), state: str = Query("", max_lengt
             indicator: str = "", indicator_state: State = "TRIGGERED", any_indicator: bool = False, tier: Literal["", "A", "B", "NONE", "UNKNOWN"] = "", quality: Literal["", "CLEAR", "CONFLICT", "INVALID"] = "",
             sort: Literal["review", "newest", "oldest", "value", "window", "gap"] = "review", page: int = Query(1, ge=1, le=10000), size: int = Query(25, ge=1, le=100)):
     where, args = ["true"], []
-    for word in q.split()[:8]:
+    for word in q.split():
         # People can be found only by their code: `supplier` never holds a person's name.
         where.append("concat_ws(' ', t.title, t.tender_id, t.ocid, t.buyer, t.supplier, t.category, t.place) ilike ? escape '\\'")
         args.append(like(word))
     if supplier:
-        where.append("t.supplier ilike ? escape '\\'")
+        where.append("exists (select 1 from win w join name n using(supplier_id) where w.ocid=t.ocid and n.kind='firm' and n.display ilike ? escape '\\')")
         args.append(like(supplier))
     if pincode:
         where.append("starts_with(t.pincode, ?)")
         args.append(pincode)
-    for test, v in (("t.state = ?", state), ("t.fy = ?", fy), ("t.category = ?", category), ("t.buyer_id = ?", buyer), ("t.org = ?", org), ("t.ocid in (select ocid from win where supplier_id = ?)", supplier_id), ("b.quality = ?", quality), ("v.tier = ?", tier),
-                    ("t.estimate >= ?", min_value), ("t.estimate <= ?", max_value), ("coalesce(t.bid_list, t.bid_field) = ?", bidders)):
+    for test, v in (("t.state = ?", state), ("t.fy = ?", fy), ("t.category = ?", category), ("t.buyer_id = ?", buyer), ("t.org = ?", org), ("t.ocid in (select ocid from win where supplier_id = ?)", supplier_id), ("v.tier = ?", tier),
+                    ("t.estimate >= ?", min_value), ("t.estimate <= ?", max_value), ("t.ocid in (select ocid from indicator where code='F1' and reason is null and value = ?)", bidders)):
         if v not in ("", None):
             where.append(test)
             args.append(v)
+    if quality:
+        if quality == 'CLEAR':
+            where.append("not exists(select 1 from ledger l where l.ocid=t.ocid and l.status in ('CONFLICT','INVALID'))")
+        else:
+            where.append("exists(select 1 from ledger l where l.ocid=t.ocid and l.status=?)")
+            args.append(quality)
     if any_indicator:
         where.append("len(coalesce(b.triggered, [])) > 0")
     if indicator:
@@ -230,6 +276,7 @@ def tender(ocid: str):
     timeline.append({"stage": "Award", "label": "Contract start given in the award", "at": t["contract_start"]})
     return {
         "tender": t, "summary": summary(t, found), "timeline": timeline, "indicators": [{**x, "ask": question_to_ask(x)} for x in found], "source": source,
+        "date_problems": discovery.date_problems(t),
         "headline": NOT_PROOF if t["triggered"] else NO_FLAGS,
         "bids": rows("select n.display bidder, b.status, b.submitted from bid b left join name n on n.name_raw = b.name_raw and n.source = ? where b.ocid = ? order by b.submitted nulls last, n.display", [t["source"], ocid]),
         "earlier": rows("select t.ocid, t.tender_id, t.published, t.estimate, r.days from reissue r join tender t using (ocid) where r.next_ocid = ?", [ocid]),
@@ -326,6 +373,15 @@ def links(rule: str = Query("", max_length=20), merged: bool | None = None, q: s
 
 
 SITE = Path(__file__).parents[2] / "frontend" / "dist"
+
+
+@app.get('/api/demo/{filename}')
+def demo_document(filename: str):
+    if filename not in ('synthetic-office-2.csv','synthetic-office-16.csv','synthetic-rti-response.txt'):
+        raise HTTPException(404,'No such demonstration document')
+    return FileResponse(Path(__file__).parents[2]/'docs'/'demo'/filename,filename=filename)
+
+
 if SITE.exists():
     app.mount("/assets", StaticFiles(directory=SITE / "assets"))
 

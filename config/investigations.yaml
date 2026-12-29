@@ -1,0 +1,18 @@
+version: '1.0'
+families:
+  group_by: [source, buyer, tender_id_prefix, procurement_method, category, normalized_title_prefix, estimated_amount, common_closing_date]
+  min_members: 2
+  min_concentration_members: 5
+  title_words: 12
+evaluations:
+  near_estimate_fraction: 0.05
+reissues:
+  min_gap_days: 21
+  require_unchanged_estimate: true
+  require_shorter_window: true
+  require_f2a: true
+documents:
+  max_bytes: 10485760
+  max_expanded_bytes: 52428800
+  max_rows: 5000
+  max_pages: 200

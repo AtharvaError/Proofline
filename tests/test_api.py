@@ -27,7 +27,7 @@ def test_filters_agree_with_the_data():
     n = get("/api/tenders", indicator="F1", indicator_state="TRIGGERED")["total"]
     assert n == one("select count(*) n from indicator where code = 'F1' and state = 'TRIGGERED'")["n"] > 0
     found = get("/api/tenders", state="Assam", bidders=1, sort="value", min_value=1e6, size=10)
-    assert all(t["state"] == "Assam" and (t["bid_list"] or t["bid_field"]) == 1 and t["estimate"] >= 1e6 for t in found["items"])
+    assert all(t["state"] == "Assam" and one("select value from indicator where ocid=? and code='F1'", [t['ocid']])['value'] == 1 and t["estimate"] >= 1e6 for t in found["items"])
     assert [t["estimate"] for t in found["items"]] == sorted((t["estimate"] for t in found["items"]), reverse=True)
 
 

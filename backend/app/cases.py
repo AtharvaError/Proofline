@@ -29,6 +29,10 @@ create table if not exists cases (id integer primary key autoincrement, title te
 create table if not exists items (id integer primary key autoincrement, case_id integer not null references cases on delete cascade, ocid text not null, code text not null default '',
     note text not null default '', state text, explanation text, fingerprint text, added text not null, unique (case_id, ocid, code));
 create table if not exists log (id integer primary key autoincrement, case_id integer not null, at text not null, action text not null, detail text not null, prev text not null, hash text not null);
+create table if not exists investigation_records (id integer primary key autoincrement,
+    case_id integer not null references cases on delete cascade, kind text not null,
+    payload text not null, created text not null, updated text not null);
+create index if not exists investigation_case_kind on investigation_records(case_id,kind);
 """
 MAX_ITEMS = 200
 router = APIRouter(prefix="/api/cases", tags=["cases"])
@@ -168,6 +172,8 @@ def delete(case_id: int):
     with db(write=True) as con:
         find(con, case_id)
         record(con, case_id, "Case deleted")
+        from .investigations import cleanup_case_documents
+        cleanup_case_documents(con, case_id)
         con.execute("delete from cases where id = ?", (case_id,))
         return {"ok": True}
 

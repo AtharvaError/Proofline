@@ -13,4 +13,5 @@ copy /y docker-compose.yml demo-package\ >nul
 copy /y scripts\start-demo.cmd demo-package\ >nul
 copy /y docs\CASE_STUDIES.md demo-package\ >nul
 copy /y docs\OFFLINE_DEMO.md demo-package\ >nul
+copy /y docs\INVESTIGATION_UPGRADE.md demo-package\ >nul
 echo Done: demo-package

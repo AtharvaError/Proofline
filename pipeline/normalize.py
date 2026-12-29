@@ -13,7 +13,7 @@ from datetime import datetime
 
 from engine.indicators import CANCELLED, EITHER, RETENDERED, RULES, price_ratio
 
-VERSION = "1.2"
+VERSION = "1.3"
 REPAIRED, INFERRED, FLAGGED, CONFLICT, INVALID = "REPAIRED", "INFERRED", "FLAGGED", "CONFLICT", "INVALID"
 
 # Source wording -> OCDS procurementMethod code. Wording that fits no single code stays unmapped on purpose.
@@ -143,6 +143,10 @@ class Record:
         if pub and opens and opens.date() <= pub.date():
             self.log(self.paths["opens"], self.facts["opens"]["raw"], None, "Check date order", INVALID,
                      "Bid opening is not after publication. The dates are shown, but no bidding time is calculated")
+        closes = self.facts["closes"]["value"]
+        if closes and ((pub and closes < pub) or (opens and closes > opens)):
+            self.log(self.paths['closes'], self.facts['closes']['raw'], closes, 'Check closing date order', INVALID,
+                     'Closing precedes publication or follows opening. Dates are preserved; the scheduled window needs documentary verification')
 
     def finish(self, **row):
         self.check_order()

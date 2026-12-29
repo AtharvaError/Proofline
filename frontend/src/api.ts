@@ -26,6 +26,7 @@ export type Coverage = { state: string; tenders: number; field: string; present:
 export type Reissue = { ocid: string; tender_id: string; published: string | null; estimate: number | null; days: number }
 export type Detail = {
   tender: FullTender; summary: string; headline: string; timeline: { stage: string; label: string; at: string | null }[]; indicators: Indicator[]; source: Source
+  date_problems?: string[];
   earlier: Reissue[]; later: Reissue[]
   winner: { id: string; kind: string; caution: string | null; names: string[]; links: { name_a: string; name_b: string; rule: string; why: string }[] } | null
   buyer_link: { org: string; rule: string | null; why: Record<string, string> }

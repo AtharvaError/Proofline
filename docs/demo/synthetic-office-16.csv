@@ -1,0 +1,4 @@
+code,description,specification,quantity,unit,rate,amount,tax
+DEMO-01,Synthetic concrete work,M20 demonstration only,12,m3,110,1320,237.60
+DEMO-02,Synthetic door supply,Timber demonstration only,2,each,220,440,79.20
+DEMO-03,Synthetic additional fixture,Demonstration only,1,each,50,50,9

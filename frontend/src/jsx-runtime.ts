@@ -19,11 +19,12 @@ function hindi(type: unknown, props: Record<string, unknown>) {
     const whole = parts.length > 1 && parts.every(simple) ? lookUp(parts.join('')) : null // "Page 1 of 9" is one sentence
     next.children = whole ? c.map((_, i) => (i ? null : whole)) : c.map(words)
   }
+  if (Array.isArray(props.children) && !Array.isArray(next.children)) next.children = [next.children]
   return next
 }
 type Make = (type: never, props: never, key?: never) => unknown
 const through = (make: Make): Make => (type, props, key) => make(type, isHindi() ? (hindi(type, props) as never) : props, key)
 export const Fragment = R.Fragment
-export const jsx = through(R.jsx as Make), jsxs = through(R.jsxs as Make), jsxDEV = through(R.jsxs as Make)
+export const jsx = through(R.jsx as Make), jsxs = through(R.jsxs as Make), jsxDEV = through(R.jsx as Make)
 /** Used by the compiler when a key follows spread attributes. Those elements have no children. */
 export const createElement: typeof make = ((type: never, props: never) => make(type, isHindi() ? (hindi(type, props) as never) : props)) as never

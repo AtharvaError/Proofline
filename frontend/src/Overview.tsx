@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { count, day, money, useApi, type Concentration, type Detail, type Overview as Data, type Page, type Tender } from './api'
 import { Art } from './art'
 import { Ring } from './Concentration'
+import { FeaturedInvestigation } from './Discover'
 import Sheets, { EACH, SORT, viewsOf, type Views } from './Sheets'
 import { Show } from './motion'
 import { Loading, PageError, TierTag, useTitle, WindowRuler } from './ui'
@@ -96,6 +97,7 @@ export default function Overview() {
     <>
       <Hero data={data} />
       <div className="mx-auto max-w-6xl space-y-16 px-4 py-14 sm:px-6">
+        <FeaturedInvestigation />
         <Feature />
         <Queue tiers={data.tiers} />
         <section aria-labelledby="checks">

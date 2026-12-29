@@ -2,6 +2,7 @@ import { ChevronLeft, TriangleAlert } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useApi, type Compare } from './api'
 import { PageHead } from './art'
+import InvestigationWorkspace from './InvestigationWorkspace'
 import { Loading, PageError, StateTag, useTitle } from './ui'
 
 const MOST = 4 // more columns than this can't be read side by side
@@ -26,6 +27,7 @@ export default function CompareTenders() {
   return (
     <><PageHead title={`Compare tenders: ${c.title}`} back={back} art="F3" sub={<p className="font-semibold">{c.notice}</p>} />
     <div className="mx-auto max-w-6xl space-y-5 px-4 py-8 sm:px-6">
+      <InvestigationWorkspace caseId={id ?? ""} mode="boq" />
       {c.tenders.length < 2 ? <p>A comparison needs at least two tenders. Add another from the <Link to="/tenders">Tender Explorer</Link>.</p> : <>
         <div className="noprint panel flex flex-wrap items-start gap-x-8 gap-y-3 p-4">
           <fieldset className="min-w-0"><legend className="text-sm font-medium">Tenders to show, 2 to {MOST}</legend>
