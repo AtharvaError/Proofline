@@ -1,4 +1,4 @@
-# TenderLens
+# Proofline
 
 An evidence-first explorer for Indian public tenders. It repairs messy public procurement records, runs a few published risk checks on them, and lets anyone replay each result from the source record.
 
