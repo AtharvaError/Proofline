@@ -27,7 +27,7 @@ export function EvidenceCard({ x, all, onReplay, onSave, onScenario }: { x: Indi
       {done && <p className="sum mt-3 w-fit"><span className="text-soft">Calculation: </span>{x.calculation}</p>}
       {x.ask && <div className="mt-4 rounded-xl bg-amberwash px-4 py-3"><h4 className="font-head font-bold text-amber">Question to ask</h4><p className="mt-0.5">{x.ask}</p></div>}
       <div className="noprint mt-4 flex flex-wrap items-center gap-2"><button className="btn btn-main" onClick={onReplay} aria-label={`Replay evidence for ${x.name}`}><RotateCcw size={16} aria-hidden />Replay evidence</button>
-        {onSave && <button className="btn" onClick={onSave} aria-label={`Save evidence for ${x.name}`}><FolderPlus size={16} aria-hidden />Save evidence</button>}{onScenario && <button className="btn" onClick={onScenario}>What would change this finding?</button>}</div>
+        {onSave && <button className="saves btn" onClick={onSave} aria-label={`Save evidence for ${x.name}`}><FolderPlus size={16} aria-hidden />Save evidence</button>}{onScenario && <button className="btn" onClick={onScenario}>What would change this finding?</button>}</div>
       <div className="mt-4"><More title="Show technical details">
         <Wide><table className="table w-full text-sm">
           <caption className="sr-only">Values used</caption>
@@ -131,7 +131,7 @@ export default function TenderDetail({ ocid }: { ocid: string }) {
         <KeyFacts d={data} />
         <div className="mt-3"><More title="Read it in plain words"><p className="max-w-prose">{data.summary}</p></More></div>
         <div className="noprint mt-4 flex flex-wrap items-center gap-2">
-          <button className="btn btn-main" onClick={() => setSaving({ code: '', name: '' })}><FolderPlus size={16} aria-hidden />Save to a case</button>
+          <button className="saves btn btn-main" onClick={() => setSaving({ code: '', name: '' })}><FolderPlus size={16} aria-hidden />Save to a case</button>
           <button className="btn" onClick={() => setRaw(true)}><FileJson size={16} aria-hidden />See source record</button>
           <Link className="btn" to={`/network?tender=${encodeURIComponent(ocid)}`}><Waypoints size={16} aria-hidden />Show in network</Link>
           <button className="btn" onClick={copy}><Link2 size={16} aria-hidden />Copy link</button><span role="status" className="text-sm">{copied}</span>

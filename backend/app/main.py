@@ -27,10 +27,14 @@ app = FastAPI(title="Proofline API", version="1.5.1", description="Evidence-firs
 # Cases can be changed without a login, so only this computer may ask. This stops a hostile web page from pointing its own name at us.
 HOSTS = [h.strip() for h in os.environ.get("PROOFLINE_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=HOSTS)
+# The public site: no cases, no uploads, nothing written. Set by scripts/package_vercel.py.
+READ_ONLY = os.environ.get("PROOFLINE_READ_ONLY") == "1"
 
 
 @app.middleware('http')
 async def local_writes(request: Request, call_next):
+    if READ_ONLY and (request.url.path.startswith('/api/cases') or (request.method not in ('GET','HEAD') and request.url.path!='/api/scenarios/preview')):
+        return JSONResponse({'detail':'This public site is read-only. Cases work only in a copy on your own computer'},status_code=403)
     if request.method in ('POST','PATCH','PUT','DELETE'):
         origin=request.headers.get('origin')
         expected=request.url.scheme+'://'+request.headers.get('host','')
@@ -90,7 +94,7 @@ def meta():
         "categories": values("select category v from tender where category is not null group by 1 having count(*) >= 20 order by count(*) desc"),
         "buyers": rows("select buyer_id id, any_value(buyer) as name, any_value(org) org, any_value(state) state, count(*) n from tender group by 1 order by name"),
         "indicators": [{"code": c, "name": r["name"]} for c, r in RULES.items()],
-        "sample": RUN["sample"], "processed_at": RUN["processed_at"],
+        "sample": RUN["sample"], "read_only": READ_ONLY, "processed_at": RUN["processed_at"],
     }
 
 

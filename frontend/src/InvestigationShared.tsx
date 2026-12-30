@@ -21,7 +21,7 @@ export function CasePicker({ value, onChange }: { value: string; onChange: (v: s
 export function SaveFinding({ findingId, excluded = [] }: { findingId: string; excluded?: string[] }) {
   const [open, setOpen] = useState(false), [caseId, setCase] = useState(''), [saved, setSaved] = useState(false)
   const send = useSend()
-  return <div className="noprint space-y-2"><button className="btn btn-main" onClick={() => setOpen(!open)}>Save comparison</button>{open && <form className="panel p-4 space-y-3" onSubmit={async e => { e.preventDefault(); setSaved(false); await send.mutateAsync(['POST', `/api/cases/${caseId}/findings`, { finding_id: findingId, excluded }]).then(() => setSaved(true)).catch(() => {}) }}><CasePicker value={caseId} onChange={setCase} /><button className="btn" disabled={send.isPending}>Save finding and evidence snapshot</button>{saved && <p role="status">Saved. <Link to={`/cases/${caseId}`}>Open investigation</Link></p>}{send.error && <Failed error={send.error} />}</form>}</div>
+  return <div className="saves noprint space-y-2"><button className="btn btn-main" onClick={() => setOpen(!open)}>Save comparison</button>{open && <form className="panel p-4 space-y-3" onSubmit={async e => { e.preventDefault(); setSaved(false); await send.mutateAsync(['POST', `/api/cases/${caseId}/findings`, { finding_id: findingId, excluded }]).then(() => setSaved(true)).catch(() => {}) }}><CasePicker value={caseId} onChange={setCase} /><button className="btn" disabled={send.isPending}>Save finding and evidence snapshot</button>{saved && <p role="status">Saved. <Link to={`/cases/${caseId}`}>Open investigation</Link></p>}{send.error && <Failed error={send.error} />}</form>}</div>
 }
 
 export function SourceReplay({ id }: { id: string }) {

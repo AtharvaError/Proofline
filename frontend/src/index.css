@@ -131,3 +131,6 @@
   h1, h2, h3 { break-after: avoid; }
   li, tr { break-inside: avoid; }
 }
+
+/* The public read-only site has nowhere to save to. */
+[data-read-only] .saves { display: none; }

@@ -1107,6 +1107,7 @@
  "Central Public Procurement Portal": "केंद्रीय सार्वजनिक ख़रीद पोर्टल",
  "This tender was published on the": "यह टेंडर यहाँ छपा था:",
  ". Search there for tender ID {0}. Older tenders may no longer be listed.": "। वहाँ टेंडर संख्या {0} खोजें। पुराने टेंडर शायद अब न मिलें।",
+ "Public read-only copy. Individual contractors’ names are replaced by codes, so record fingerprints here are of the coded copy. Saving cases and RTI drafts work only on your own computer.": "यह सार्वजनिक प्रति केवल पढ़ने के लिए है। अलग-अलग ठेकेदारों के नाम कोड से बदले गए हैं, इसलिए यहाँ रिकॉर्ड के फ़िंगरप्रिंट कोड वाली प्रति के हैं। केस सहेजना और RTI मसौदे सिर्फ़ आपके अपने कंप्यूटर पर चलते हैं।",
  ". Data: {0}. Licence: {1}.": "। डेटा: {0}। लाइसेंस: {1}।",
  "CC BY 4.0, as listed by the OCP Data Registry": "CC BY 4.0, OCP डेटा रजिस्ट्री के अनुसार",
  "The open data page has the years 2016-17 to 2021-22. We used CivicDataLab's fuller file of the same tenders, which goes to May 2023": "खुले डेटा के पेज पर 2016-17 से 2021-22 तक के साल हैं। हमने CivicDataLab की ज़्यादा पूरी फ़ाइल ली है, जो मई 2023 तक की है"

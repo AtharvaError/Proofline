@@ -36,7 +36,7 @@ export type Detail = {
 export type Page<T> = { total: number; page: number; size: number; items: T[] }
 export type Meta = {
   states: string[]; years: string[]; categories: string[]; buyers: { id: string; name: string; org: string; state: string; n: number }[]
-  indicators: { code: string; name: string }[]; sample: number; processed_at: string
+  indicators: { code: string; name: string }[]; sample: number; read_only?: boolean; processed_at: string
 }
 export type Overview = {
   totals: { tenders: number; buyers: number; first: string; last: string; with_indicator: number; with_conflict: number }

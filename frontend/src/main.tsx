@@ -45,12 +45,12 @@ function Shell() {
   const [guide, setGuide] = useState(false)
   const area = pathname.split('/')[1]
   return (
-    <div className="flex min-h-dvh flex-col" onPointerDownCapture={(e) => { document.documentElement.style.setProperty('--x', `${e.clientX}px`); document.documentElement.style.setProperty('--y', `${e.clientY}px`) }}>
+    <div data-read-only={meta.data?.read_only || undefined} className="flex min-h-dvh flex-col" onPointerDownCapture={(e) => { document.documentElement.style.setProperty('--x', `${e.clientX}px`); document.documentElement.style.setProperty('--y', `${e.clientY}px`) }}>
       <a href="#main" className="btn absolute left-2 top-2 z-40 -translate-y-20 focus:translate-y-0">Skip to content</a>
       <nav aria-label="Main" className="z-30 flex border-b border-line bg-white items-center gap-x-1 max-lg:flex-wrap lg:sticky lg:top-0 lg:h-16 lg:px-4">
         <Link to="/" className="flex items-center gap-2 px-3 py-3 font-head text-2xl font-bold !no-underline"><svg viewBox="0 0 28 28" width="26" height="26" aria-hidden className="mark"><circle cx="12" cy="12" r="10" fill="none" stroke="#12303f" strokeWidth="3" /><path d="M19.5 19.5 L26 26" stroke="#f0a72e" strokeWidth="4" strokeLinecap="round" /><circle cx="12" cy="12" r="3.5" fill="#e2563c" /></svg>Proofline</Link>
         <ul className="flex min-w-0 flex-1 overflow-x-auto max-lg:order-last max-lg:basis-full max-lg:px-2 max-lg:pb-2 lg:justify-end">
-          {NAV.map(([to, name]) => (
+          {NAV.filter(([to]) => !(meta.data?.read_only && ['/cases', '/rti'].includes(to))).map(([to, name]) => (
             <li key={to}><NavLink to={to} end={to === '/'} className={({ isActive }) => `flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-sm !no-underline ${isActive ? '!text-white bg-blue font-semibold' : '!text-ink hover:bg-wash'}`}>{name}</NavLink></li>
           ))}
         </ul>
@@ -62,6 +62,7 @@ function Shell() {
         <p role="status" className="sr-only">{said}</p>
         <div key={`${area} ${lang}`} className="enter flex-1 bg-page">
         {!!meta.data?.sample && <p className="bg-amberwash px-4 py-2 text-amber">This is a small test build with {meta.data.sample} records per source. Counts are not for the full data.</p>}
+        {meta.data?.read_only && <p className="bg-amberwash px-4 py-2 text-sm text-amber">Public read-only copy. Individual contractors’ names are replaced by codes, so record fingerprints here are of the coded copy. Saving cases and RTI drafts work only on your own computer.</p>}
         <Routes>
           <Route path="/" element={<Overview />} />
           <Route path="/discover" element={<Discover />} />

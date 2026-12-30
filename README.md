@@ -6,6 +6,8 @@
 
 **An evidence-first explorer for Indian public tenders**
 
+**[Open the live site](https://proofline-sable-chi.vercel.app)**
+
 [![Tests](https://github.com/AtharvaError/Proofline/actions/workflows/tests.yml/badge.svg)](https://github.com/AtharvaError/Proofline/actions/workflows/tests.yml)
 ![Python 3.14](https://img.shields.io/badge/Python-3.14-3776ab?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
@@ -99,6 +101,17 @@ Open <http://127.0.0.1:8766>. From here on, only links to outside sources need t
 > Proofline has no login. Run it only on your own computer and do not expose it to a network.
 
 To carry the demo to another laptop with Docker, follow the [offline demo guide](docs/OFFLINE_DEMO.md).
+
+### Public site
+
+The [live site](https://proofline-sable-chi.vercel.app) is a read-only copy. Individual contractors' names are replaced by codes, and cases, uploads and RTI drafts are turned off. After building the data and website, this command creates its files in `vercel-package/`:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\package_vercel.py
+```
+
+> [!CAUTION]
+> Deploy only `vercel-package/`, never the project folder. `data/processed/` holds the real names of individual contractors.
 
 ## A three-minute tour
 
